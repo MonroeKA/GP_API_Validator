@@ -1,0 +1,485 @@
+{
+  "slug": "funds",
+  "title": "Funds",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "funds#fundMerchant": {
+      "key": "funds#fundMerchant",
+      "slug": "funds",
+      "operationId": "fundMerchant",
+      "method": "POST",
+      "path": "/merchants/{id}/settlement/funds",
+      "summary": "Credit Or Debit a Funds Management Account (FMA)",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "header:X-GP-Idempotency": "string"
+      },
+      "requestBody": {
+        "required": false,
+        "fields": {
+          "account_name": "string",
+          "account_id": "string",
+          "type": "string|enum(CREDIT,DEBIT)",
+          "amount": "string",
+          "currency": "string",
+          "payment_method": "string|enum(BANK_TRANSFER,CARD)"
+        },
+        "examples": {
+          "Instant Payout (Debit) to Card": "7245e5432bcf",
+          "Credit a Funds Management Account (FMA)": "24a27fdb371a",
+          "Debit a Funds Management Account (FMA)": "cbd2e4ae85ab"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "time_last_updated": "string",
+            "type": "string|enum(CREDIT,DEBIT)",
+            "status": "string|enum(CAPTURED,DECLINE,REJECTED)",
+            "amount": "string",
+            "currency": "string",
+            "payment_method": "string|enum(BANK_TRANSFER,CARD)",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "provider": "object",
+            "provider.result": "string",
+            "provider.message": "string",
+            "action_create_id": "string",
+            "parent_resource_id": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BANK_TRANSFER_RETURN_NOTIFICATION,FUNDS,FUNDS_LIST,FUNDS_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "566c4c8447a4"
+    },
+    "funds#getFund": {
+      "key": "funds#getFund",
+      "slug": "funds",
+      "operationId": "getFund",
+      "method": "GET",
+      "path": "/merchants/{id}/funds/{FND_id}",
+      "summary": "Get a Fund",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "path:FND_id": "string!",
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "header:X-GP-Idempotency": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "time_last_updated": "string",
+            "type": "string|enum(CREDIT,DEBIT)",
+            "status": "string|enum(CAPTURED,DECLINE,REJECTED)",
+            "amount": "string",
+            "currency": "string",
+            "payment_method": "string|enum(BANK_TRANSFER,CARD)",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "provider": "object",
+            "provider.result": "string",
+            "provider.message": "string",
+            "action_create_id": "string",
+            "parent_resource_id": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BANK_TRANSFER_RETURN_NOTIFICATION,FUNDS,FUNDS_LIST,FUNDS_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "42eb33a3e177"
+    },
+    "funds#listFunds": {
+      "key": "funds#listFunds",
+      "slug": "funds",
+      "operationId": "listFunds",
+      "method": "GET",
+      "path": "/merchants/{id}/accounts/{FMA_id}/funds",
+      "summary": "List Funds",
+      "deprecated": false,
+      "parameters": {
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "path:id": "string!",
+        "path:FMA_id": "string!",
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "header:X-GP-Idempotency": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page_size": "number",
+            "paging.page": "number",
+            "paging.order": "string|enum(ASC,DESC)",
+            "paging.order_by": "string",
+            "funds": "array",
+            "funds[]": "object",
+            "funds[].id": "string",
+            "funds[].time_created": "string",
+            "funds[].time_last_updated": "string",
+            "funds[].type": "string|enum(CREDIT,DEBIT)",
+            "funds[].status": "string|enum(CAPTURED,DECLINE,REJECTED)",
+            "funds[].initiation_mode": "string|enum(AUTO,MANUAL)",
+            "funds[].amount": "string",
+            "funds[].currency": "string",
+            "funds[].payment_method": "string|enum(BANK_TRANSFER,CARD)",
+            "funds[].merchant_id": "string",
+            "funds[].merchant_name": "string",
+            "funds[].account_id": "string",
+            "funds[].account_name": "string",
+            "funds[].provider": "object",
+            "funds[].provider.result": "string",
+            "funds[].provider.message": "string",
+            "funds[].action_create_id": "string",
+            "funds[].parent_resource_id": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BANK_TRANSFER_RETURN_NOTIFICATION,FUNDS,FUNDS_LIST,FUNDS_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "d8fb6439e726"
+    }
+  }
+}

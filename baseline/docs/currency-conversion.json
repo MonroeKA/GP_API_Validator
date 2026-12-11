@@ -1,0 +1,329 @@
+{
+  "slug": "currency-conversion",
+  "title": "Currency Conversions",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "currency-conversion#requestDCC": {
+      "key": "currency-conversion#requestDCC",
+      "slug": "currency-conversion",
+      "operationId": "requestDCC",
+      "method": "POST",
+      "path": "/currency-conversions",
+      "summary": "Request the conversion of a Sale or Refund Transaction amount to the equivalent amount in the currency of the Payer.",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:X-GP-Idempotency": "string",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": true,
+        "fields": {
+          "account_name": "string!",
+          "transaction_type": "string|enum(REFUND,SALE)",
+          "channel": "string!|enum(CNP,CP)",
+          "country": "string!",
+          "amount": "string!",
+          "currency": "string!",
+          "reference": "string!",
+          "payment_method": "object!",
+          "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,SWIPE)",
+          "payment_method.card": "object",
+          "payment_method.card.number": "string",
+          "payment_method.card.expiry_month": "string",
+          "payment_method.card.expiry_year": "string"
+        },
+        "examples": {
+          "DCC Rate Available": "d575aab95d12",
+          "DCC Rate Not Available": "9f3ae1d8a9db"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "model": "string|enum(FROM_TRANSACTION_CURRENCY)",
+            "status": "string|enum(AVAILABLE,NOT_AVAILABLE)",
+            "country": "string",
+            "transaction_type": "string|enum(REFUND,SALE)",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string",
+            "minor_units": "string|enum(0,2,3)",
+            "formatted_amount": "string",
+            "exchange_rate": "string",
+            "payer_amount": "string",
+            "payer_currency": "string",
+            "margin_rate_percentage": "string",
+            "exchange_rate_source": "string",
+            "exchange_rate_time_created": "string",
+            "commission_percentage": "string",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "reference": "string",
+            "payment_method": "object",
+            "payment_method.result": "string",
+            "payment_method.message": "string",
+            "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,SWIPE)",
+            "payment_method.card": "object",
+            "payment_method.card.masked_number_last4": "string",
+            "payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINE,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "6496849b24ed"
+    },
+    "currency-conversion#Download-DCC-BIN-Ranges-List": {
+      "key": "currency-conversion#Download-DCC-BIN-Ranges-List",
+      "slug": "currency-conversion",
+      "operationId": "Download-DCC-BIN-Ranges-List",
+      "method": "GET",
+      "path": "/currency-conversions/dcc-bin-ranges",
+      "summary": "Download a list of Dynamic Currency Conversion (DCC) BIN ranges.",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string",
+        "query:account_name": "string",
+        "query:account_id": "string",
+        "query:country": "string!",
+        "query:merchant_currency": "string!",
+        "query:payer_currency": "array",
+        "query:time_last_received": "any",
+        "query:last_index": "number"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "fields": {
+            "time_created": "string",
+            "is_last_page": "string|enum(NO,YES)",
+            "time_retrieved": "string",
+            "current_index": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "paging": "object",
+            "filter": "object",
+            "filter.country": "string",
+            "filter.merchant_currency": "string",
+            "filter.payer_currency": "array",
+            "filter.payer_currency[]": "string",
+            "dcc_bin_ranges": "array",
+            "dcc_bin_ranges[]": "object",
+            "dcc_bin_ranges[].low_prefix_number": "string",
+            "dcc_bin_ranges[].high_prefix_number": "string",
+            "dcc_bin_ranges[].status": "string|enum(ACTIVE,INACTIVE)",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(AUTHORIZE,DCC_BIN_RANGE_LIST,PREAUTHORIZE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINE,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {
+            "Merchant Currency Only": "3698f417b13d",
+            "Payer Currency": "3944ad2793d4"
+          }
+        },
+        "400": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(RESOURCE_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40118)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "RESOURCE_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "500": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "e3d7fdb21dce"
+    }
+  }
+}

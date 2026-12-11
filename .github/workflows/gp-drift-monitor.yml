@@ -1,0 +1,149 @@
+name: GP Drift Monitor
+
+# Nightly check that the developer-portal API reference, the live sandbox API and the
+# Node.js/PHP/Java SDKs are still in sync (see monitor.js and README "Drift monitoring").
+#
+# - Every documented operation is auto-discovered from the portal and its published
+#   OpenAPI document is diffed against the committed baseline/ (docs drift).
+# - Safe operations are live-tested against the sandbox (docs vs API drift).
+# - SDK sources are scanned for new gaps vs the docs, and registries for new releases.
+# - Findings are synced to GitHub issues: one `api-drift` issue per drifted
+#   operation/page/SDK, updated when the drift changes, closed when it is resolved.
+# - When the documentation itself changed, a "baseline update" PR is opened/refreshed
+#   so a reviewer can see the exact doc diff and accept it by merging.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated API page slugs to check (blank = all, e.g. links,accounts)'
+        required: false
+      skip_live:
+        description: 'Skip live sandbox API tests and SDK authentication'
+        type: boolean
+        default: false
+      sync_issues:
+        description: 'Create/update/close api-drift issues'
+        type: boolean
+        default: true
+
+concurrency:
+  group: gp-drift-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build validator image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: full
+          tags: gp-api-validator:ci
+          load: true
+          cache-from: type=gha,scope=gp-api-validator-full
+          cache-to: type=gha,mode=max,scope=gp-api-validator-full
+
+      - name: Run drift monitor
+        id: monitor
+        env:
+          GP_API_APP_ID: ${{ secrets.GP_API_APP_ID }}
+          GP_API_APP_KEY: ${{ secrets.GP_API_APP_KEY }}
+          ONLY: ${{ github.event.inputs.only }}
+          SKIP_LIVE: ${{ github.event.inputs.skip_live }}
+        shell: bash
+        run: |
+          mkdir -p results
+          args=()
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$SKIP_LIVE" = "true" ]; then args+=(--skip-live); fi
+          set +e
+          docker run --rm \
+            -e GP_API_APP_ID \
+            -e GP_API_APP_KEY \
+            -e GP_API_ENVIRONMENT=sandbox \
+            -v "${{ github.workspace }}/results:/app/results" \
+            --entrypoint node \
+            gp-api-validator:ci monitor.js "${args[@]}" \
+            --out /app/results/drift-report.json \
+            --junit /app/results/drift-report.junit.xml \
+            --markdown /app/results/drift-summary.md \
+            --specs-dir /app/results/specs \
+            --proposed-baseline-dir /app/results/proposed-baseline
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ -f results/drift-summary.md ]; then cat results/drift-summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f results/drift-report.json ]; then
+            docs_changed=$(jq 'if .fullRun then ([.findings[] | select(.category == "docs-change" or .category == "docs-vs-sdk")] | length) else 0 end' results/drift-report.json)
+            echo "docs_changed=$docs_changed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish JUnit report
+        if: always() && hashFiles('results/drift-report.junit.xml') != ''
+        uses: dorny/test-reporter@v1
+        with:
+          name: GP Drift Monitor
+          path: results/drift-report.junit.xml
+          reporter: java-junit
+          fail-on-error: false
+
+      - name: Upload drift report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gp-drift-report
+          path: results/
+          retention-days: 30
+
+      - name: Sync api-drift issues
+        if: always() && hashFiles('results/drift-report.json') != '' && github.event.inputs.sync_issues != 'false'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-drift-issues.mjs results/drift-report.json
+
+      - name: Stage baseline update
+        if: steps.monitor.outputs.docs_changed != '' && steps.monitor.outputs.docs_changed != '0'
+        shell: bash
+        run: |
+          rm -rf baseline/docs
+          mkdir -p baseline
+          cp -r results/proposed-baseline/. baseline/
+
+      - name: Open / update baseline-update PR
+        if: steps.monitor.outputs.docs_changed != '' && steps.monitor.outputs.docs_changed != '0'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: drift/baseline-update
+          delete-branch: true
+          add-paths: baseline/**
+          commit-message: 'chore(drift): accept developer-portal documentation changes into baseline'
+          title: 'Drift monitor: developer-portal documentation changed'
+          labels: api-drift
+          body: |
+            The nightly drift monitor detected documentation (and/or SDK coverage) changes compared to `baseline/`.
+            See the [run summary](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) and the open `api-drift` issues.
+
+            **Review the diff below.** If the docs change is intentional and the API/SDKs match it, merge to accept it as the new baseline;
+            the related `api-drift` issues close automatically on the next run. If the change is a docs mistake, leave this PR open and fix the docs.
+
+      - name: Fail on monitor error
+        if: steps.monitor.outputs.exit_code == '2'
+        run: |
+          echo "::error::The drift monitor could not run (portal structure change or infrastructure failure). See the report."
+          exit 1

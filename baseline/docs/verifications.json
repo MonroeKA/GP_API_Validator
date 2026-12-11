@@ -1,0 +1,292 @@
+{
+  "slug": "verifications",
+  "title": "Verifications",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "verifications#createVerification": {
+      "key": "verifications#createVerification",
+      "slug": "verifications",
+      "operationId": "createVerification",
+      "method": "POST",
+      "path": "/verifications",
+      "summary": "Verify",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:X-GP-Idempotency": "string",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": {
+        "required": true,
+        "fields": {
+          "account_name": "string!",
+          "account_id": "string",
+          "channel": "string!|enum(CNP,CP)",
+          "currency": "string!|enum(CAD,CHF,EUR,GBP,HKD,MOP etc.,SGD,USD)",
+          "reference": "string!",
+          "country": "string!",
+          "payment_method": "object",
+          "payment_method.id": "string",
+          "payment_method.first_name": "string",
+          "payment_method.last_name": "string",
+          "payment_method.name": "string",
+          "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,SWIPE)",
+          "payment_method.fingerprint_mode": "string|enum(ALWAYS,ON_SUCCESS)",
+          "payment_method.storage_mode": "string|enum(ALWAYS,ON_SUCCESS)",
+          "payment_method.encryption": "object",
+          "payment_method.encryption.method": "string|enum(KSN,KTB,RSA_2048_OAEP_SHA_512)",
+          "payment_method.encryption.version": "string",
+          "payment_method.encryption.info": "string",
+          "payment_method.encryption.type": "string|enum(ASCII,BINARY)",
+          "payment_method.authentication": "object",
+          "payment_method.authentication.id": "string",
+          "payment_method.authentication.three_ds": "object",
+          "payment_method.authentication.three_ds.message_version": "string",
+          "payment_method.authentication.three_ds.eci": "string",
+          "payment_method.authentication.three_ds.value": "string",
+          "payment_method.authentication.three_ds.server_trans_ref": "string",
+          "payment_method.authentication.three_ds.ds_trans_ref": "string",
+          "payment_method.authentication.three_ds.exempt_status": "string|enum(LOW_VALUE,SCA_DELEGATION,SECURE_CORPORATE_PAYMENT,TRANSACTION_RISK_ANALYSIS,TRUSTED_MERCHANT)",
+          "payment_method.card": "object",
+          "payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+          "payment_method.card.number": "string",
+          "payment_method.card.expiry_month": "string",
+          "payment_method.card.expiry_year": "string",
+          "payment_method.card.track": "string",
+          "payment_method.card.pin_block": "string",
+          "payment_method.card.cvv": "string",
+          "payment_method.card.cvv_indicator": "string|enum(ILLEGIBLE,NOT_PRESENT,PRESENT)",
+          "payment_method.card.avs_address": "string",
+          "payment_method.card.avs_postal_code": "string",
+          "payment_method.card.decryption_required": "string|enum(NO,YES)",
+          "payment_method.bank_transfer": "object",
+          "payment_method.bank_transfer.account_number": "string",
+          "payment_method.bank_transfer.account_type": "string|enum(CHECKING,SAVING)",
+          "payment_method.bank_transfer.check_reference": "string",
+          "payment_method.bank_transfer.verification_level": "string|enum(LEVEL_1,LEVEL_2,LEVEL_3)",
+          "payment_method.bank_transfer.bank": "object",
+          "payment_method.bank_transfer.bank.code": "string",
+          "payment_method.bank_transfer.bank.name": "string",
+          "payer": "object",
+          "payer.first_name": "string",
+          "payer.last_name": "string",
+          "payer.name": "string",
+          "payer.reference": "string",
+          "payer.email": "string",
+          "payer.landline_phone ": "string",
+          "payer.mobile_phone": "string",
+          "payer.home_phone": "object",
+          "payer.home_phone.country_code": "string",
+          "payer.home_phone.subscriber_number": "string",
+          "payer.work_phone": "object",
+          "payer.work_phone.country_code": "string",
+          "payer.work_phone.subscriber_number": "string",
+          "payer.date_of_birth": "string",
+          "payer.billing_address": "object",
+          "payer.billing_address.line_1": "string",
+          "payer.billing_address.line_2": "string",
+          "payer.billing_address.line_3": "string",
+          "payer.billing_address.city": "string",
+          "payer.billing_address.state": "string",
+          "payer.billing_address.postal_code": "string",
+          "payer.billing_address.country": "string",
+          "device": "object",
+          "device.type": "string|enum(DONGLE_PIN,MOBILE_POS,MOBILE_POS_PIN,MOBILE_POS_PLUS_DONGLE,MOBILE_POS_PLUS_HARDWARE,OFF_THE_SHELF)",
+          "device.reference": "string",
+          "device.capabilities": "object",
+          "device.capabilities.entry_modes": "array",
+          "device.capabilities.entry_modes[]": "string|enum(CHIP,CONTACTLESS,CONTACTLESS_SWIPE,MANUAL,OPTICAL_CHARACTER_READER,SWIPE,UNKNOWN)",
+          "device.capabilities.payer_verifications": "array",
+          "device.capabilities.payer_verifications[]": "string|enum(CONTACTLESS_SIGNATURE,NONE,NO_SINGATURE_ANALYSIS,OTHER,PAYER_DEVICE,PINPAD,SIGNATURE_ANALYSIS,UNKNOWN)",
+          "device.capabilities.mobile": "array",
+          "device.capabilities.mobile[]": "string|enum(INTEGRATED_CARD_READER,OFF_THE_SHELF,SEPARATE_CARD_READER,SOFTWARE_BASED_PIN_ENTRY)",
+          "device.capabilities.enabled_response": "array",
+          "device.capabilities.enabled_response[]": "string|enum(AVS,BRAND_REFERENCE,CVV,MASKED_NUMBER_LAST4)",
+          "device.capabilities.authorization_modes": "array",
+          "device.capabilities.authorization_modes[]": "string|enum(ALTERNATIVE,PARTIAL)",
+          "device.capabilities.attendance_modes": "array",
+          "device.capabilities.attendance_modes[]": "string|enum(ATTENDED,UNATTENDED)",
+          "device.capabilities.fraud": "array",
+          "device.capabilities.fraud[]": "string|enum(PICK_UP_CARD)",
+          "device.capabilities.display_line_count": "number",
+          "device.capabilities.location": "array",
+          "device.capabilities.location[]": "string|enum(OFF_MERCHANT_PREMISES,OFF_MERCHANT_PREMISES_MPOS,OFF_MERCHANT_PREMISES_PAYER_POS,OFF_PAYER_PREMISES,ON_MERCHANT_PREMISES,ON_MERCHANT_PREMISES_MPOS,ON_PAYER_PREMISES,UNKNOWN)",
+          "device.capabilities.output": "string|enum(DISPLAY,NONE,PRINT,PRINT_AND_DISPLAY,UNKNOWN)",
+          "device.capabilities.card_capture": "string|enum(NO,YES)",
+          "device.capabilities.max_pin_count": "string|enum(10,11,12,4,5,6,7,8,9,NOT_SUPPORTED,UNKNOWN)",
+          "device.capabilities.card_update": "string|enum(NO,YES)",
+          "initiator": "string|enum(MERCHANT,PAYER)",
+          "additional_merchant_details": "object",
+          "additional_merchant_details.address": "object",
+          "additional_merchant_details.address.line_1": "string",
+          "additional_merchant_details.business_phone": "string",
+          "additional_merchant_details.inquiry_phone": "string",
+          "additional_merchant_details.url": "string"
+        },
+        "examples": {
+          "Verify a Card": "77b0c5b7167e",
+          "Perform a Balance Inquiry - Prepaid Card": "fedaa707ff48",
+          "Verify a Card with Encrypted card details": "e03d9726a236",
+          "Perform ACH verification to validate bank account details": "6f01ebccffd9"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "status": "string|enum(NOT_VERIFIED,VERIFIED)",
+            "channel": "string|enum(CNP,CP)",
+            "currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOP etc.,SGD,USD)",
+            "country": "string",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "reference": "string",
+            "payment_method": "object",
+            "payment_method.id": "string",
+            "payment_method.result": "string",
+            "payment_method.message": "string",
+            "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,SWIPE)",
+            "payment_method.fingerprint_presence_indicator": "string|enum(EXISTS,NEW)",
+            "payment_method.fingerprint": "string",
+            "payment_method.card": "object",
+            "payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "payment_method.card.masked_number_last4": "string",
+            "payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "payment_method.card.brand_reference": "string",
+            "payment_method.card.cvv_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.card.avs_address_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.card.avs_postal_code_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.card.authcode": "string",
+            "payment_method.card.avs_action": "string|enum(ACCEPT,DECLINE,PROMPT)",
+            "payment_method.card.available_balance": "string",
+            "payment_method.card.tag_response": "string",
+            "payment_method.bank_transfer": "object",
+            "payment_method.bank_transfer.account_number": "string",
+            "payment_method.bank_transfer.account_type": "string|enum(CHECKING,SAVING)",
+            "payment_method.bank_transfer.bank": "object",
+            "payment_method.bank_transfer.bank.name": "string",
+            "batch_id": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(VERIFY)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(NOT_VERIFIED,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {
+            "Perform a Balance Inquiry - Prepaid Card": "492eb0ee0d2c",
+            "Perform ACH verification to validate bank account details": "022ef77fb64c"
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "1418b8a6ff70"
+    }
+  }
+}

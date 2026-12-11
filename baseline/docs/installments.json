@@ -1,0 +1,142 @@
+{
+  "slug": "installments",
+  "title": "Installments",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "installments#create-installment": {
+      "key": "installments#create-installment",
+      "slug": "installments",
+      "operationId": "create-installment",
+      "method": "POST",
+      "path": "/installments",
+      "summary": "Confirm installment plans available",
+      "deprecated": false,
+      "parameters": {
+        "header:X-GP-Version": "string!",
+        "header:Authorization": "string",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": false,
+        "fields": {
+          "account_name": "string",
+          "channel": "string|enum(CNP,CP)",
+          "amount": "string",
+          "currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOPetc.,SGD,USD)",
+          "country": "string|enum(BG,CA,HK,US,etc.)",
+          "reference": "string",
+          "program": "string|enum(VIS)",
+          "payment_method": "object",
+          "payment_method.id": "string",
+          "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+          "payment_method.usage_mode": "string|enum(USE_CARD_NUMBER,USE_NETWORK_TOKEN)",
+          "payment_method.card": "object",
+          "payment_method.card.number": "string",
+          "payment_method.card.expiry_month": "string",
+          "payment_method.card.expiry_year": "string",
+          "payment_method.card.track": "string",
+          "payment_method.card.tag": "string",
+          "payment_method.card.network_token": "string",
+          "payment_method.encryption": "object",
+          "payment_method.encryption.method": "string",
+          "payment_method.encryption.version": "string",
+          "payment_method.encryption.info": "string",
+          "payment_method.encryption.type": "string|enum(ASCII,BINARY)",
+          "funding_mode": "string|enum(ANY,BILATERAL,CONSUMER_FUNDED,HYBRID_FUNDED,MERCHANT_FUNDED)",
+          "eligible_plans": "string|enum(FULL,LIMITED)",
+          "terms": "object",
+          "terms.max_time_unit_number": "integer",
+          "terms.max_amount": "string"
+        },
+        "examples": {
+          "Confirm Available Installment Plans": "37e008b97bbd",
+          "Visa Installments - Confirm Available Plans": "2eb502b94177"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "type": "string|enum(INSTALLMENT_QUERY)",
+            "status": "string|enum(AVAILABLE,NOT_AVAILABLE)",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOPetc.,SGD,USD)",
+            "country": "string|enum(BG,CA,HK,US,etc.)",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "program": "string|enum(VIS)",
+            "terms": "array",
+            "terms[]": "object",
+            "terms[].name": "string",
+            "terms[].reference": "string",
+            "terms[].mode": "string|enum(BI_LATERAL,BNPL,INTEREST,ISSUER_DEFAULT,ISSUER_PROMOTION,NO_INTEREST,NO_PROMOTION)",
+            "terms[].count": "integer",
+            "terms[].grace_period_count": "string",
+            "terms[].currency": "string",
+            "terms[].time_unit": "string|enum(DAY,MONTH,YEAR)",
+            "terms[].terms_and_conditions": "array",
+            "terms[].terms_and_conditions[]": "object",
+            "terms[].terms_and_conditions[].url": "string",
+            "terms[].terms_and_conditions[].version": "string",
+            "terms[].terms_and_conditions[].description": "string",
+            "terms[].terms_and_conditions[].language": "string",
+            "terms[].cost_percentage": "string",
+            "terms[].total_plan_cost": "string",
+            "terms[].plan_amount": "string",
+            "terms[].fees": "object",
+            "terms[].fees.fee_info": "array",
+            "terms[].fees.fee_info[]": "object",
+            "terms[].fees.fee_info[].type": "string|enum(CONSUMER,CONSUMER_UPFRONT,MERCHANT_FUNDING,MERCHANT_SERVICE)",
+            "terms[].fees.fee_info[].interest_rate": "string",
+            "terms[].fees.fee_info[].flat_amount": "string",
+            "terms[].fees.total_amount": "string",
+            "terms[].fees.total_subsequent_amount": "string",
+            "terms[].fees.subsequent_amount": "string",
+            "terms[].fees.total_upfront_amount": "string",
+            "terms[].fees.upfront_amount": "string",
+            "payment_method": "object",
+            "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+            "payment_method.result": "string",
+            "payment_method.message": "string",
+            "payment_method.card": "object",
+            "payment_method.card.masked_number_last4": "string",
+            "payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "payment_method.card.issuer": "string",
+            "payment_method.card.country": "string|enum(BG,CA,HK,US,etc.)",
+            "payment_method.card.masked_network_token_last4": "string",
+            "payment_method.card.network_token_expiry_month": "string",
+            "payment_method.card.network_token_expiry_year": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(INSTALLMENT_LIST,INSTALLMENT_QUERY,INSTALLMENT_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINED,ERROR,PENDING,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {
+            "Visa Installments - Confirm Available Plans": "461ac808a2cf"
+          }
+        },
+        "404": {
+          "description": "User Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "a89495472e36"
+    }
+  }
+}

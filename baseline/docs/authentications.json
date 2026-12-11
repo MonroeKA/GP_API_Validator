@@ -1,0 +1,947 @@
+{
+  "slug": "authentications",
+  "title": "Authentications",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "authentications#get-authentications": {
+      "key": "authentications#get-authentications",
+      "slug": "authentications",
+      "operationId": "get-authentications",
+      "method": "GET",
+      "path": "/authentications",
+      "summary": "Get List of Authentications",
+      "deprecated": false,
+      "parameters": {
+        "query:to_time_created": "string",
+        "query:from_time_created": "string",
+        "query:id": "string",
+        "query:amount": "string",
+        "query:country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+        "query:currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+        "query:source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+        "query:three_ds.ds_trans_ref": "string",
+        "query:three_ds.server_trans_ref": "string",
+        "query:three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+        "query:three_ds.authentication_value": "string",
+        "query:three_ds.eci": "string",
+        "query:three_ds.message_version": "string",
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order": "string|enum(ASC,DESC)",
+        "query:order_by": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page_size": "number",
+            "paging.page": "number",
+            "paging.order": "string|enum(ASC,DESC)",
+            "paging.order_by": "string",
+            "authentications": "object",
+            "authentications.id": "string",
+            "authentications.time_created": "string",
+            "authentications.status": "string|enum(AVAILABLE,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,FAILED,NOT_AUTHENTICATED,NOT_AVAILABLE,NOT_ENROLLED,SUCCESS_ATTEMPT_MADE,SUCCESS_AUTHENTICATED)",
+            "authentications.channel": "string|enum(CNP,CP)",
+            "authentications.amount": "string",
+            "authentications.currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+            "authentications.country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+            "authentications.source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+            "authentications.payment_method": "object",
+            "authentications.payment_method.result": "string",
+            "authentications.payment_method.message": "string",
+            "authentications.payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+            "authentications.payment_method.fingerprint": "string",
+            "authentications.payment_method.fingerprint_presence_indicator": "string|enum(EXISTS,NEW)",
+            "authentications.payment_method.name": "string",
+            "authentications.payment_method.card": "object",
+            "authentications.payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "authentications.payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "authentications.payment_method.card.authcode": "string",
+            "authentications.payment_method.card.brand_reference": "string",
+            "authentications.payment_method.card.masked_number_first6last4": "string",
+            "authentications.payment_method.card.cvv_indicator": "string|enum(ILLEGIBLE,NOT_PRESENT,PRESENT)",
+            "authentications.payment_method.card.cvv_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "authentications.payment_method.card.avs_address_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "authentications.payment_method.card.avs_postal_code_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "authentications.payment_method.three_ds": "object",
+            "authentications.payment_method.three_ds.acs_trans_ref": "string",
+            "authentications.payment_method.three_ds.ds_trans_ref": "string",
+            "authentications.payment_method.three_ds.server_trans_ref": "string",
+            "authentications.payment_method.three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+            "authentications.payment_method.three_ds.value": "string",
+            "authentications.payment_method.three_ds.eci": "string",
+            "authentications.payment_method.three_ds.status": "string|enum(AUTHENTICATION_ATTEMPTED_BUT_NOT_SUCCESSFUL,AUTHENTICATION_COULD_NOT_BE_PERFORMED,AUTHENTICATION_FAILED,AUTHENTICATION_ISSUER_REJECTED,AUTHENTICATION_SUCCESSFUL,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,DECOUPLED_AUTHENTICATION_CONFIRMED)",
+            "authentications.payment_method.three_ds.status_reason": "string|enum(ACS_TECHNICAL_ISSUE,AUTHENTICATION_ATTEMPTED_BUT_NOT_PERFORMED,CARDHOLDER_NOT_ENROLLED_IN_SERVICE,CARD_AUTHENTICATION_FAILED,DECOUPLED_AUTHENTICATION_REQUIRED_BY_ACS,DECOUPLED_MAX_EXPIRY_TIME_EXCEEDED,EXCEEDS_ACS_MAXIMUM_CHALLENGES,EXCEEDS_AUTHENTICATION_FREQUENCY_LIMIT,EXPIRED_CARD,HIGH_CONFIDENCE,INSUFFICIENT_TIME_TO_AUTHENTICATE,INVALID_CARD_NUMBER,INVALID_TRANSACTION,LOW_CONFIDENCE,MEDIUM_CONFIDENCE,NON_PAYMENT_TRANSACTION_NOT_SUPPORTED,NO_CARD_RECORD,SCHEME_STATUS_REASON,SECURITY_FAILURE,STOLEN_CARD,SUSPECTED_FRAUD,THREERI_TRANSACTION_NOT_SUPPORTED,TRANSACTION_NOT_PERMITTED_TO_CARDHOLDER,TRANSACTION_TIMED_OUT_AT_THE_ACS,UNKNOWN_DEVICE,UNSUPPORTED_DEVICE,VERY_HIGH_CONFIDENCE)",
+            "authentications.payment_method.three_ds.message_category": "string|enum(NON_PAYMENT_AUTHENTICATION,PAYMENT_AUTHENTICATION)",
+            "authentications.payment_method.three_ds.message_version": "string",
+            "authentications.payment_method.three_ds.challenge_status": "string|enum(MANDATED,NOT_MANDATED,UNKNOWN)",
+            "authentications.action_create_id": "string",
+            "authentications.system": "object",
+            "authentications.system.mid": "string",
+            "authentications.system.tid": "string",
+            "authentications.system.name": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(CHECK_AVAILABILITY,GET_CHALLENGE_RESULT,INITIATE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "401": {
+          "description": "Unauthorized",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "404": {
+          "description": "Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not Implemented",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "504": {
+          "description": "Gateway Timeout",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "5f623dfe3572"
+    },
+    "authentications#check3DSAvailability": {
+      "key": "authentications#check3DSAvailability",
+      "slug": "authentications",
+      "operationId": "check3DSAvailability",
+      "method": "POST",
+      "path": "/authentications",
+      "summary": "Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:X-GP-Idempotency": "string",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": true,
+        "fields": {
+          "account_name": "string!",
+          "channel": "string|enum(CNP,CP)",
+          "country": "string!|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+          "amount": "string!",
+          "currency": "string!|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+          "reference": "string!",
+          "payment_method": "object!",
+          "payment_method.id": "string",
+          "payment_method.name": "string",
+          "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+          "payment_method.card": "object",
+          "payment_method.card.number": "string",
+          "payment_method.card.expiry_month": "string",
+          "payment_method.card.expiry_year": "string",
+          "notifications": "object!",
+          "notifications.return_url": "string",
+          "notifications.status_url": "string",
+          "notifications.challenge_return_url": "string!",
+          "notifications.three_ds_method_return_url": "string!",
+          "notifications.decoupled_challenge_return_url": "string",
+          "mobile_data": "object",
+          "mobile_data.sdk_interface": "string|enum(BOTH,NATIVE)",
+          "mobile_data.sdk_ui_type": "array",
+          "mobile_data.sdk_ui_type[]": "string|enum(HTML_OTHER,MULTI_SELECT,OUT_OF_BAND,SINGLE_SELECT,TEXT)",
+          "mobile_data.ephemeral_public_key": "object",
+          "mobile_data.ephemeral_public_key.kty": "string",
+          "mobile_data.ephemeral_public_key.crv": "string",
+          "mobile_data.ephemeral_public_key.x": "string",
+          "mobile_data.ephemeral_public_key.y": "string",
+          "mobile_data.maximum_timeout": "string",
+          "mobile_data.reference_number": "string",
+          "mobile_data.sdk_trans_reference": "string",
+          "mobile_data.encoded_data": "string"
+        },
+        "examples": {
+          "Check Availability - 3DS 2 Challenge": "565232905a55",
+          "Check Availability 3DS 2 Frictionless": "0e0ec9c269b2"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "transaction_type": "string|enum(REFUND,SALE)",
+            "status": "string|enum(AVAILABLE,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,FAILED,NOT_AUTHENTICATED,NOT_AVAILABLE,NOT_ENROLLED,SUCCESS_ATTEMPT_MADE,SUCCESS_AUTHENTICATED)",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+            "country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "reference": "string",
+            "three_ds": "object",
+            "three_ds.server_trans_ref": "string",
+            "three_ds.message_version": "string",
+            "three_ds.ds_protocol_version_start": "string",
+            "three_ds.ds_protocol_version_end": "string",
+            "three_ds.acs_protocol_version_start": "string",
+            "three_ds.acs_protocol_version_end": "string",
+            "three_ds.acs_info_indicator": "array",
+            "three_ds.acs_info_indicator[]": "string|enum(ATTEMPTS_SUPPORTED_BY_ACS,AUTHENTICATION_AVAILABLE_AT_ACS,DECOUPLED_AUTHENTICATION_SUPPORTED,NOT_AVAILABLE,SCHEME_INFO_INDICATOR_##,WHITELISTING_SUPPORTED)",
+            "three_ds.enrolled_status": "string|enum(ENROLLED,NOT_ENROLLED,NOT_ENROLLED_ATTEMPT,UNABLE_TO_VERIFY)",
+            "three_ds.eci": "string",
+            "three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+            "three_ds.challenge_model": "string|enum(DECOUPLED,DYNAMIC_CHALLENGE,OUT_OF_BAND_CHALLENGE,STATIC_CHALLENGE)",
+            "three_ds.session_data_field_name": "string|enum(MD,threeDSSessionData)",
+            "three_ds.message_type": "string|enum(CREQ,PAREQ)",
+            "three_ds.challenge_value": "string",
+            "three_ds.redirect_url": "string",
+            "three_ds.acs_challenge_request_url": "string",
+            "three_ds.method_url": "string",
+            "three_ds.method_data": "object",
+            "three_ds.method_data.three_ds_server_trans_id": "string",
+            "three_ds.method_data.three_ds_method_return_url": "string",
+            "three_ds.method_data.encoded_method_data": "string",
+            "notifications": "object",
+            "notifications.challenge_return_url": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(CHECK_AVAILABILITY,GET_CHALLENGE_RESULT,INITIATE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "3a25ed04b992"
+    },
+    "authentications#initiate3DS": {
+      "key": "authentications#initiate3DS",
+      "slug": "authentications",
+      "operationId": "initiate3DS",
+      "method": "POST",
+      "path": "/authentications/{id}/initiate",
+      "summary": "For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant's About or Contact page.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Idempotency": "string",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": true,
+        "fields": {
+          "three_ds": "object!",
+          "three_ds.source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+          "three_ds.preference": "string|enum(CHALLENGE_MANDATED,CHALLENGE_PREFERRED,CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST,NO_CHALLENGE_REQUESTED,NO_CHALLENGE_REQUESTED_DATA_SHARE_ONLY,NO_CHALLENGE_REQUESTED_SCA_ALREADY_PERFORMED,NO_CHALLENGE_REQUESTED_TRANSACTION_RISK_ANALYSIS_PERFORMED,NO_CHALLENGE_REQUESTED_WHITELIST,NO_PREFERENCE)",
+          "three_ds.whitelist_status": "string|enum(NOT_ELIGIBLE,NOT_WHITELISTED_BY_CARDHOLDER,PENDING_CARDHOLDER_CONFIRMATION,REJECTED_BY_CARDHOLDER,WHITELISTED_BY_CARDHOLDER,WHITELIST_STATUS_UNKNOWN)",
+          "merchant_contact_url": "string!",
+          "payment_method": "object!",
+          "payment_method.id": "string",
+          "payment_method.name": "string",
+          "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+          "payment_method.card": "object",
+          "payment_method.card.number": "string",
+          "payment_method.card.expiry_month": "string",
+          "payment_method.card.expiry_year": "string",
+          "order": "object!",
+          "order.reference": "string",
+          "order.time_created_reference": "string!",
+          "order.amount": "string",
+          "order.currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+          "order.address_match_indicator": "string|enum(FALSE,TRUE)",
+          "order.shipping_address": "object",
+          "order.shipping_address.line_1": "string",
+          "order.shipping_address.line_2": "string",
+          "order.shipping_address.line_3": "string",
+          "order.shipping_address.city": "string",
+          "order.shipping_address.state": "string",
+          "order.shipping_address.postal_code": "string",
+          "order.shipping_address.country": "string",
+          "order.gift_card_count": "number",
+          "order.gift_card_amount": "string",
+          "order.gift_card_currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+          "order.delivery_email": "string",
+          "order.delivery_timeframe": "string|enum(ELECTRONIC_DELIVERY,OVERNIGHT,SAME_DAY,TWO_DAYS_OR_MORE)",
+          "order.shipping_method": "string|enum(ANOTHER_VERIFIED_ADDRESS,BILLING_ADDRESS,DIGITAL_GOODS,OTHER,SHIP_TO_STORE,TRAVEL_AND_EVENT_TICKETS,UNVERIFIED_ADDRESS)",
+          "order.shipping_name_matches_cardholder_name": "string|enum(NO,YES)",
+          "order.preorder_indicator": "string|enum(FUTURE_AVAILABILITY,MERCHANDISE_AVAILABLE)",
+          "order.preorder_availability_date": "string",
+          "order.category": "string|enum(ACCOUNT_FUNDING,CHECK_ACCEPTANCE,GOODS_SERVICE_PURCHASE,PREPAID_ACTIVATION_AND_LOAD,QUASI_CASH_TRANSACTION)",
+          "order.reorder_indicator": "string|enum(FIRST_TIME_ORDER,REORDER)",
+          "browser_data": "object!",
+          "browser_data.language": "string",
+          "browser_data.accept_header": "string",
+          "browser_data.user_agent": "string",
+          "browser_data.color_depth": "string|enum(EIGHT_BITS,FIFTEEN_BITS,FORTY_EIGHT_BITS,FOUR_BITS,ONE_BIT,SIXTEEN_BITS,THIRTY_TWO_BITS,TWENTY_FOUR_BITS,TWO_BITS)",
+          "browser_data.ip": "string",
+          "browser_data.java_enabled": "string|enum(NO,YES)",
+          "browser_data.javascript_enabled": "string|enum(NO,YES)",
+          "browser_data.screen_height": "string",
+          "browser_data.screen_width": "string",
+          "browser_data.challenge_window_size": "string",
+          "browser_data.timezone": "string",
+          "method_url_completion_status": "string|enum(NO,YES)",
+          "message_category": "string|enum(NON_PAYMENT_AUTHENTICATION,PAYMENT_AUTHENTICATION)",
+          "stored_credential": "object",
+          "stored_credential.model": "string|enum(ADD_PAYMENT_METHOD,BILLING_AGREEMENT,INSTALLMENT,MAIL_ORDER,MAINTAIN_PAYMENT_METHOD,MAINTAIN_PAYMENT_VERIFICATION,OTHER_PAYMENT,RECURRING,SPLIT_OR_DELAYED_SHIPMENT,SUBSCRIPTION,TELEPHONE_ORDER,TOP_UP,UNSCHEDULED,WHITELIST_STATUS_CHECK)",
+          "payer": "object",
+          "payer.name": "string",
+          "payer.reference": "string",
+          "payer.date_of_birth": "string",
+          "payer.account_age": "string|enum(LESS_THAN_THIRTY_DAYS,MORE_THAN_SIXTY_DAYS,NO_ACCOUNT,THIRTY_TO_SIXTY_DAYS,THIS_TRANSACTION)",
+          "payer.account_creation_date": "string",
+          "payer.account_change_date": "string",
+          "payer.account_change_indicator": "string|enum(LESS_THAN_THIRTY_DAYS,MORE_THAN_SIXTY_DAYS,THIRTY_TO_SIXTY_DAYS,THIS_TRANSACTION)",
+          "payer.account_password_change_date": "string",
+          "payer.account_password_change_indicator": "string|enum(LESS_THAN_THIRTY_DAYS,MORE_THAN_SIXTY_DAYS,THIRTY_TO_SIXTY_DAYS,THIS_TRANSACTION)",
+          "payer.email": "string",
+          "payer.billing_address": "object",
+          "payer.billing_address.line_1": "string",
+          "payer.billing_address.line_2": "string",
+          "payer.billing_address.line_3": "string",
+          "payer.billing_address.city": "string",
+          "payer.billing_address.state": "string",
+          "payer.billing_address.postal_code": "string",
+          "payer.billing_address.country": "string",
+          "payer.home_phone": "object",
+          "payer.home_phone.country_code": "string",
+          "payer.home_phone.subscriber_number": "string",
+          "payer.work_phone": "object",
+          "payer.work_phone.country_code": "string",
+          "payer.work_phone.subscriber_number": "string",
+          "payer.mobile_phone": "object",
+          "payer.mobile_phone.country_code": "string",
+          "payer.mobile_phone.subscriber_number": "string",
+          "payer.payment_account_creation_date": "string",
+          "payer.payment_account_age_indicator": "string|enum(LESS_THAN_THIRTY_DAYS,MORE_THAN_SIXTY_DAYS,NO_ACCOUNT,THIRTY_TO_SIXTY_DAYS,THIS_TRANSACTION)",
+          "payer.suspicious_account_activity": "string|enum(NO_SUSPICIOUS_ACTIVITY,SUSPICIOUS_ACTIVITY)",
+          "payer.purchases_last_6months_count": "number",
+          "payer.transactions_last_24hours_count": "number",
+          "payer.shipping_address_time_created_reference": "string",
+          "payer.acct_info": "object",
+          "payer.acct_info.shipping_address_creation_indicator": "string|enum(LESS_THAN_THIRTY_DAYS,MORE_THAN_SIXTY_DAYS,THIRTY_TO_SIXTY_DAYS,THIS_TRANSACTION)",
+          "payer.transaction_last_year_count": "number",
+          "payer_login_data": "object",
+          "payer_login_data.authentication_timestamp": "string",
+          "payer_login_data.authentication_type": "string|enum(FEDERATED_ID_AUTHENTICATION,FIDO_AUTHENTICATION,ISSUER_CREDENTIAL_AUTHENTICATION,MERCHANT_SYSTEM_AUTHENTICATION,NOT_AUTHENTICATED,THIRD_PARTY_AUTHENTICATION)",
+          "payer_login_data.authentication_data": "string",
+          "payer_prior_three_ds_authentication_data": "object",
+          "payer_prior_three_ds_authentication_data.authentication_method": "string|enum(AVS_VERIFIED,CHALLENGE_OCCURRED,FRICTIONLESS_AUTHENTICATION,OTHER_ISSUER_METHOD)",
+          "payer_prior_three_ds_authentication_data.acs_transaction_reference": "string",
+          "payer_prior_three_ds_authentication_data.authentication_timestamp": "string",
+          "payer_prior_three_ds_authentication_data.authentication_data": "string",
+          "recurring_authorization_data": "object",
+          "recurring_authorization_data.max_number_of_instalments": "string",
+          "recurring_authorization_data.frequency": "string",
+          "recurring_authorization_data.expiry_date": "string"
+        },
+        "examples": {
+          "Initiate - 3DS 2 Challenge": "be132f832563",
+          "Initiate - 3DS 2 Frictionless": "8a611abf8c63"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "time_last_updated": "string",
+            "transaction_type": "string|enum(REFUND,SALE)",
+            "status": "string|enum(AVAILABLE,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,FAILED,NOT_AUTHENTICATED,NOT_AVAILABLE,NOT_ENROLLED,SUCCESS_ATTEMPT_MADE,SUCCESS_AUTHENTICATED)",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+            "country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+            "source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+            "three_ds": "object",
+            "three_ds.server_trans_ref": "string",
+            "three_ds.acs_trans_ref": "string",
+            "three_ds.acs_reference_number": "string",
+            "three_ds.ds_trans_ref": "string",
+            "three_ds.eci": "string",
+            "three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+            "three_ds.status": "string|enum(AUTHENTICATION_ATTEMPTED_BUT_NOT_SUCCESSFUL,AUTHENTICATION_COULD_NOT_BE_PERFORMED,AUTHENTICATION_FAILED,AUTHENTICATION_ISSUER_REJECTED,AUTHENTICATION_SUCCESSFUL,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,DECOUPLED_AUTHENTICATION_CONFIRMED)",
+            "three_ds.status_reason": "string|enum(ACS_TECHNICAL_ISSUE,AUTHENTICATION_ATTEMPTED_BUT_NOT_PERFORMED,CARDHOLDER_NOT_ENROLLED_IN_SERVICE,CARD_AUTHENTICATION_FAILED,DECOUPLED_AUTHENTICATION_REQUIRED_BY_ACS,DECOUPLED_MAX_EXPIRY_TIME_EXCEEDED,EXCEEDS_ACS_MAXIMUM_CHALLENGES,EXCEEDS_AUTHENTICATION_FREQUENCY_LIMIT,EXPIRED_CARD,HIGH_CONFIDENCE,INSUFFICIENT_TIME_TO_AUTHENTICATE,INVALID_CARD_NUMBER,INVALID_TRANSACTION,LOW_CONFIDENCE,MEDIUM_CONFIDENCE,NON_PAYMENT_TRANSACTION_NOT_SUPPORTED,NO_CARD_RECORD,SCHEME_STATUS_REASON,SECURITY_FAILURE,STOLEN_CARD,SUSPECTED_FRAUD,THREERI_TRANSACTION_NOT_SUPPORTED,TRANSACTION_NOT_PERMITTED_TO_CARDHOLDER,TRANSACTION_TIMED_OUT_AT_THE_ACS,UNKNOWN_DEVICE,UNSUPPORTED_DEVICE,VERY_HIGH_CONFIDENCE)",
+            "three_ds.authentication_source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+            "three_ds.message_version": "string",
+            "three_ds.authentication_value": "string",
+            "three_ds.cardholder_response_info": "string",
+            "three_ds.message_category": "string|enum(NON_PAYMENT_AUTHENTICATION,PAYMENT_AUTHENTICATION)",
+            "three_ds.redirect_url": "string",
+            "three_ds.acs_challenge_request_url": "string",
+            "three_ds.challenge_status": "string|enum(MANDATED,NOT_MANDATED,UNKNOWN)",
+            "three_ds.challenge_model": "string|enum(DECOUPLED,DYNAMIC_CHALLENGE,OUT_OF_BAND_CHALLENGE,STATIC_CHALLENGE)",
+            "three_ds.session_data_field_name": "string|enum(MD,threeDSSessionData)",
+            "three_ds.message_type": "string|enum(CREQ,PAREQ)",
+            "three_ds.challenge_value": "string",
+            "three_ds.exemption_optimization_result": "string|enum(APPLY_EXEMPTION,BLOCK,CONTINUE,FORCE_SECURE)",
+            "three_ds.mobile_data": "object",
+            "three_ds.mobile_data.acs_signed_content": "string",
+            "three_ds.mobile_data.acs_rendering_type": "string",
+            "three_ds.mobile_data.acs_interface": "string",
+            "three_ds.mobile_data.acs_ui_template": "string",
+            "notifications": "object",
+            "notifications.challenge_return_url": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(CHECK_AVAILABILITY,GET_CHALLENGE_RESULT,INITIATE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "17628d74db07"
+    },
+    "authentications#get3DSResult": {
+      "key": "authentications#get3DSResult",
+      "slug": "authentications",
+      "operationId": "get3DSResult",
+      "method": "GET",
+      "path": "/authentications/{id}/result",
+      "summary": "Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Idempotency": "string",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": false,
+        "fields": {
+          "three_ds": "object",
+          "three_ds.challenge_result_value": "string"
+        },
+        "examples": {
+          "Obtain Result - 3DS 1": "05ef4ac76830",
+          "Obtain Result - 3DS 2": "44136fa355b3"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "status": "string|enum(AVAILABLE,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,FAILED,NOT_AUTHENTICATED,NOT_AVAILABLE,NOT_ENROLLED,SUCCESS_ATTEMPT_MADE,SUCCESS_AUTHENTICATED)",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+            "country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+            "source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+            "three_ds": "object",
+            "three_ds.acs_trans_ref": "string",
+            "three_ds.ds_trans_ref": "string",
+            "three_ds.server_trans_ref": "string",
+            "three_ds.acs_reference_number": "string",
+            "three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+            "three_ds.authentication_type": "string|enum(DECOUPLED,DYNAMIC_CHALLENGE,OUT_OF_BAND_CHALLENGE,STATIC_CHALLENGE)",
+            "three_ds.authentication_value": "string",
+            "three_ds.eci": "string",
+            "three_ds.status": "string|enum(AUTHENTICATION_ATTEMPTED_BUT_NOT_SUCCESSFUL,AUTHENTICATION_COULD_NOT_BE_PERFORMED,AUTHENTICATION_FAILED,AUTHENTICATION_ISSUER_REJECTED,AUTHENTICATION_SUCCESSFUL,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,DECOUPLED_AUTHENTICATION_CONFIRMED)",
+            "three_ds.status_reason": "string|enum(ACS_TECHNICAL_ISSUE,AUTHENTICATION_ATTEMPTED_BUT_NOT_PERFORMED,CARDHOLDER_NOT_ENROLLED_IN_SERVICE,CARD_AUTHENTICATION_FAILED,DECOUPLED_AUTHENTICATION_REQUIRED_BY_ACS,DECOUPLED_MAX_EXPIRY_TIME_EXCEEDED,EXCEEDS_ACS_MAXIMUM_CHALLENGES,EXCEEDS_AUTHENTICATION_FREQUENCY_LIMIT,EXPIRED_CARD,HIGH_CONFIDENCE,INSUFFICIENT_TIME_TO_AUTHENTICATE,INVALID_CARD_NUMBER,INVALID_TRANSACTION,LOW_CONFIDENCE,MEDIUM_CONFIDENCE,NON_PAYMENT_TRANSACTION_NOT_SUPPORTED,NO_CARD_RECORD,SCHEME_STATUS_REASON,SECURITY_FAILURE,STOLEN_CARD,SUSPECTED_FRAUD,THREERI_TRANSACTION_NOT_SUPPORTED,TRANSACTION_NOT_PERMITTED_TO_CARDHOLDER,TRANSACTION_TIMED_OUT_AT_THE_ACS,UNKNOWN_DEVICE,UNSUPPORTED_DEVICE,VERY_HIGH_CONFIDENCE)",
+            "three_ds.redirect_url": "string",
+            "three_ds.acs_challenge_request_url": "string",
+            "three_ds.authentication_request_type": "string|enum(ADD_CARD,CARDHOLDER_VERIFICATION,INSTALMENT_TRANSACTION,MAINTAIN_CARD,PAYMENT_TRANSACTION,RECURRING_TRANSACTION)",
+            "three_ds.acs_decoupled_response_indicator": "array",
+            "three_ds.acs_decoupled_response_indicator[]": "string|enum(DECOUPLED_AUTHENTICATION_NOT_UTILISED,DECOUPLED_AUTHENTICATION_UTILISED)",
+            "three_ds.whitelist_status": "string|enum(NOT_ELIGIBLE,NOT_WHITELISTED_BY_CARDHOLDER,PENDING_CARDHOLDER_CONFIRMATION,REJECTED_BY_CARDHOLDER,WHITELISTED_BY_CARDHOLDER,WHITELIST_STATUS_UNKNOWN)",
+            "three_ds.message_extension": "array",
+            "three_ds.message_extension[]": "string",
+            "notifications": "object",
+            "notifications.challenge_return_url": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(CHECK_AVAILABILITY,GET_CHALLENGE_RESULT,INITIATE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "ffa9ea2f2344"
+    },
+    "authentications#get-authentications-id": {
+      "key": "authentications#get-authentications-id",
+      "slug": "authentications",
+      "operationId": "get-authentications-id",
+      "method": "GET",
+      "path": "/authentications/{id}",
+      "summary": "Get Single Authentication",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "status": "string|enum(AVAILABLE,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,FAILED,NOT_AUTHENTICATED,NOT_AVAILABLE,NOT_ENROLLED,SUCCESS_ATTEMPT_MADE,SUCCESS_AUTHENTICATED)",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "channel": "string|enum(CNP,CP)",
+            "amount": "string",
+            "currency": "string|enum(AED,AFN,ALL,AMD,ANG,AOA,ARS,AUD,AWG,AZN,BBD,BDT,BGN,BHD,BIF,BMD,BND,BOB,BOV,BRL,BSD,BTN,BWP,BYN,BZD,CAD,CDF,CHF,CLF,CLP,CNY,COP,COU,CRC,CUC,CUP,CVE,CZK,DJF,DKK,DOP,DZD,EGP,ERN,ETB,EUR,FJD,FKP,GBP,GEL,GHS,GIP,GMD,GNF,GTQ,GYD,HKD,HNL,HRK,HTG,HUF,IDR,ILS,INR,IQD,IRR,ISK,JMD,JOD,JPY,KES,KGS,KHR,KMF,KPW,KRW,KWD,KZT,LAK,LBP,LKR,LRD,LSL,LYD,MAD,MDL,MGA,MKD,MMK,MNT,MOP,MRO,MUR,MVR,MWK,MXN,MYR,MZN,NAD,NGN,NIO,NOK,NPR,NZD,OMR,PAB,PEN,PGK,PHP,PKR,PLN,PYG,QAR,RON,RSD,RUB,RWF,SAR,SBD,SCR,SDG,SEK,SGD,SHP,SLL,SOS,SRD,SSP,STD,SVC,SYP,SZL,THB,TJS,TMT,TND,TOP,TRY,TTD,TWD,TZS,UAH,UGX,USD,UYU,UZS,VEF,VND,VUV,WST,XCD,XSU,YER,ZAR,ZMW,ZWL)",
+            "country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+            "source": "string|enum(BROWSER,MERCHANT_INITIATED,MOBILE_SDK)",
+            "payment_method": "object",
+            "payment_method.result": "string",
+            "payment_method.message": "string",
+            "payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+            "payment_method.fingerprint": "string",
+            "payment_method.fingerprint_presence_indicator": "string|enum(EXISTS,NEW)",
+            "payment_method.name": "string",
+            "payment_method.card": "object",
+            "payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "payment_method.card.authcode": "string",
+            "payment_method.card.brand_reference": "string",
+            "payment_method.card.masked_number_first6last4": "string",
+            "payment_method.card.cvv_indicator": "string|enum(ILLEGIBLE,NOT_PRESENT,PRESENT)",
+            "payment_method.card.cvv_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.card.avs_address_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.card.avs_postal_code_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "payment_method.three_ds": "object",
+            "payment_method.three_ds.acs_trans_ref": "string",
+            "payment_method.three_ds.acs_reference_number": "string",
+            "payment_method.three_ds.ds_trans_ref": "string",
+            "payment_method.three_ds.server_trans_ref": "string",
+            "payment_method.three_ds.liability_shift": "string|enum(,NO,UNSURE,YES)",
+            "payment_method.three_ds.value": "string",
+            "payment_method.three_ds.eci": "string",
+            "payment_method.three_ds.status": "string|enum(AUTHENTICATION_ATTEMPTED_BUT_NOT_SUCCESSFUL,AUTHENTICATION_COULD_NOT_BE_PERFORMED,AUTHENTICATION_FAILED,AUTHENTICATION_ISSUER_REJECTED,AUTHENTICATION_SUCCESSFUL,CHALLENGE_PREFERENCE_ACKNOWLEDGED_INFORMATIONAL_ONLY,CHALLENGE_REQUIRED,DECOUPLED_AUTHENTICATION_CONFIRMED)",
+            "payment_method.three_ds.status_reason": "string|enum(ACS_TECHNICAL_ISSUE,AUTHENTICATION_ATTEMPTED_BUT_NOT_PERFORMED,CARDHOLDER_NOT_ENROLLED_IN_SERVICE,CARD_AUTHENTICATION_FAILED,DECOUPLED_AUTHENTICATION_REQUIRED_BY_ACS,DECOUPLED_MAX_EXPIRY_TIME_EXCEEDED,EXCEEDS_ACS_MAXIMUM_CHALLENGES,EXCEEDS_AUTHENTICATION_FREQUENCY_LIMIT,EXPIRED_CARD,HIGH_CONFIDENCE,INSUFFICIENT_TIME_TO_AUTHENTICATE,INVALID_CARD_NUMBER,INVALID_TRANSACTION,LOW_CONFIDENCE,MEDIUM_CONFIDENCE,NON_PAYMENT_TRANSACTION_NOT_SUPPORTED,NO_CARD_RECORD,SCHEME_STATUS_REASON,SECURITY_FAILURE,STOLEN_CARD,SUSPECTED_FRAUD,THREERI_TRANSACTION_NOT_SUPPORTED,TRANSACTION_NOT_PERMITTED_TO_CARDHOLDER,TRANSACTION_TIMED_OUT_AT_THE_ACS,UNKNOWN_DEVICE,UNSUPPORTED_DEVICE,VERY_HIGH_CONFIDENCE)",
+            "payment_method.three_ds.message_category": "string|enum(NON_PAYMENT_AUTHENTICATION,PAYMENT_AUTHENTICATION)",
+            "payment_method.three_ds.message_version": "string",
+            "payment_method.three_ds.challenge_status": "string|enum(MANDATED,NOT_MANDATED,UNKNOWN)",
+            "action_create_id": "string",
+            "system": "object",
+            "system.mid": "string",
+            "system.tid": "string",
+            "system.name": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(CHECK_AVAILABILITY,GET_CHALLENGE_RESULT,INITIATE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "401": {
+          "description": "Unauthorized",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "404": {
+          "description": "Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not Implemented",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "504": {
+          "description": "Gateway Timeout",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "8c6d4c73665b"
+    }
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "slug": "batches",
+  "title": "Batches",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "batches#getSingleBatch": {
+      "key": "batches#getSingleBatch",
+      "slug": "batches",
+      "operationId": "getSingleBatch",
+      "method": "GET",
+      "path": "/batches/{id}",
+      "summary": "Get a single view of a Batch using the Global Payments Batch id.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "status": "string|enum(CLOSED,OPEN)",
+            "time_created": "string",
+            "time_closed": "string",
+            "open_action_id": "string",
+            "close_action_id": "string",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "site_reference": "string",
+            "device_reference": "string",
+            "batch_transaction_count": "number",
+            "amount": "string",
+            "currency": "string",
+            "gratuity_amount": "string",
+            "sales": "object",
+            "sales.count": "number",
+            "sales.amount": "string",
+            "refunds": "object",
+            "refunds.count": "number",
+            "refunds.amount": "string",
+            "funding_debit": "object",
+            "funding_debit.count": "number",
+            "funding_debit.amount": "string",
+            "funding_credit": "object",
+            "funding_credit.count": "number",
+            "funding_credit.amount": "string",
+            "brand_breakdown": "array",
+            "brand_breakdown[]": "object",
+            "brand_breakdown[].brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "brand_breakdown[].amount": "string",
+            "brand_breakdown[].count": "number",
+            "brand_breakdown[].gratuity_amount": "string",
+            "brand_breakdown[].sales": "object",
+            "brand_breakdown[].sales.count": "number",
+            "brand_breakdown[].sales.amount": "string",
+            "brand_breakdown[].refunds": "object",
+            "brand_breakdown[].refunds.count": "number",
+            "brand_breakdown[].refunds.amount": "string",
+            "brand_breakdown[].funding_debit": "object",
+            "brand_breakdown[].funding_debit.count": "number",
+            "brand_breakdown[].funding_debit.amount": "string",
+            "brand_breakdown[].funding_credit": "object",
+            "brand_breakdown[].funding_credit.count": "number",
+            "brand_breakdown[].funding_credit.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BATCH_LIST,BATCH_SINGLE,CLOSE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "4d3245b27697"
+    },
+    "batches#closeSingleBatch": {
+      "key": "batches#closeSingleBatch",
+      "slug": "batches",
+      "operationId": "closeSingleBatch",
+      "method": "POST",
+      "path": "/batches/{id}",
+      "summary": "Close a Batch using the Global Payments Batch id.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "status": "string|enum(CLOSED,OPEN)",
+            "time_created": "string",
+            "time_last_updated": "string",
+            "time_closed": "string",
+            "open_action_id": "string",
+            "close_action_id": "string",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "site_reference": "string",
+            "device_reference": "string",
+            "transaction_count": "number",
+            "amount": "string",
+            "currency": "string",
+            "gratuity_amount": "string",
+            "sales": "object",
+            "sales.count": "number",
+            "sales.amount": "string",
+            "refunds": "object",
+            "refunds.count": "number",
+            "refunds.amount": "string",
+            "funding_debit": "object",
+            "funding_debit.count": "number",
+            "funding_debit.amount": "string",
+            "funding_credit": "object",
+            "funding_credit.count": "number",
+            "funding_credit.amount": "string",
+            "brand_breakdown": "array",
+            "brand_breakdown[]": "object",
+            "brand_breakdown[].brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "brand_breakdown[].amount": "string",
+            "brand_breakdown[].count": "number",
+            "brand_breakdown[].gratuity_amount": "string",
+            "brand_breakdown[].sales": "object",
+            "brand_breakdown[].sales.count": "number",
+            "brand_breakdown[].sales.amount": "string",
+            "brand_breakdown[].refunds": "object",
+            "brand_breakdown[].refunds.count": "number",
+            "brand_breakdown[].refunds.amount": "string",
+            "brand_breakdown[].funding_debit": "object",
+            "brand_breakdown[].funding_debit.count": "number",
+            "brand_breakdown[].funding_debit.amount": "string",
+            "brand_breakdown[].funding_credit": "object",
+            "brand_breakdown[].funding_credit.count": "number",
+            "brand_breakdown[].funding_credit.amount": "string",
+            "host_breakdown": "object",
+            "host_breakdown.merchant_name": "string",
+            "host_breakdown.reference": "string",
+            "host_breakdown.amount": "string",
+            "host_breakdown.count": "number",
+            "host_breakdown.funding_debit": "object",
+            "host_breakdown.funding_debit.sales": "object",
+            "host_breakdown.funding_debit.sales.count": "number",
+            "host_breakdown.funding_debit.sales.amount": "string",
+            "host_breakdown.funding_debit.refunds": "object",
+            "host_breakdown.funding_debit.refunds.count": "number",
+            "host_breakdown.funding_debit.refunds.amount": "string",
+            "host_breakdown.funding_credit": "object",
+            "host_breakdown.funding_credit.sales": "object",
+            "host_breakdown.funding_credit.sales.count": "number",
+            "host_breakdown.funding_credit.sales.amount": "string",
+            "host_breakdown.funding_credit.refunds": "object",
+            "host_breakdown.funding_credit.refunds.count": "number",
+            "host_breakdown.funding_credit.refunds.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BATCH_LIST,BATCH_SINGLE,CLOSE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "4592efd69867"
+    },
+    "batches#get-batches-id-transactions": {
+      "key": "batches#get-batches-id-transactions",
+      "slug": "batches",
+      "operationId": "get-batches-id-transactions",
+      "method": "GET",
+      "path": "/batches/{id}/transactions",
+      "summary": "Get a List of Transactions Within a Batch",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "batch_transaction_count": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "site_reference": "string",
+            "device_reference": "string",
+            "filter": "object",
+            "filter.batch_id": "string",
+            "transactions": "array",
+            "transactions[]": "object",
+            "transactions[].id": "string",
+            "transactions[].time_created": "string",
+            "transactions[].status": "string|enum(BATCHED,CAPTURED)",
+            "transactions[].type": "string|enum(REFUND,SALE)",
+            "transactions[].amount": "string",
+            "transactions[].tax_amount": "string",
+            "transactions[].currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOP etc.,SGD,USD)",
+            "transactions[].gratuity_amount": "string",
+            "transactions[].surcharge_amount": "string",
+            "transactions[].cashback_amount": "string",
+            "transactions[].reference": "string",
+            "transactions[].payment_method": "object",
+            "transactions[].payment_method.name": "string",
+            "transactions[].payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+            "transactions[].payment_method.card": "object",
+            "transactions[].payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "transactions[].payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "transactions[].payment_method.card.masked_number_first6last4": "string",
+            "transactions[].payment_method.card.authcode": "string",
+            "transactions[].payment_method.card.cvv_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "transactions[].payment_method.card.avs_address": "string",
+            "transactions[].payment_method.card.avs_address_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "transactions[].payment_method.card.avs_postal_code_result": "string|enum(MATCHED,NOT_CHECKED,NOT_MATCHED)",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BATCH_LIST,BATCH_SINGLE,CLOSE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {
+            "List of Transactions within a Batch": "bfa215b40c98"
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "31e883bda79f"
+    },
+    "batches#post-batches": {
+      "key": "batches#post-batches",
+      "slug": "batches",
+      "operationId": "post-batches",
+      "method": "POST",
+      "path": "/batches",
+      "summary": "Close a Batch without using the Global Payments Batch id",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": {
+        "required": false,
+        "fields": {
+          "account_id": "string",
+          "account_name": "string",
+          "channel": "string|enum(CNP,CP)",
+          "currency": "string",
+          "country": "string|enum(AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW)",
+          "payment_methods": "array",
+          "payment_methods[]": "string|enum(APM,BANK_TRANSFER,BNPL,CARD,DIGITAL_WALLET,NETWORK_TOKEN)"
+        },
+        "examples": {
+          "Close a Batch ": "f3c6aef13fd7"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "status": "string|enum(CLOSED,OPEN)",
+            "time_created": "string",
+            "time_last_updated": "string",
+            "time_closed": "string",
+            "open_action_id": "string",
+            "close_action_id": "string",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "site_reference": "string",
+            "device_reference": "string",
+            "transaction_count": "number",
+            "amount": "string",
+            "currency": "string",
+            "gratuity_amount": "string",
+            "sales": "object",
+            "sales.count": "number",
+            "sales.amount": "string",
+            "refunds": "object",
+            "refunds.count": "number",
+            "refunds.amount": "string",
+            "funding_debit": "object",
+            "funding_debit.count": "number",
+            "funding_debit.amount": "string",
+            "funding_credit": "object",
+            "funding_credit.count": "number",
+            "funding_credit.amount": "string",
+            "brand_breakdown": "array",
+            "brand_breakdown[]": "object",
+            "brand_breakdown[].brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "brand_breakdown[].amount": "string",
+            "brand_breakdown[].count": "number",
+            "brand_breakdown[].gratuity_amount": "string",
+            "brand_breakdown[].sales": "object",
+            "brand_breakdown[].sales.count": "number",
+            "brand_breakdown[].sales.amount": "string",
+            "brand_breakdown[].refunds": "object",
+            "brand_breakdown[].refunds.count": "number",
+            "brand_breakdown[].refunds.amount": "string",
+            "brand_breakdown[].funding_debit": "object",
+            "brand_breakdown[].funding_debit.count": "number",
+            "brand_breakdown[].funding_debit.amount": "string",
+            "brand_breakdown[].funding_credit": "object",
+            "brand_breakdown[].funding_credit.count": "number",
+            "brand_breakdown[].funding_credit.amount": "string",
+            "host_breakdown": "object",
+            "host_breakdown.merchant_name": "string",
+            "host_breakdown.reference": "string",
+            "host_breakdown.amount": "string",
+            "host_breakdown.count": "number",
+            "host_breakdown.funding_debit": "object",
+            "host_breakdown.funding_debit.sales": "object",
+            "host_breakdown.funding_debit.sales.count": "number",
+            "host_breakdown.funding_debit.sales.amount": "string",
+            "host_breakdown.funding_debit.refunds": "object",
+            "host_breakdown.funding_debit.refunds.count": "number",
+            "host_breakdown.funding_debit.refunds.amount": "string",
+            "host_breakdown.funding_credit": "object",
+            "host_breakdown.funding_credit.sales": "object",
+            "host_breakdown.funding_credit.sales.count": "number",
+            "host_breakdown.funding_credit.sales.amount": "string",
+            "host_breakdown.funding_credit.refunds": "object",
+            "host_breakdown.funding_credit.refunds.count": "number",
+            "host_breakdown.funding_credit.refunds.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(BATCH_LIST,BATCH_SINGLE,CLOSE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "c101bbeb0280"
+    }
+  }
+}
