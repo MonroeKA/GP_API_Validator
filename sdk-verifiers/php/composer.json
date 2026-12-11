@@ -1,5 +1,5 @@
 {
     "require": {
-        "globalpayments/php-sdk": "14.4.2"
+        "globalpayments/php-sdk": "14.9.0"
     }
 }
