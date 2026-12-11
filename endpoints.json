@@ -8,5 +8,10 @@
     "name": "Create a link",
     "url": "https://developer.globalpayments.com/api/links#post-links",
     "liveTest": true
+  },
+  {
+    "name": "Get a Single Sale or Refund Transaction",
+    "url": "https://developer.globalpayments.com/api/transactions#getSingleSaleOrRefundTransaction",
+    "liveTest": false
   }
 ]

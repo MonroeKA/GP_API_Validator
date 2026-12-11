@@ -22,13 +22,14 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { withPortalBrowser, discoverApiOperations, downloadOpenApiSpec, portalOperationUrl } from './lib/portal.js';
-import { buildDocsSnapshot, listOperations, operationToExtractedData } from './lib/spec.js';
+import { buildDocsSnapshot, hashValue, listOperations, operationToExtractedData } from './lib/spec.js';
 import { collectSdkState } from './lib/sdk.js';
+import { lifecycleToLiveResult, runSandboxTransactionLifecycle } from './lib/transaction-lifecycle.js';
 import {
     CATEGORIES, diffDocs, diffNavVsSpec, diffSdks, liveTestFindings, sdkVerificationFindings,
     applyIgnores, groupFindingsByKey
 } from './lib/drift.js';
-import { loadEnvVars, validateSdkConfiguration, testAllSnippets, verifyAllGlobalPaymentsSdks } from './lib/pipeline.js';
+import { generateFreshToken, loadEnvVars, validateSdkConfiguration, testAllSnippets, verifyAllGlobalPaymentsSdks } from './lib/pipeline.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXIT_OK = 0;
@@ -200,6 +201,29 @@ async function runLiveTests(specs, liveConfig, args) {
     return results;
 }
 
+async function runPaymentLifecycle(spec, config, args) {
+    const operation = listOperations(spec, 'transactions')
+        .find(op => op.operationId === 'createSaleOrRefundTransaction');
+    if (!operation) throw new Error('The published transactions spec has no sale operation');
+
+    const extractedData = operationToExtractedData(
+        spec,
+        operation,
+        portalOperationUrl('transactions', operation.operationId)
+    );
+    const saleExample = Object.entries(extractedData.requestExamples)
+        .find(([name, example]) => /MOTO/i.test(name) && example.body?.payment_method?.card?.number)?.[1];
+    if (!saleExample) throw new Error('The published transactions spec has no documented CNP MOTO sale example');
+
+    const tokenData = await generateFreshToken();
+    return runSandboxTransactionLifecycle({
+        saleExample,
+        tokenData,
+        amount: config.paymentLifecycle?.amount ?? '100',
+        timeoutMs: args.liveTimeoutMs
+    });
+}
+
 function summarizeLiveResult(live) {
     const scenarios = [];
     for (const [example, exampleResult] of Object.entries(live.testResults?.exampleTests || {})) {
@@ -215,6 +239,24 @@ function summarizeLiveResult(live) {
         }
     }
     return { key: live.key, method: live.method, path: live.path, error: live.error, blockedByPermissions: live.blockedByPermissions || [], scenarios };
+}
+
+function summarizePaymentLifecycle(lifecycle) {
+    if (!lifecycle) return null;
+    return {
+        reference: lifecycle.reference || null,
+        amount: lifecycle.amount || null,
+        currency: lifecycle.currency || null,
+        blockedByPermissions: !!lifecycle.blockedByPermissions,
+        error: lifecycle.error || null,
+        steps: (lifecycle.steps || []).map(step => ({
+            name: step.name,
+            statusCode: step.statusCode,
+            outcome: step.skipped ? 'skipped' : step.matched ? 'matched' : 'mismatch',
+            errorCode: step.errorCode || null,
+            note: step.note || null
+        }))
+    };
 }
 
 function xmlEscape(value) {
@@ -251,6 +293,20 @@ function buildMarkdown(report) {
             lines.push(`| ${sdk.language} (\`${sdk.packageName}\`) | ${sdk.pinnedVersion ?? '?'} | ${sdk.latestVersion ?? '?'} | ${sdk.endpointsNotReferenced} | ${sdk.fieldGaps} |`);
         }
         lines.push('');
+    }
+    if (report.paymentLifecycle) {
+        const lifecycle = report.paymentLifecycle;
+        lines.push('## Sandbox transaction lifecycle', '');
+        if (lifecycle.error) lines.push(`Could not run: ${lifecycle.error}`, '');
+        else {
+            lines.push(`Sale → retrieve → refund: ${lifecycle.amount || '?'} ${lifecycle.currency || ''} (sandbox reference \`${lifecycle.reference || 'not created'}\`)`, '');
+            lines.push('| Step | Result | HTTP | Note |', '|---|---|---:|---|');
+            for (const step of lifecycle.steps) {
+                lines.push(`| ${step.name} | ${step.outcome} | ${step.statusCode ?? '—'} | ${step.note || step.errorCode || ''} |`);
+            }
+            if (lifecycle.blockedByPermissions) lines.push('', '> Sandbox app lacks permission; no sale was created.');
+            lines.push('');
+        }
     }
 
     const groups = groupFindingsByKey(report.findings);
@@ -358,14 +414,32 @@ async function main() {
         }
 
         let liveResults = [];
+        let paymentLifecycle = null;
         if (!args.skipLive && !discoveryFailed && !args.updateBaseline) {
             const configErrors = validateSdkConfiguration(await loadEnvVars());
             if (configErrors.length > 0) {
                 log(`⚠️  Skipping live tests: ${configErrors.join('; ')}`);
             } else {
                 liveResults = await runLiveTests(specs, config.liveTest, args);
-                findings.push(...liveTestFindings(liveResults));
                 liveChecksPerformed = true;
+                if (specs.transactions && config.paymentLifecycle?.enabled !== false) {
+                    try {
+                        paymentLifecycle = await runPaymentLifecycle(specs.transactions, config, args);
+                    } catch (error) {
+                        paymentLifecycle = { error: error.message, steps: [] };
+                    }
+                    const lifecycleResult = paymentLifecycle.steps.length > 0
+                        ? lifecycleToLiveResult(paymentLifecycle)
+                        : {
+                            key: 'transactions#createSaleOrRefundTransaction',
+                            method: 'POST',
+                            path: '/transactions (sandbox sale → retrieve → refund)',
+                            error: paymentLifecycle.error,
+                            testResults: null
+                        };
+                    liveResults.push(lifecycleResult);
+                }
+                findings.push(...liveTestFindings(liveResults));
                 log('🔐 Verifying SDK authentication...');
                 findings.push(...sdkVerificationFindings(await verifyAllGlobalPaymentsSdks()));
                 sdkVerificationPerformed = true;
@@ -435,6 +509,7 @@ async function main() {
             })),
             ignored: ignored.map(({ operation, ...rest }) => rest),
             liveTests: liveResults.map(summarizeLiveResult),
+            paymentLifecycle: summarizePaymentLifecycle(paymentLifecycle),
             sdks: sdkState && Object.fromEntries(Object.entries(sdkState).map(([id, state]) => [id, {
                 language: state.language,
                 packageName: state.packageName,
