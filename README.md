@@ -96,7 +96,7 @@ Type `/` and press Tab to list commands. Keep typing to filter. Unique prefixes 
 
 | Command | What it does |
 |---|---|
-| `/validate [flags]` | Validate `endpoints.json` or `--url <docs-url>`. Accepts the same flags as `node cli.js`. |
+| `/validate [flags]` | Validate `endpoints.json`, or pass a docs URL directly (`/validate <docs-url>` is the same as `--url`). Accepts the same flags as `node cli.js`. |
 | `/monitor [flags]` | Check portal docs, sandbox behavior, and SDKs for drift. Accepts the same flags as `node monitor.js`. |
 | `/baseline [flags]` | Accept the current portal and SDK state (`monitor.js --update-baseline --skip-live`). |
 | `/endpoints` | List the endpoints used by `/validate` |
@@ -125,8 +125,12 @@ and reports results in machine-readable form. `/validate` in the shell runs this
 # Validate every URL listed in endpoints.json (extraction + live sandbox test + SDK verification)
 node cli.js
 
-# Validate a single URL
+# Validate a single operation
 node cli.js --url "https://developer.globalpayments.com/api/accounts#getMerchantAccounts"
+
+# Validate every operation on an API reference page (omit #operationId).
+# Live testing replays every documented request on the page, including writes, against the sandbox.
+node cli.js --url "https://developer.globalpayments.com/api/accounts"
 
 # Validate a custom list of URLs
 node cli.js --urls-file path/to/endpoints.json

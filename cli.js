@@ -22,6 +22,8 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { extractFromUrl, testAllSnippets } from './lib/pipeline.js';
+import { downloadOpenApiSpec, parsePortalApiUrl, portalOperationUrl, withPortalBrowser } from './lib/portal.js';
+import { listOperations } from './lib/spec.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -39,7 +41,7 @@ function printHelp() {
 Usage: node cli.js [options]
 
 Options:
-  --url <docs-url>            Validate a single Global Payments developer portal URL
+  --url <docs-url>            Validate a portal URL; an API page without #operationId validates every operation on it
   --urls-file <path>          JSON file listing URLs to validate (default: endpoints.json)
   --extract-only              Skip live sandbox API testing; only verify the docs page can be parsed
   --out <path>                Write the JSON report here (default: results/report-<timestamp>.json)
@@ -159,6 +161,31 @@ async function loadUrlList(args) {
     });
 }
 
+// An API reference page URL without #operationId expands to every operation it documents.
+async function expandApiPages(entries, specCache) {
+    const expanded = [];
+    for (const entry of entries) {
+        const target = parsePortalApiUrl(entry.url);
+        if (!target || target.operationId) {
+            expanded.push(entry);
+            continue;
+        }
+        if (!specCache.has(target.slug)) {
+            specCache.set(target.slug, await withPortalBrowser(browser => downloadOpenApiSpec(browser, target.slug)));
+        }
+        const operations = listOperations(specCache.get(target.slug), target.slug);
+        console.error(`📄 /api/${target.slug}: validating all ${operations.length} documented operation(s)`);
+        for (const op of operations) {
+            expanded.push({
+                ...entry,
+                name: `${entry.name === entry.url ? target.slug : entry.name} › ${op.summary || op.operationId}`,
+                url: portalOperationUrl(target.slug, op.operationId)
+            });
+        }
+    }
+    return expanded;
+}
+
 function withTimeout(promise, timeoutMs, label) {
     let timer;
     const timeout = new Promise((_, reject) => {
@@ -216,7 +243,7 @@ async function validateOneUrl(entry, args) {
     };
 
     try {
-        const extractedData = await withTimeout(extractFromUrl(entry.url), args.timeoutMs, `Extraction of ${entry.url}`);
+        const extractedData = await withTimeout(extractFromUrl(entry.url, { specCache: args.specCache }), args.timeoutMs, `Extraction of ${entry.url}`);
 
         let testResults = null;
         if (entry.liveTest && extractedData.method && extractedData.url) {
@@ -278,7 +305,13 @@ async function ensureParentDir(filePath) {
 }
 
 async function main() {
-    const args = parseArgs(process.argv.slice(2));
+    let args;
+    try {
+        args = parseArgs(process.argv.slice(2));
+    } catch (error) {
+        console.error(`❌ ${error.message}. Run with --help for usage.`);
+        return EXIT_INFRA_ERROR;
+    }
 
     if (args.help) {
         printHelp();
@@ -291,8 +324,9 @@ async function main() {
     }
 
     let urlList;
+    args.specCache = new Map();
     try {
-        urlList = await loadUrlList(args);
+        urlList = await expandApiPages(await loadUrlList(args), args.specCache);
     } catch (error) {
         console.log = originalConsoleLog;
         console.error(`❌ ${error.message}`);

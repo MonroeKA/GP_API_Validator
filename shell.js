@@ -15,7 +15,7 @@ import path from 'path';
 import readline from 'readline';
 import {
     BANNER, ROOT, c, complete, credentialStatus, environmentBadge, exitNote, fileExists,
-    listReports, renderHelp, renderReport, resolveCommand, table, tokenize
+    listReports, normalizeValidateArgs, renderHelp, renderReport, resolveCommand, table, tokenize
 } from './lib/shell.js';
 
 const HISTORY_FILE = path.join(os.homedir(), '.gp-api-validator-history');
@@ -116,7 +116,10 @@ async function showReport(args) {
 }
 
 function toolVersion(command, args) {
-    const result = spawnSync(command, args, { encoding: 'utf8', shell: process.platform === 'win32', timeout: 15000 });
+    // Windows needs a shell to resolve mvn.cmd/composer.bat; args are fixed literals.
+    const result = process.platform === 'win32'
+        ? spawnSync([command, ...args].join(' '), { encoding: 'utf8', shell: true, timeout: 15000 })
+        : spawnSync(command, args, { encoding: 'utf8', timeout: 15000 });
     if (result.status !== 0) return null;
     return `${result.stdout}${result.stderr}`.split('\n').map(line => line.trim()).find(Boolean) || 'installed';
 }
@@ -202,7 +205,7 @@ async function execute(tokens, { interactive }) {
         case 'reports': code = await showReports(); break;
         case 'report': code = await showReport(args); break;
         case 'doctor': code = await doctor(); break;
-        default: code = await runScript(command, args);
+        default: code = await runScript(command, command.name === 'validate' ? normalizeValidateArgs(args) : args);
     }
 
     if (interactive && command.script && code !== 0) {

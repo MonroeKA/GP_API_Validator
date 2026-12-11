@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { complete, credentialStatus, renderReport, resolveCommand, tokenize } from '../lib/shell.js';
+import { complete, credentialStatus, normalizeValidateArgs, renderReport, resolveCommand, tokenize } from '../lib/shell.js';
 
 test('tokenize keeps quoted arguments together', () => {
     assert.deepEqual(tokenize(`/validate --url "https://x.test/a b" --out 'r 1.json'`),
@@ -27,6 +27,12 @@ test('complete suggests commands, unused flags, and comma-separated page slugs',
     const [slugs, fragment] = complete('/monitor --only links,acc');
     assert.equal(fragment, 'links,acc');
     assert.ok(slugs.includes('links,accounts'));
+});
+
+test('normalizeValidateArgs treats a bare docs URL as --url', () => {
+    assert.deepEqual(normalizeValidateArgs(['https://developer.globalpayments.com/api/accounts', '--extract-only']),
+        ['--url', 'https://developer.globalpayments.com/api/accounts', '--extract-only']);
+    assert.deepEqual(normalizeValidateArgs(['--url', 'https://x.test/a']), ['--url', 'https://x.test/a']);
 });
 
 test('credentialStatus never exposes credential values', () => {

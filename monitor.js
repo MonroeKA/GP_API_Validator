@@ -333,7 +333,13 @@ function buildMarkdown(report) {
 }
 
 async function main() {
-    const args = parseArgs(process.argv.slice(2));
+    let args;
+    try {
+        args = parseArgs(process.argv.slice(2));
+    } catch (error) {
+        console.error(`❌ ${error.message}. Run with --help for usage.`);
+        return EXIT_INFRA_ERROR;
+    }
     if (args.help) {
         printHelp();
         return EXIT_OK;
