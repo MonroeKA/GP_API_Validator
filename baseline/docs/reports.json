@@ -1,0 +1,87 @@
+{
+  "slug": "reports",
+  "title": "Reports",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "reports#get-reports": {
+      "key": "reports#get-reports",
+      "slug": "reports",
+      "operationId": "get-reports",
+      "method": "GET",
+      "path": "/reports",
+      "summary": "Transaction Summary Report",
+      "deprecated": false,
+      "parameters": {
+        "query:payment_method.category": "string|enum(APM,BANK_TRANSFER,CARD,DIGITAL_WALLETS,UNKNOWN)",
+        "query:type": "string!|enum(TRANSACTION_SUMMARY)",
+        "query:payment_method.brand": "string|enum(ALIPAY,AMEX,APPLE_PAY,CUP,DINERS,DISCOVER,GIROPAY,GOOGLE_PAY,IDEAL,JCB,MASTERCARD,OPEN_BANKING,PAYPAL,SOFORT,TESTPAY,VISA,WECHAT)",
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page": "number",
+            "paging.page_size": "number",
+            "paging.order_by": "string",
+            "paging.order": "string|enum(ASC,DESC)",
+            "reports": "array",
+            "reports[]": "object",
+            "reports[].type": "string|enum(TRANSACTION_SUMMARY)",
+            "reports[].summary": "object",
+            "reports[].summary.sales": "object",
+            "reports[].summary.sales.count": "number",
+            "reports[].summary.sales.amount": "string",
+            "reports[].summary.refunds": "object",
+            "reports[].summary.refunds.count": "number",
+            "reports[].summary.refunds.amount": "string",
+            "reports[].payment_method_breakdown": "array",
+            "reports[].payment_method_breakdown[]": "object",
+            "reports[].payment_method_breakdown[].category": "string|enum(APM,BANK_TRANSFER,CARD,DIGITAL_WALLETS,UNKNOWN)",
+            "reports[].payment_method_breakdown[].brand": "string|enum(ALIPAY,AMEX,APPLE_PAY,CUP,DINERS,DISCOVER,GIROPAY,GOOGLE_PAY,IDEAL,JCB,MASTERCARD,OPEN_BANKING,PAYPAL,SOFORT,TESTPAY,VISA,WECHAT)",
+            "reports[].payment_method_breakdown[].count": "number",
+            "reports[].payment_method_breakdown[].amount": "string",
+            "reports[].payment_method_breakdown[].gratuity_amount": "string",
+            "reports[].payment_method_breakdown[].sales": "object",
+            "reports[].payment_method_breakdown[].sales.count": "number",
+            "reports[].payment_method_breakdown[].sales.amount": "string",
+            "reports[].payment_method_breakdown[].refunds": "object",
+            "reports[].payment_method_breakdown[].refunds.count": "number",
+            "reports[].payment_method_breakdown[].refunds.amount": "string",
+            "reports[].payment_method_breakdown[].reversals": "object",
+            "reports[].payment_method_breakdown[].reversals.count": "number",
+            "reports[].payment_method_breakdown[].reversals.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(REPORT_LIST)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINE,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "c66a2fa4b629"
+    }
+  }
+}

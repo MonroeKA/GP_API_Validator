@@ -1,0 +1,9 @@
+{
+  "$comment": "Configuration for monitor.js (API / SDK / developer-portal drift monitor). See README.md#drift-monitoring.",
+  "liveTest": {
+    "$comment": "GET operations without path parameters are live-tested automatically (read-only, no sandbox fixtures needed). Use include to opt other operations in by key (<slug>#<operationId>) and exclude to opt any out.",
+    "include": ["links#post-links"],
+    "exclude": []
+  },
+  "ignore": []
+}

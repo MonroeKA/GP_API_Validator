@@ -1,0 +1,1054 @@
+{
+  "slug": "settlement-reporting",
+  "title": "Settlement Reporting",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "settlement-reporting#getMonthlyFeeReportist": {
+      "key": "settlement-reporting#getMonthlyFeeReportist",
+      "slug": "settlement-reporting",
+      "operationId": "getMonthlyFeeReportist",
+      "method": "GET",
+      "path": "/settlement/reports/monthly-fees",
+      "summary": "Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.",
+      "deprecated": false,
+      "parameters": {
+        "query:account_name": "string!",
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "query:system.mid": "string",
+        "query:system.hierarchy": "string",
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Authorization": "string!",
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order": "string|enum(ASC,DESC)",
+        "query:order_by": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page": "number",
+            "paging.page_size": "number",
+            "paging.order_by": "string",
+            "paging.order": "string|enum(ASC,DESC)",
+            "monthly_fees": "array",
+            "monthly_fees[]": "object",
+            "monthly_fees[].time_created": "string",
+            "monthly_fees[].status": "string|enum(ESTIMATED,FINALIZED)",
+            "monthly_fees[].amount": "string",
+            "monthly_fees[].currency": "string",
+            "monthly_fees[].interchange_amount": "string",
+            "monthly_fees[].assessment_amount": "string",
+            "monthly_fees[].authorization_amount": "string",
+            "monthly_fees[].chargeback_amount": "string",
+            "monthly_fees[].supplies_amount": "string",
+            "monthly_fees[].device_amount": "string",
+            "monthly_fees[].discount_amount": "string",
+            "monthly_fees[].other_amount": "string",
+            "monthly_fees[].transaction_count": "number",
+            "monthly_fees[].sales": "object",
+            "monthly_fees[].sales.count": "number",
+            "monthly_fees[].sales.amount": "string",
+            "monthly_fees[].refunds": "object",
+            "monthly_fees[].refunds.count": "number",
+            "monthly_fees[].refunds.amount": "string",
+            "monthly_fees[].passthrough": "object",
+            "monthly_fees[].passthrough.amount": "string",
+            "monthly_fees[].merchant": "object",
+            "monthly_fees[].merchant.name": "string",
+            "monthly_fees[].merchant.address": "object",
+            "monthly_fees[].merchant.address.line_1": "string",
+            "monthly_fees[].merchant.address.line_2": "string",
+            "monthly_fees[].merchant.address.line_3": "string",
+            "monthly_fees[].merchant.address.city": "string",
+            "monthly_fees[].merchant.address.state": "string",
+            "monthly_fees[].merchant.address.postal_code": "string",
+            "monthly_fees[].merchant.address.country": "string",
+            "monthly_fees[].system": "object",
+            "monthly_fees[].system.mid": "string",
+            "monthly_fees[].system.hierarchy": "string",
+            "monthly_fees[].system.name": "string",
+            "monthly_fees[].system.dba": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(MONTHLY_FEES_LIST)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINE,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "f0d02e6c6f87"
+    },
+    "settlement-reporting#getSettledDisputes": {
+      "key": "settlement-reporting#getSettledDisputes",
+      "slug": "settlement-reporting",
+      "operationId": "getSettledDisputes",
+      "method": "GET",
+      "path": "/settlement/disputes",
+      "summary": "Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.",
+      "deprecated": false,
+      "parameters": {
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order": "string|enum(ASC,DESC)",
+        "query:order_by": "string",
+        "query:arn": "string",
+        "query:brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+        "query:status": "string|enum(FUNDED)",
+        "query:stage": "string|enum(ARBITRATION,CHARGEBACK,COMPLIANCE,GOODFAITH,PRE_ARBITRATION,PRE_COMPLIANCE,RETRIEVAL,REVERSAL,SECOND_CHARGEBACK)",
+        "query:from_stage_time_created": "string",
+        "query:to_stage_time_created": "string",
+        "query:system.mid": "string",
+        "query:system.hierarchy": "string",
+        "query:account_name": "string!",
+        "query:order.reference": "string",
+        "query:from_deposit_time_created": "string",
+        "query:to_deposit_time_created": "string",
+        "query:id": "string",
+        "query:deposit.id": "string",
+        "query:brand_reference": "string",
+        "query:authcode": "string",
+        "query:reference": "string",
+        "query:number_first6": "string",
+        "query:number_last4": "string",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.status": "string|enum(FUNDED)",
+            "filter.from_deposit_time_created": "string",
+            "filter.to_deposit_time_created": "string",
+            "paging": "object",
+            "paging.page": "number",
+            "paging.page_size": "number",
+            "paging.order_by": "string",
+            "paging.order": "string|enum(ASC,DESC)",
+            "disputes": "array",
+            "disputes[]": "object",
+            "disputes[].id": "string",
+            "disputes[].status": "string|enum(FUNDED)",
+            "disputes[].stage": "string|enum(ARBITRATION,CHARGEBACK,COMPLIANCE,GOODFAITH,PRE_ARBITRATION,PRE_COMPLIANCE,RETRIEVAL,REVERSAL,SECOND_CHARGEBACK)",
+            "disputes[].stage_time_created": "string",
+            "disputes[].funding_type": "string",
+            "disputes[].deposit_id": "string",
+            "disputes[].deposit_time_created": "string",
+            "disputes[].amount": "string",
+            "disputes[].currency": "string",
+            "disputes[].system": "object",
+            "disputes[].system.mid": "string",
+            "disputes[].system.tid": "string",
+            "disputes[].system.hierarchy": "string",
+            "disputes[].system.name": "string",
+            "disputes[].system.dba": "string",
+            "disputes[].reason_code": "string|enum(FRAUD,GOODS_BROKEN,NON_DELIVERY)",
+            "disputes[].reason_description": "string",
+            "disputes[].time_to_respond_by": "string",
+            "disputes[].result": "string|enum(ACCEPTED,FULFILLED,LOST,PENDING,WON)",
+            "disputes[].last_adjustment_amount": "string",
+            "disputes[].last_adjustment_currency": "string",
+            "disputes[].last_adjustment_funding": "string|enum(CREDIT,DEBIT,NONE)",
+            "disputes[].last_adjustment_time_created": "string",
+            "disputes[].transaction": "object",
+            "disputes[].transaction.time_created": "string",
+            "disputes[].transaction.merchant_time_created": "string",
+            "disputes[].transaction.type": "string|enum(REFUND,SALE)",
+            "disputes[].transaction.amount": "string",
+            "disputes[].transaction.currency": "string",
+            "disputes[].transaction.reference": "string",
+            "disputes[].transaction.payment_method": "object",
+            "disputes[].transaction.payment_method.card": "object",
+            "disputes[].transaction.payment_method.card.masked_number_first6last4": "string",
+            "disputes[].transaction.payment_method.card.arn": "string",
+            "disputes[].transaction.payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "disputes[].transaction.payment_method.card.authcode": "string",
+            "disputes[].transaction.payment_method.card.brand_reference": "string",
+            "disputes[].transaction.order": "object",
+            "disputes[].transaction.order.reference": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(DISPUTE_LIST)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINED,ERROR,PENDING,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "88d2fde7621e"
+    },
+    "settlement-reporting#getSettledTransactions": {
+      "key": "settlement-reporting#getSettledTransactions",
+      "slug": "settlement-reporting",
+      "operationId": "getSettledTransactions",
+      "method": "GET",
+      "path": "/settlement/transactions",
+      "summary": "Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.\n",
+      "deprecated": false,
+      "parameters": {
+        "query:type": "string|enum(REFUND,SALE)",
+        "query:amount": "string",
+        "query:number_first6": "string",
+        "query:number_last4": "string",
+        "query:account_name": "string!",
+        "query:brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+        "query:brand_reference": "string",
+        "query:authcode": "string",
+        "query:reference": "string",
+        "query:status": "string|enum(FUNDED)",
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "query:order.reference": "string",
+        "query:account_id": "string",
+        "query:deposit_status": "string|enum(DELAYED,FUNDED,IRREG,RELEASED,RESERVED)",
+        "query:arn": "string",
+        "query:deposit_id": "string",
+        "query:from_deposit_time_created": "string",
+        "query:to_deposit_time_created": "string",
+        "query:from_batch_time_created": "string",
+        "query:to_batch_time_created": "string",
+        "query:from_time_created_reference": "string",
+        "query:to_time_created_reference": "string",
+        "query:system.mid": "string",
+        "query:system.tid": "string",
+        "query:system.hierarchy": "string",
+        "query:system.dba": "string",
+        "query:fees.charge_type": "string",
+        "query:fees.total_amount_decimal": "string",
+        "query:fees.interchange.program": "string",
+        "query:fees.interchange.per_item_flat_amount_decimal": "string",
+        "query:fees.interchange.per_item_calculated_amount_decimal": "string",
+        "query:fees.interchange.percentage": "string",
+        "query:fees.interchange.percentage_amount_decimal": "string",
+        "query:fees.interchange.total_rate": "string",
+        "query:fees.interchange.total_amount_decimal": "string",
+        "query:fees.discount.rate_1_percentage": "string",
+        "query:fees.discount.rate_2_percentage": "string",
+        "query:fees.discount.total_amount_decimal": "string",
+        "query:fees.exchange_rate": "string",
+        "query:fees.assessment_total_amount_decimal": "string",
+        "query:fees.assessment_1.description": "string",
+        "query:fees.assessment_2.description": "string",
+        "query:fees.assessment_3.description": "string",
+        "query:fees.assessment_4.description": "string",
+        "query:fees.assessment_5.description": "string",
+        "query:fees.assessment_1.percentage": "string",
+        "query:fees.assessment_2.percentage": "string",
+        "query:fees.assessment_3.percentage": "string",
+        "query:fees.assessment_4.percentage": "string",
+        "query:fees.assessment_5.percentage": "string",
+        "query:fees.assessment_1.amount_decimal": "string",
+        "query:fees.assessment_2.amount_decimal": "string",
+        "query:fees.assessment_3.amount_decimal": "string",
+        "query:fees.assessment_4.amount_decimal": "string",
+        "query:fees.assessment_5.amount_decimal": "string",
+        "query:fees.mark_up.dcc_percentage": "string",
+        "query:fees.mark_up.multicurrency_percentage": "string",
+        "query:fees.fixed_amount_decimal": "string",
+        "query:fees.tax_amount_decimal": "string",
+        "query:settlement_code": "string",
+        "query:settlement_transaction_reference": "string",
+        "query:merchant_id": "string",
+        "query:merchant_name": "string",
+        "query:merchant_amount": "string",
+        "query:charge_type_region": "string",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string",
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order": "string|enum(ASC,DESC)",
+        "query:order_by": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_deposit_time_created": "string",
+            "filter.to_deposit_time_created": "string",
+            "paging": "object",
+            "paging.page_size": "number",
+            "paging.page": "number",
+            "paging.order": "string|enum(ASC,DESC)",
+            "paging.order_by": "string",
+            "transactions": "array",
+            "transactions[]": "object",
+            "transactions[].id": "string",
+            "transactions[].settlement_transaction_reference": "string",
+            "transactions[].time_created": "string",
+            "transactions[].status": "string|enum(FUNDED)",
+            "transactions[].type": "string|enum(REFUND,SALE)",
+            "transactions[].amount": "string",
+            "transactions[].currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOP etc.,SGD,USD)",
+            "transactions[].cashback_amount": "string",
+            "transactions[].merchant_amount": "string",
+            "transactions[].merchant_currency": "string|enum(CAD,CHF,EUR,GBP,HKD,MOP etc.,SGD,USD)",
+            "transactions[].discount_amount": "string",
+            "transactions[].merchant_discount_amount": "string",
+            "transactions[].tax_in_merchant_amount": "string|enum(false,true)",
+            "transactions[].tax_amount": "string",
+            "transactions[].merchant_tax_amount": "string",
+            "transactions[].reference": "string",
+            "transactions[].time_created_reference": "string",
+            "transactions[].deposit_id": "string",
+            "transactions[].deposit_time_created": "string",
+            "transactions[].deposit_status": "string|enum(FUNDED)",
+            "transactions[].deposit_amount": "string",
+            "transactions[].batch_id": "string",
+            "transactions[].batch_time_created": "string",
+            "transactions[].order": "object",
+            "transactions[].order.reference": "string",
+            "transactions[].payment_method": "object",
+            "transactions[].payment_method.entry_mode": "string|enum(CHIP,CONTACTLESS_CHIP,CONTACTLESS_SWIPE,ECOM,IN_APP,MAIL,MANUAL,MOTO,PHONE,PRESENT,SWIPE,UNKNOWN)",
+            "transactions[].payment_method.card": "object",
+            "transactions[].payment_method.card.brand": "string|enum(AMEX,CUP,DINERS,DISCOVER,JCB,MASTERCARD,VISA)",
+            "transactions[].payment_method.card.authcode": "string",
+            "transactions[].payment_method.card.brand_reference": "string",
+            "transactions[].payment_method.card.masked_number_first6last4": "string",
+            "transactions[].payment_method.card.settlement_code": "string",
+            "transactions[].payment_method.card.funding": "string|enum(CASH_BENEFITS,CREDIT,DEBIT,FOOD_STAMP,PREPAID)",
+            "transactions[].payment_method.card.arn": "string",
+            "transactions[].fees": "object",
+            "transactions[].fees.total_amount_decimal": "string",
+            "transactions[].fees.other_fees_amount_decimal": "string",
+            "transactions[].fees.fixed_amount_decimal": "string",
+            "transactions[].fees.tax_amount_decimal": "string",
+            "transactions[].fees.assessment_total_amount_decimal": "string",
+            "transactions[].fees.charge_type": "string",
+            "transactions[].fees.charge_type_description": "string",
+            "transactions[].fees.charge_type_region": "string",
+            "transactions[].fees.exchange_rate": "string",
+            "transactions[].fees.interchange": "object",
+            "transactions[].fees.interchange.total_amount_decimal": "string",
+            "transactions[].fees.interchange.total_rate": "string",
+            "transactions[].fees.interchange.program": "string",
+            "transactions[].fees.interchange.percentage": "string",
+            "transactions[].fees.interchange.percentage_amount_decimal": "string",
+            "transactions[].fees.interchange.per_item_flat_amount_decimal": "string",
+            "transactions[].fees.interchange.per_item_calculated_amount_decimal": "string",
+            "transactions[].fees.discount": "object",
+            "transactions[].fees.discount.rate_1_percentage": "string",
+            "transactions[].fees.discount.rate_2_percentage": "string",
+            "transactions[].fees.discount.total_amount_decimal": "string",
+            "transactions[].fees.assessment_1": "object",
+            "transactions[].fees.assessment_1.description": "string",
+            "transactions[].fees.assessment_1.percentage": "string",
+            "transactions[].fees.assessment_1.amount_decimal": "string",
+            "transactions[].fees.assessment_2": "object",
+            "transactions[].fees.assessment_2.description": "string",
+            "transactions[].fees.assessment_2.percentage": "string",
+            "transactions[].fees.assessment_2.amount_decimal": "string",
+            "transactions[].fees.assessment_3": "object",
+            "transactions[].fees.assessment_3.description": "string",
+            "transactions[].fees.assessment_3.percentage": "string",
+            "transactions[].fees.assessment_3.amount_decimal": "string",
+            "transactions[].fees.assessment_4": "object",
+            "transactions[].fees.assessment_4.description": "string",
+            "transactions[].fees.assessment_4.percentage": "string",
+            "transactions[].fees.assessment_4.amount_decimal": "string",
+            "transactions[].fees.assessment_5": "object",
+            "transactions[].fees.assessment_5.description": "string",
+            "transactions[].fees.assessment_5.percentage": "string",
+            "transactions[].fees.assessment_5.amount_decimal": "string",
+            "transactions[].fees.mark_up": "object",
+            "transactions[].fees.mark_up.dcc_percentage": "string",
+            "transactions[].fees.mark_up.multicurrency_percentage": "string",
+            "transactions[].system": "object",
+            "transactions[].system.mid": "string",
+            "transactions[].system.tid": "string",
+            "transactions[].system.hierarchy": "string",
+            "transactions[].system.name": "string",
+            "transactions[].system.dba": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(TRANSACTION_LIST)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(DECLINED,ERROR,PENDING,SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "197a9645aefb"
+    },
+    "settlement-reporting#getDepositList": {
+      "key": "settlement-reporting#getDepositList",
+      "slug": "settlement-reporting",
+      "operationId": "getDepositList",
+      "method": "GET",
+      "path": "/settlement/deposits",
+      "summary": "Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.",
+      "deprecated": false,
+      "parameters": {
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order": "string|enum(ASC,DESC)",
+        "query:order_by": "string",
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "query:id": "string",
+        "query:status": "string",
+        "query:amount": "string",
+        "query:masked_account_number_last4": "string",
+        "query:system.mid": "string",
+        "query:system.hierarchy": "string",
+        "query:account_name": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page": "number",
+            "paging.page_size": "number",
+            "paging.order_by": "string",
+            "paging.order": "string|enum(ASC,DESC)",
+            "deposits": "array",
+            "deposits[]": "object",
+            "deposits[].id": "string",
+            "deposits[].time_created": "string",
+            "deposits[].status": "string",
+            "deposits[].funding_type": "string",
+            "deposits[].amount": "string",
+            "deposits[].currency": "string",
+            "deposits[].aggregation_model": "string",
+            "deposits[].bank_transfer": "object",
+            "deposits[].bank_transfer.masked_account_number_last4": "string",
+            "deposits[].bank_transfer.bank": "object",
+            "deposits[].bank_transfer.bank.code": "string",
+            "deposits[].system": "object",
+            "deposits[].system.mid": "string",
+            "deposits[].system.hierarchy": "string",
+            "deposits[].system.name": "string",
+            "deposits[].system.dba": "string",
+            "deposits[].sales": "object",
+            "deposits[].sales.count": "number",
+            "deposits[].sales.amount": "string",
+            "deposits[].refunds": "object",
+            "deposits[].refunds.count": "number",
+            "deposits[].refunds.amount": "string",
+            "deposits[].disputes": "object",
+            "deposits[].disputes.chargebacks": "object",
+            "deposits[].disputes.chargebacks.count": "number",
+            "deposits[].disputes.chargebacks.amount": "string",
+            "deposits[].disputes.reversals": "object",
+            "deposits[].disputes.reversals.count": "number",
+            "deposits[].disputes.reversals.amount": "string",
+            "deposits[].discounts": "object",
+            "deposits[].discounts.count": "number",
+            "deposits[].discounts.amount": "string",
+            "deposits[].fees": "object",
+            "deposits[].fees.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(DEPOSIT_LIST,DEPOSIT_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "f9b0c6a819ec"
+    },
+    "settlement-reporting#getDepositSingle": {
+      "key": "settlement-reporting#getDepositSingle",
+      "slug": "settlement-reporting",
+      "operationId": "getDepositSingle",
+      "method": "GET",
+      "path": "/settlement/deposits/{id}",
+      "summary": "Get the details of a single Deposit using its unique id.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "time_created": "string",
+            "status": "string",
+            "funding_type": "string",
+            "amount": "string",
+            "currency": "string",
+            "aggregation_model": "string",
+            "bank_transfer": "object",
+            "bank_transfer.masked_account_number_last4": "string",
+            "bank_transfer.bank": "object",
+            "bank_transfer.bank.code": "string",
+            "system": "object",
+            "system.mid": "string",
+            "system.hierarchy": "string",
+            "system.name": "string",
+            "system.dba": "string",
+            "sales": "object",
+            "sales.count": "number",
+            "sales.amount": "string",
+            "refunds": "object",
+            "refunds.count": "number",
+            "refunds.amount": "string",
+            "disputes": "object",
+            "disputes.chargebacks": "object",
+            "disputes.chargebacks.count": "number",
+            "disputes.chargebacks.amount": "string",
+            "disputes.reversals": "object",
+            "disputes.reversals.count": "number",
+            "disputes.reversals.amount": "string",
+            "discounts": "object",
+            "discounts.count": "number",
+            "discounts.amount": "string",
+            "fees": "object",
+            "fees.amount": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(DEPOSIT_LIST,DEPOSIT_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "265b69172f26"
+    }
+  }
+}

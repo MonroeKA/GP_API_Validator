@@ -1,0 +1,518 @@
+[
+  {
+    "slug": "access-token",
+    "operationId": "getAccessToken",
+    "method": "POST",
+    "label": "Create"
+  },
+  {
+    "slug": "accounts",
+    "operationId": "getMerchantAccounts",
+    "method": "GET",
+    "label": "Accounts"
+  },
+  {
+    "slug": "accounts",
+    "operationId": "getAccountSingle",
+    "method": "GET",
+    "label": "Account"
+  },
+  {
+    "slug": "accounts",
+    "operationId": "editAccountSingle",
+    "method": "PATCH",
+    "label": "Edit Account"
+  },
+  {
+    "slug": "accounts",
+    "operationId": "get-accounts-FMA_id",
+    "method": "GET",
+    "label": "FMA Account"
+  },
+  {
+    "slug": "actions",
+    "operationId": "getActionList",
+    "method": "GET",
+    "label": "Actions"
+  },
+  {
+    "slug": "actions",
+    "operationId": "getActionSingle",
+    "method": "GET",
+    "label": "Action"
+  },
+  {
+    "slug": "authentications",
+    "operationId": "check3DSAvailability",
+    "method": "POST",
+    "label": "Check Availability"
+  },
+  {
+    "slug": "authentications",
+    "operationId": "initiate3DS",
+    "method": "POST",
+    "label": "Initiate"
+  },
+  {
+    "slug": "authentications",
+    "operationId": "get3DSResult",
+    "method": "GET",
+    "label": "Result"
+  },
+  {
+    "slug": "authentications",
+    "operationId": "get-authentications",
+    "method": "GET",
+    "label": "List Authentications"
+  },
+  {
+    "slug": "authentications",
+    "operationId": "get-authentications-id",
+    "method": "GET",
+    "label": "Get Single Authentication"
+  },
+  {
+    "slug": "batches",
+    "operationId": "getSingleBatch",
+    "method": "GET",
+    "label": "Batch"
+  },
+  {
+    "slug": "batches",
+    "operationId": "closeSingleBatch",
+    "method": "POST",
+    "label": "Close a Batch"
+  },
+  {
+    "slug": "batches",
+    "operationId": "get-batches-id-transactions",
+    "method": "GET",
+    "label": "Transactions Within a Batch"
+  },
+  {
+    "slug": "batches",
+    "operationId": "post-batches",
+    "method": "POST",
+    "label": "Close a Batch without Batch id"
+  },
+  {
+    "slug": "consents",
+    "operationId": "post-consents",
+    "method": "POST",
+    "label": "Create a Consent"
+  },
+  {
+    "slug": "consents",
+    "operationId": "get-consents-id",
+    "method": "GET",
+    "label": "Get a Consent"
+  },
+  {
+    "slug": "consents",
+    "operationId": "post-consents-id-cancel",
+    "method": "POST",
+    "label": "Cancel a Consent"
+  },
+  {
+    "slug": "currency-conversion",
+    "operationId": "requestDCC",
+    "method": "POST",
+    "label": "Convert Amount"
+  },
+  {
+    "slug": "currency-conversion",
+    "operationId": "Download-DCC-BIN-Ranges-List",
+    "method": "GET",
+    "label": "BIN Ranges"
+  },
+  {
+    "slug": "disputes",
+    "operationId": "acceptDispute",
+    "method": "POST",
+    "label": "Accept"
+  },
+  {
+    "slug": "disputes",
+    "operationId": "challengeDispute",
+    "method": "POST",
+    "label": "Challenge"
+  },
+  {
+    "slug": "disputes",
+    "operationId": "getSingleDispute",
+    "method": "GET",
+    "label": "Dispute"
+  },
+  {
+    "slug": "disputes",
+    "operationId": "getDisputes",
+    "method": "GET",
+    "label": "Disputes"
+  },
+  {
+    "slug": "disputes",
+    "operationId": "getDisputeDocument",
+    "method": "GET",
+    "label": "Document"
+  },
+  {
+    "slug": "files",
+    "operationId": "post-files",
+    "method": "POST",
+    "label": "Create URL"
+  },
+  {
+    "slug": "files",
+    "operationId": "get-files",
+    "method": "GET",
+    "label": "List Files"
+  },
+  {
+    "slug": "files",
+    "operationId": "put-upload-file",
+    "method": "PATCH",
+    "label": "Upload File"
+  },
+  {
+    "slug": "files",
+    "operationId": "get-file",
+    "method": "GET",
+    "label": "Get File Details"
+  },
+  {
+    "slug": "funds",
+    "operationId": "fundMerchant",
+    "method": "POST",
+    "label": "Fund"
+  },
+  {
+    "slug": "funds",
+    "operationId": "getFund",
+    "method": "GET",
+    "label": "Get a Fund"
+  },
+  {
+    "slug": "funds",
+    "operationId": "listFunds",
+    "method": "GET",
+    "label": "List Funds"
+  },
+  {
+    "slug": "installments",
+    "operationId": "createInstallment",
+    "method": "POST",
+    "label": "Create"
+  },
+  {
+    "slug": "links",
+    "operationId": "post-links",
+    "method": "POST",
+    "label": "Create"
+  },
+  {
+    "slug": "links",
+    "operationId": "get-links-id",
+    "method": "GET",
+    "label": "Link"
+  },
+  {
+    "slug": "links",
+    "operationId": "get-links",
+    "method": "GET",
+    "label": "Links"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "boardMerchant",
+    "method": "POST",
+    "label": "Board Merchant"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "getMerchants",
+    "method": "GET",
+    "label": "Merchants"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "editMerchant",
+    "method": "PATCH",
+    "label": "Edit Merchant"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "getMerchantSingle",
+    "method": "GET",
+    "label": "Merchant Info"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "UploadMerchantDocumentation",
+    "method": "POST",
+    "label": "Upload Merchant Docs"
+  },
+  {
+    "slug": "merchant",
+    "operationId": "AddressLookup",
+    "method": "GET",
+    "label": "Addresses"
+  },
+  {
+    "slug": "payers",
+    "operationId": "post-payer",
+    "method": "POST",
+    "label": "Create a Payer"
+  },
+  {
+    "slug": "payers",
+    "operationId": "patch-payer-id",
+    "method": "PATCH",
+    "label": "Edit a Payer"
+  },
+  {
+    "slug": "payers",
+    "operationId": "get-payers-id",
+    "method": "GET",
+    "label": "Get a Payer"
+  },
+  {
+    "slug": "payers",
+    "operationId": "get-ucp-payers",
+    "method": "GET",
+    "label": "Get List of Payers"
+  },
+  {
+    "slug": "payers",
+    "operationId": "delete-payers-id",
+    "method": "DELETE",
+    "label": "Delete a payer"
+  },
+  {
+    "slug": "reports",
+    "operationId": "get-reports",
+    "method": "GET",
+    "label": "Transaction Summary Report"
+  },
+  {
+    "slug": "orders",
+    "operationId": "createOrder",
+    "method": "POST",
+    "label": "Create an Order"
+  },
+  {
+    "slug": "orders",
+    "operationId": "completeOrder",
+    "method": "POST",
+    "label": "Complete an Order"
+  },
+  {
+    "slug": "orders",
+    "operationId": "getOrder",
+    "method": "GET",
+    "label": "An Order"
+  },
+  {
+    "slug": "orders",
+    "operationId": "getOrders",
+    "method": "GET",
+    "label": "Orders"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "post-payment-method",
+    "method": "POST",
+    "label": "Create"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "get-payment-methods",
+    "method": "GET",
+    "label": "List of Payment Methods"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "get-payment-methods-id",
+    "method": "GET",
+    "label": "Single Payment Method"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "patch-payment-methods-id",
+    "method": "PATCH",
+    "label": "Edit"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "post-payment-methods-id-detokenize",
+    "method": "POST",
+    "label": "Detokenize"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "delete-payment-methods-id",
+    "method": "POST",
+    "label": "Delete"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "post-payment-methods-search",
+    "method": "POST",
+    "label": "Search"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "generate-cryptogram-2",
+    "method": "POST",
+    "label": "Generate Cryptogram from Token"
+  },
+  {
+    "slug": "payment-methods-tokenization",
+    "operationId": "generate-cryptogram",
+    "method": "POST",
+    "label": "Generate Cryptogram from Stored Token"
+  },
+  {
+    "slug": "settlement-reporting",
+    "operationId": "getMonthlyFeeReportist",
+    "method": "GET",
+    "label": "Monthly Fee Report List"
+  },
+  {
+    "slug": "settlement-reporting",
+    "operationId": "getSettledDisputes",
+    "method": "GET",
+    "label": "Settled Disputes"
+  },
+  {
+    "slug": "settlement-reporting",
+    "operationId": "getSettledTransactions",
+    "method": "GET",
+    "label": "Settled Transactions"
+  },
+  {
+    "slug": "settlement-reporting",
+    "operationId": "getDepositList",
+    "method": "GET",
+    "label": "Deposit List"
+  },
+  {
+    "slug": "settlement-reporting",
+    "operationId": "getDepositSingle",
+    "method": "GET",
+    "label": "Single Deposit"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "createSaleOrRefundTransaction",
+    "method": "POST",
+    "label": "Create"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "getSingleSaleOrRefundTransaction",
+    "method": "GET",
+    "label": "Transaction"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "getSaleAndRefundTransactions",
+    "method": "GET",
+    "label": "Transactions"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "createRefundTransactionFromSale",
+    "method": "POST",
+    "label": "Refund"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "reverseTransaction",
+    "method": "POST",
+    "label": "Reverse"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "captureSaleTransaction",
+    "method": "POST",
+    "label": "Capture"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "incrementExistingTransaction",
+    "method": "POST",
+    "label": "Increment"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "adjustSaleTransaction",
+    "method": "POST",
+    "label": "Adjust"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "reauthSaleTransaction",
+    "method": "POST",
+    "label": "ReAuth"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "confirmTransaction",
+    "method": "POST",
+    "label": "Confirm"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "splitTransaction",
+    "method": "POST",
+    "label": "Split"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "ChallengeDispute",
+    "method": "POST",
+    "label": "Challenge"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "post-transactions-id-hold",
+    "method": "POST",
+    "label": "Hold"
+  },
+  {
+    "slug": "transactions",
+    "operationId": "post-transactions-id-release",
+    "method": "POST",
+    "label": "Release"
+  },
+  {
+    "slug": "transfers",
+    "operationId": "post-transfers-pushfund",
+    "method": "POST",
+    "label": "Transfer"
+  },
+  {
+    "slug": "transfers",
+    "operationId": "reverseExistingSplit",
+    "method": "POST",
+    "label": "Reverse Transfer"
+  },
+  {
+    "slug": "transfers",
+    "operationId": "getTransfer",
+    "method": "GET",
+    "label": "Single Transfer"
+  },
+  {
+    "slug": "transfers",
+    "operationId": "listTransfers",
+    "method": "GET",
+    "label": "List Transfers"
+  },
+  {
+    "slug": "verifications",
+    "operationId": "createVerification",
+    "method": "POST",
+    "label": "Verify"
+  }
+]

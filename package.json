@@ -10,7 +10,9 @@
     "start": "node server.js",
     "dev": "node server.js",
     "validate": "node cli.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "monitor": "node monitor.js",
+    "monitor:baseline": "node monitor.js --update-baseline --skip-live",
+    "test": "node --test test/"
   },
   "keywords": [
     "api",

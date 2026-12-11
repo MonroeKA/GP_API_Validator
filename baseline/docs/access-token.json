@@ -1,0 +1,164 @@
+{
+  "slug": "access-token",
+  "title": "Access Token",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "access-token#getAccessToken": {
+      "key": "access-token#getAccessToken",
+      "slug": "access-token",
+      "operationId": "getAccessToken",
+      "method": "POST",
+      "path": "/accesstoken",
+      "summary": "Create a bearer access token.",
+      "deprecated": false,
+      "parameters": {
+        "header:Content-type": "string!",
+        "header:X-GP-Version": "string!"
+      },
+      "requestBody": {
+        "required": true,
+        "fields": {
+          "app_id": "string!",
+          "nonce": "string!",
+          "secret": "string!",
+          "grant_type": "string!|enum(client_credentials)",
+          "seconds_to_expire": "number",
+          "restricted_token": "any|enum(NO,YES)",
+          "interval_to_expire": "string|enum(10_MINUTES,12_HOURS,1_HOUR,30_MINUTES,3_HOURS,5_MINUTES,6_HOURS,DAY,WEEK)",
+          "permissions": "array",
+          "permissions[]": "any|enum(AUT_POST_Check_Availability,AUT_POST_Initiate,AUT_POST_Results,TRN_GET_List,TRN_GET_Single,TRN_POST_Authorize,TRN_POST_Capture,TRN_POST_Refund,TRN_POST_Reverse,VER_POST_Verify)"
+        },
+        "examples": {
+          "Get Access Token": "aa27a96294bd",
+          "Get Access Token - Set Permissions": "ea07ed50490a"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "token": "string",
+            "type": "string|enum(Bearer)",
+            "scope": "object",
+            "scope.merchant_id": "string",
+            "scope.merchant_name": "string",
+            "scope.accounts": "array",
+            "scope.accounts[]": "object",
+            "scope.accounts[].id": "string",
+            "scope.accounts[].name": "string",
+            "scope.accounts[].permissions": "array",
+            "scope.accounts[].permissions[]": "any|enum(AUT_POST_Check_Availability,AUT_POST_Initiate,AUT_POST_Results,TRN_GET_List,TRN_GET_Single,TRN_POST_Authorize,TRN_POST_Capture,TRN_POST_Refund,TRN_POST_Reverse,VER_POST_Verify)",
+            "app_id": "string",
+            "app_name": "string",
+            "time_created": "string",
+            "seconds_to_expire": "number",
+            "interval_to_expire": "string|enum(10_MINUTES,12_HOURS,1_HOUR,30_MINUTES,3_HOURS,5_MINUTES,6_HOURS,DAY,WEEK)",
+            "email": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Not Authenticated",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "404": {
+          "description": "Resource Not Found",
+          "fields": {},
+          "errorCodes": [],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        },
+        "502": {
+          "description": "Bad Gateway",
+          "fields": {
+            "error_code": "string|enum(UNAUTHORIZED_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNAUTHORIZED_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "504": {
+          "description": "Timeout",
+          "fields": {
+            "error_code": "string|enum(TIMEOUT_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50008)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "TIMEOUT_DOWNSTREAM"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "e285c1f683fd"
+    }
+  }
+}

@@ -1,0 +1,1766 @@
+{
+  "node": {
+    "language": "Node.js",
+    "packageName": "globalpayments-api",
+    "pinnedVersion": "3.11.01",
+    "coverage": {
+      "access-token#getAccessToken": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "restricted_token"
+        ]
+      },
+      "accounts#editAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "card_replacement_reason"
+        ]
+      },
+      "accounts#get-accounts-FMA_id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getMerchantAccounts": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#check3DSAvailability": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "crv",
+          "decoupled_challenge_return_url",
+          "kty"
+        ]
+      },
+      "authentications#get-authentications": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get-authentications-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get3DSResult": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#initiate3DS": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "acct_info",
+          "reorder_indicator"
+        ]
+      },
+      "batches#closeSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#get-batches-id-transactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#getSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#post-batches": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "consents#get-consents": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#get-consents-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#post-consents": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "amount_capped",
+          "amount_variance",
+          "building_name",
+          "contact_phone",
+          "day_of_month",
+          "day_of_week",
+          "end_date",
+          "interval",
+          "interval_count",
+          "max_count",
+          "merchant_category_code",
+          "po_box_number",
+          "shipping_cost",
+          "shipping_type",
+          "start_date",
+          "supported_payment_methods",
+          "week_of_month"
+        ]
+      },
+      "consents#post-consents-id-cancel": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#Download-DCC-BIN-Ranges-List": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#requestDCC": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "transaction_type"
+        ]
+      },
+      "disputes#acceptDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#challengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputeDocument": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getSingleDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#get-file": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "files#get-files": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "files#post-files": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "files#put-upload-file": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#fundMerchant": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#getFund": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#listFunds": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "installments#create-installment": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "eligible_plans",
+          "funding_mode",
+          "max_amount",
+          "max_time_unit_number",
+          "network_token",
+          "program",
+          "terms"
+        ]
+      },
+      "links#get-links": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#get-links-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#post-links": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "address_override",
+          "allowed_payment_methods",
+          "app_email",
+          "app_ids",
+          "billing_address_required",
+          "card_type",
+          "cardholder_name",
+          "currency_conversion_mode",
+          "digital_wallets",
+          "display_configuration",
+          "email_content",
+          "email_subject",
+          "expiration_date",
+          "funding_mode",
+          "iframe_dimensions_domain",
+          "iframe_response_domain",
+          "images ",
+          "ip_subnet_mask",
+          "max_amount",
+          "max_time_unit_number",
+          "payment_method_configuration",
+          "referrer_url",
+          "shippable",
+          "shipping_address_enabled",
+          "subscriber_content",
+          "surcharge",
+          "terms",
+          "transaction_configuration",
+          "usage_limit"
+        ]
+      },
+      "merchant#AddressLookup": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#boardMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "account_holder_type",
+          "attestations",
+          "average_ticket_sales_amount",
+          "batch_close_time",
+          "birth_country",
+          "building_name",
+          "building_number",
+          "cin",
+          "citizenship_country",
+          "configurations",
+          "contact_phone",
+          "equity_percentage",
+          "fingerprint_id",
+          "highest_ticket_sales_amount",
+          "international_code",
+          "job_title",
+          "legal_entity",
+          "legal_name",
+          "merchant_category_code",
+          "middle_name",
+          "months_at_address",
+          "national_id_reference",
+          "notification_email",
+          "payment_processing_statistics",
+          "persons",
+          "post_town",
+          "pricing_profile",
+          "registration_number",
+          "subsriber_number",
+          "tax_id_reference",
+          "time_of_attestation",
+          "total_monthly_sales_amount"
+        ]
+      },
+      "merchant#editMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "account_holder_type",
+          "average_ticket_sales_amount",
+          "birth_country",
+          "cin",
+          "citizenship_country",
+          "contact_phone",
+          "equity_percentage",
+          "highest_ticket_sales_amount",
+          "international_code",
+          "job_title",
+          "legal_name",
+          "merchant_category_code",
+          "middle_name",
+          "national_id_reference",
+          "notification_email",
+          "payment_processing_statistics",
+          "persons",
+          "pricing_profile",
+          "status_change_reason",
+          "tax_id_reference",
+          "total_monthly_sales_amount",
+          "webstite"
+        ]
+      },
+      "merchant#getMerchants": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#getMerchantSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#UploadMerchantDocumentation": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "orders#completeOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#createOrder": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "account_name_format",
+          "batch_close_time",
+          "contact_phone",
+          "manufacturer_model",
+          "pricing_profile"
+        ]
+      },
+      "orders#getOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#getOrders": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#delete-payers-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#get-payers-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#get-ucp-payers": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#patch-payer-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#post-payer": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#delete-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram-2": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "network_token"
+        ]
+      },
+      "payment-methods-tokenization#get-payment-methods": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#get-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#patch-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-method": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-methods-id-detokenize": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#post-payment-methods-search": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "reports#get-reports": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getMonthlyFeeReportist": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#adjustSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#captureSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "capture_sequence",
+          "room_tax_amount",
+          "total_capture_count"
+        ]
+      },
+      "transactions#ChallengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "file_format"
+        ]
+      },
+      "transactions#confirmTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#createRefundTransactionFromSale": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount",
+          "taxes"
+        ]
+      },
+      "transactions#createSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "account_holder_type",
+          "additional_merchant_details",
+          "airline",
+          "alternate_charge",
+          "amount_label",
+          "application_version",
+          "attendance_modes",
+          "authorization_modes",
+          "brand_payer_status",
+          "business_phone",
+          "capabilities",
+          "card_update",
+          "check_for_duplicate",
+          "clinic_amount",
+          "consent",
+          "contract_reference",
+          "countries",
+          "data_type_indicator",
+          "decoupled_challenge_return_url",
+          "decrypt",
+          "decryption_required",
+          "deferred_time_created",
+          "dental_amount",
+          "discounts",
+          "display_line_count",
+          "dpa_reference",
+          "enabled_response",
+          "entry_modes",
+          "establishment_name",
+          "flight_number",
+          "fraud",
+          "grace_period_count",
+          "gratuity_prompt_mode",
+          "healthcare",
+          "iias_qualified",
+          "inquiry_phone",
+          "iso_reference",
+          "item_quantity",
+          "legs",
+          "location",
+          "max_pin_count",
+          "merchant_benefits_reference",
+          "merchant_category_code",
+          "merchant_email",
+          "network_token",
+          "network_token_expiry_month",
+          "network_token_expiry_year",
+          "number_reference_identifier",
+          "os",
+          "payer_reference",
+          "payer_relationship_mode",
+          "payer_verifications",
+          "payment_account_reference_mode",
+          "payment_code",
+          "payment_code_initiator",
+          "payment_facilitator",
+          "pin_key_serial_number",
+          "prescription_amount",
+          "prescription_number",
+          "print_receipt_mode",
+          "priority_order",
+          "program",
+          "program_type",
+          "qr_code_image_url",
+          "qr_code_time_expired_at",
+          "redirect_data",
+          "redirect_http_method",
+          "room_tax_amount",
+          "sequence_number",
+          "serial_number",
+          "service_address",
+          "site_reference",
+          "sub_merchant_business_phone",
+          "sub_merchant_city",
+          "sub_merchant_country",
+          "sub_merchant_name",
+          "sub_merchant_postal_code",
+          "sub_merchant_reference",
+          "sub_merchant_state",
+          "surcharge_type",
+          "swipe_reason",
+          "tax_amount_label",
+          "tax_id_reference",
+          "terminal_id",
+          "terms",
+          "time_checked_in",
+          "time_checked_out",
+          "time_of_arrival",
+          "time_of_depature",
+          "token_format",
+          "total_capture_count",
+          "track_emulated",
+          "track_number",
+          "user_reference",
+          "vision_amount",
+          "voucher_code",
+          "voucher_number"
+        ]
+      },
+      "transactions#getSaleAndRefundTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#getSingleSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#incrementExistingTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "room_tax_amount"
+        ]
+      },
+      "transactions#post-transactions-id-hold": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#post-transactions-id-release": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#reauthSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount",
+          "taxes"
+        ]
+      },
+      "transactions#reverseTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "reversal_reason",
+          "sequence_number",
+          "serial_number"
+        ]
+      },
+      "transactions#splitTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "recipient_account_id"
+        ]
+      },
+      "transactions#synchronizeDevice": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "serial_number"
+        ]
+      },
+      "transfers#getTransfer": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#listTransfers": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#post-transfers-pushfund": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "recipient_account_id",
+          "recipient_account_name",
+          "usable_balance_mode"
+        ]
+      },
+      "transfers#reverseExistingSplit": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "verifications#createVerification": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "additional_merchant_details",
+          "attendance_modes",
+          "authorization_modes",
+          "business_phone",
+          "capabilities",
+          "card_capture",
+          "card_update",
+          "decryption_required",
+          "display_line_count",
+          "enabled_response",
+          "entry_modes",
+          "fraud",
+          "inquiry_phone",
+          "landline_phone ",
+          "location",
+          "max_pin_count",
+          "payer_verifications",
+          "verification_level"
+        ]
+      }
+    }
+  },
+  "php": {
+    "language": "PHP",
+    "packageName": "globalpayments/php-sdk",
+    "pinnedVersion": "14.4.2",
+    "coverage": {
+      "access-token#getAccessToken": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#editAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "card_replacement_reason"
+        ]
+      },
+      "accounts#get-accounts-FMA_id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getMerchantAccounts": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#check3DSAvailability": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "crv",
+          "decoupled_challenge_return_url",
+          "kty",
+          "x",
+          "y"
+        ]
+      },
+      "authentications#get-authentications": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get-authentications-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get3DSResult": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#initiate3DS": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "acct_info"
+        ]
+      },
+      "batches#closeSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#get-batches-id-transactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#getSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#post-batches": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "consents#get-consents": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#get-consents-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#post-consents": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "amount_capped",
+          "amount_variance",
+          "building_name",
+          "day_of_month",
+          "day_of_week",
+          "digital_wallet",
+          "end_date",
+          "fees",
+          "interval",
+          "interval_count",
+          "max_count",
+          "payment_type",
+          "po_box_number",
+          "shipping_cost",
+          "shipping_type",
+          "start_date",
+          "supported_payment_methods",
+          "week_of_month"
+        ]
+      },
+      "consents#post-consents-id-cancel": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#Download-DCC-BIN-Ranges-List": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#requestDCC": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#acceptDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#challengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputeDocument": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getSingleDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#get-file": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#get-files": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#post-files": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#put-upload-file": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#fundMerchant": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#getFund": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#listFunds": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "installments#create-installment": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "encryption",
+          "network_token"
+        ]
+      },
+      "links#get-links": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#get-links-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#post-links": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "authentication",
+          "email_content",
+          "email_subject",
+          "images ",
+          "message_type",
+          "subscriber_content"
+        ]
+      },
+      "merchant#AddressLookup": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#boardMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "attestations",
+          "batch_close_time",
+          "birth_country",
+          "building_name",
+          "building_number",
+          "cin",
+          "citizenship_country",
+          "configurations",
+          "fingerprint_id",
+          "legal_entity",
+          "months_at_address",
+          "post_town",
+          "registration_number",
+          "subsriber_number",
+          "time_of_attestation"
+        ]
+      },
+      "merchant#editMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "birth_country",
+          "cin",
+          "citizenship_country",
+          "webstite"
+        ]
+      },
+      "merchant#getMerchants": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#getMerchantSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#UploadMerchantDocumentation": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "orders#completeOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#createOrder": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "account_name_format",
+          "batch_close_time",
+          "manufacturer_model"
+        ]
+      },
+      "orders#getOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#getOrders": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#delete-payers-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#get-payers-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#get-ucp-payers": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#patch-payer-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#post-payer": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#delete-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram-2": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "network_token"
+        ]
+      },
+      "payment-methods-tokenization#get-payment-methods": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#get-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#patch-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-method": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-methods-id-detokenize": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#post-payment-methods-search": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "reports#get-reports": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getMonthlyFeeReportist": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#adjustSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#captureSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "room_tax_amount"
+        ]
+      },
+      "transactions#ChallengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "file_format"
+        ]
+      },
+      "transactions#confirmTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#createRefundTransactionFromSale": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount",
+          "percentage",
+          "taxes"
+        ]
+      },
+      "transactions#createSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "additional_merchant_details",
+          "airline",
+          "alternate_charge",
+          "amount_label",
+          "application_version",
+          "attendance_modes",
+          "authentication",
+          "authorization_modes",
+          "bnpl",
+          "brand_payer_status",
+          "business_phone",
+          "capabilities",
+          "card_update",
+          "check_for_duplicate",
+          "chip_condition",
+          "clinic_amount",
+          "consent",
+          "cvv_indicator",
+          "data_type_indicator",
+          "decoupled_challenge_return_url",
+          "decrypt",
+          "decryption_required",
+          "deferred_time_created",
+          "digital_wallet",
+          "discounts",
+          "display_line_count",
+          "dpa_reference",
+          "enabled_response",
+          "encryption",
+          "entry_modes",
+          "establishment_name",
+          "flight_number",
+          "funding",
+          "gratuity_prompt_mode",
+          "healthcare",
+          "iias_qualified",
+          "inquiry_phone",
+          "iso_reference",
+          "item_quantity",
+          "legs",
+          "location",
+          "max_pin_count",
+          "merchant_benefits_reference",
+          "merchant_email",
+          "network_token",
+          "network_token_expiry_month",
+          "network_token_expiry_year",
+          "number_reference_identifier",
+          "os",
+          "output",
+          "payer_relationship_mode",
+          "payer_verifications",
+          "payment_account_reference_mode",
+          "payment_code",
+          "payment_code_initiator",
+          "payment_facilitator",
+          "percentage",
+          "pin_block",
+          "pin_key_serial_number",
+          "prescription_number",
+          "print_receipt_mode",
+          "priority_order",
+          "program_type",
+          "qr_code",
+          "qr_code_image_url",
+          "qr_code_time_expired_at",
+          "redirect_data",
+          "redirect_http_method",
+          "redirect_url",
+          "room_tax_amount",
+          "sequence_number",
+          "serial_number",
+          "service_address",
+          "site_reference",
+          "sub_merchant_business_phone",
+          "sub_merchant_city",
+          "sub_merchant_country",
+          "sub_merchant_name",
+          "sub_merchant_postal_code",
+          "sub_merchant_reference",
+          "sub_merchant_state",
+          "surcharge_type",
+          "swipe_reason",
+          "tax_amount_label",
+          "time",
+          "time_checked_in",
+          "time_checked_out",
+          "time_of_arrival",
+          "time_of_depature",
+          "track_emulated",
+          "track_number",
+          "user_reference",
+          "voucher_code",
+          "voucher_number"
+        ]
+      },
+      "transactions#getSaleAndRefundTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#getSingleSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#incrementExistingTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "room_tax_amount"
+        ]
+      },
+      "transactions#post-transactions-id-hold": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#post-transactions-id-release": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#reauthSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount",
+          "percentage",
+          "taxes"
+        ]
+      },
+      "transactions#reverseTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "funding",
+          "reversal_reason",
+          "sequence_number",
+          "serial_number",
+          "time"
+        ]
+      },
+      "transactions#splitTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#synchronizeDevice": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "serial_number",
+          "time"
+        ]
+      },
+      "transfers#getTransfer": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#listTransfers": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#post-transfers-pushfund": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "recipient_account_name"
+        ]
+      },
+      "transfers#reverseExistingSplit": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "verifications#createVerification": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "additional_merchant_details",
+          "attendance_modes",
+          "authentication",
+          "authorization_modes",
+          "business_phone",
+          "capabilities",
+          "card_capture",
+          "card_update",
+          "cvv_indicator",
+          "decryption_required",
+          "display_line_count",
+          "enabled_response",
+          "encryption",
+          "entry_modes",
+          "funding",
+          "inquiry_phone",
+          "landline_phone ",
+          "location",
+          "max_pin_count",
+          "output",
+          "payer_verifications",
+          "pin_block",
+          "verification_level"
+        ]
+      }
+    }
+  },
+  "java": {
+    "language": "Java",
+    "packageName": "com.globalpayments:globalpayments-sdk",
+    "pinnedVersion": "15.1.14",
+    "coverage": {
+      "access-token#getAccessToken": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "restricted_token"
+        ]
+      },
+      "accounts#editAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "card_replacement_reason"
+        ]
+      },
+      "accounts#get-accounts-FMA_id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getAccountSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "accounts#getMerchantAccounts": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "actions#getActionSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#check3DSAvailability": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "crv",
+          "decoupled_challenge_return_url",
+          "kty"
+        ]
+      },
+      "authentications#get-authentications": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get-authentications-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#get3DSResult": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "authentications#initiate3DS": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "acct_info"
+        ]
+      },
+      "batches#closeSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#get-batches-id-transactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#getSingleBatch": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "batches#post-batches": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "consents#get-consents": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#get-consents-id": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "consents#post-consents": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "amount_capped",
+          "amount_variance",
+          "building_name",
+          "day_of_month",
+          "day_of_week",
+          "end_date",
+          "interval",
+          "interval_count",
+          "max_count",
+          "po_box_number",
+          "shipping_cost",
+          "shipping_type",
+          "start_date",
+          "supported_payment_methods",
+          "week_of_month"
+        ]
+      },
+      "consents#post-consents-id-cancel": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#Download-DCC-BIN-Ranges-List": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "currency-conversion#requestDCC": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#acceptDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#challengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputeDocument": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "disputes#getSingleDispute": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#get-file": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#get-files": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#post-files": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "files#put-upload-file": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#fundMerchant": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#getFund": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "funds#listFunds": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "installments#create-installment": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "network_token"
+        ]
+      },
+      "links#get-links": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#get-links-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "links#post-links": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "card_type",
+          "digital_wallets",
+          "display_configuration",
+          "email_content",
+          "email_subject",
+          "iframe_dimensions_domain",
+          "iframe_response_domain",
+          "images ",
+          "ip_subnet_mask",
+          "referrer_url",
+          "subscriber_content"
+        ]
+      },
+      "merchant#AddressLookup": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#boardMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "attestations",
+          "batch_close_time",
+          "birth_country",
+          "building_name",
+          "building_number",
+          "cin",
+          "citizenship_country",
+          "fingerprint_id",
+          "legal_entity",
+          "months_at_address",
+          "post_town",
+          "registration_number",
+          "subsriber_number",
+          "time_of_attestation"
+        ]
+      },
+      "merchant#editMerchant": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "birth_country",
+          "cin",
+          "citizenship_country",
+          "webstite"
+        ]
+      },
+      "merchant#getMerchants": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#getMerchantSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "merchant#UploadMerchantDocumentation": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "orders#completeOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#createOrder": {
+        "endpointReferenced": false,
+        "missingFields": [
+          "account_name_format",
+          "batch_close_time",
+          "manufacturer_model"
+        ]
+      },
+      "orders#getOrder": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "orders#getOrders": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "payers#delete-payers-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#get-payers-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#get-ucp-payers": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#patch-payer-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payers#post-payer": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#delete-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#generate-cryptogram-2": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "network_token"
+        ]
+      },
+      "payment-methods-tokenization#get-payment-methods": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#get-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#patch-payment-methods-id": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-method": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "auto_updater"
+        ]
+      },
+      "payment-methods-tokenization#post-payment-methods-id-detokenize": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "payment-methods-tokenization#post-payment-methods-search": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "reports#get-reports": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositList": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getDepositSingle": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getMonthlyFeeReportist": {
+        "endpointReferenced": false,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledDisputes": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "settlement-reporting#getSettledTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#adjustSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#captureSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "capture_sequence",
+          "payment_method_program_codes",
+          "room_tax_amount",
+          "total_capture_count"
+        ]
+      },
+      "transactions#ChallengeDispute": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "file_format"
+        ]
+      },
+      "transactions#confirmTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#createRefundTransactionFromSale": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount"
+        ]
+      },
+      "transactions#createSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "additional_merchant_details",
+          "airline",
+          "alternate_charge",
+          "amount_label",
+          "application_version",
+          "attendance_modes",
+          "authorization_modes",
+          "brand_payer_status",
+          "business_phone",
+          "capabilities",
+          "card_update",
+          "check_for_duplicate",
+          "clinic_amount",
+          "consent",
+          "data_type_indicator",
+          "decoupled_challenge_return_url",
+          "decrypt",
+          "decryption_required",
+          "deferred_time_created",
+          "discounts",
+          "display_line_count",
+          "dpa_reference",
+          "enabled_response",
+          "entry_modes",
+          "establishment_name",
+          "flight_number",
+          "gratuity_prompt_mode",
+          "iias_qualified",
+          "inquiry_phone",
+          "iso_reference",
+          "item_quantity",
+          "legs",
+          "location",
+          "max_pin_count",
+          "merchant_benefits_reference",
+          "merchant_email",
+          "network_token",
+          "network_token_expiry_month",
+          "network_token_expiry_year",
+          "number_reference_identifier",
+          "os",
+          "payer_relationship_mode",
+          "payer_verifications",
+          "payment_account_reference_mode",
+          "payment_code",
+          "payment_code_initiator",
+          "payment_facilitator",
+          "payment_method_program_codes",
+          "pin_key_serial_number",
+          "prescription_number",
+          "print_receipt_mode",
+          "priority_order",
+          "program_type",
+          "qr_code",
+          "qr_code_image_url",
+          "qr_code_time_expired_at",
+          "redirect_data",
+          "redirect_http_method",
+          "room_tax_amount",
+          "sequence_number",
+          "serial_number",
+          "service_address",
+          "site_reference",
+          "sub_merchant_business_phone",
+          "sub_merchant_city",
+          "sub_merchant_country",
+          "sub_merchant_name",
+          "sub_merchant_postal_code",
+          "sub_merchant_reference",
+          "sub_merchant_state",
+          "surcharge_type",
+          "swipe_reason",
+          "tax_amount_label",
+          "time_checked_in",
+          "time_checked_out",
+          "time_of_arrival",
+          "time_of_depature",
+          "total_capture_count",
+          "track_emulated",
+          "user_reference",
+          "voucher_code",
+          "voucher_number"
+        ]
+      },
+      "transactions#getSaleAndRefundTransactions": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#getSingleSaleOrRefundTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#incrementExistingTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "payment_method_program_codes",
+          "room_tax_amount"
+        ]
+      },
+      "transactions#post-transactions-id-hold": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#post-transactions-id-release": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#reauthSaleTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "duty_amount"
+        ]
+      },
+      "transactions#reverseTransaction": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "reversal_reason",
+          "sequence_number",
+          "serial_number"
+        ]
+      },
+      "transactions#splitTransaction": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transactions#synchronizeDevice": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "serial_number"
+        ]
+      },
+      "transfers#getTransfer": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#listTransfers": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "transfers#post-transfers-pushfund": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "recipient_account_name"
+        ]
+      },
+      "transfers#reverseExistingSplit": {
+        "endpointReferenced": true,
+        "missingFields": []
+      },
+      "verifications#createVerification": {
+        "endpointReferenced": true,
+        "missingFields": [
+          "additional_merchant_details",
+          "attendance_modes",
+          "authorization_modes",
+          "business_phone",
+          "capabilities",
+          "card_capture",
+          "card_update",
+          "decryption_required",
+          "display_line_count",
+          "enabled_response",
+          "entry_modes",
+          "inquiry_phone",
+          "landline_phone ",
+          "location",
+          "max_pin_count",
+          "payer_verifications",
+          "verification_level"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "slug": "links",
+  "title": "Links",
+  "version": "2021 03 22",
+  "servers": [
+    "https://apis.globalpay.com/ucp",
+    "https://apis.sandbox.globalpay.com/ucp"
+  ],
+  "operations": {
+    "links#get-links": {
+      "key": "links#get-links",
+      "slug": "links",
+      "operationId": "get-links",
+      "method": "GET",
+      "path": "/links",
+      "summary": "Get a list of links recently processed, using criteria passed in the query string. Page through the result set to access all records.",
+      "deprecated": false,
+      "parameters": {
+        "query:from_time_created": "string",
+        "query:to_time_created": "string",
+        "query:id": "string",
+        "query:status": "string|enum(ACTIVE,CLOSED,EXPIRED,INACTIVE,PAID)",
+        "query:usage_mode": "string|enum(MULTIPLE,SINGLE)",
+        "query:name": "string",
+        "query:description": "string",
+        "query:reference": "string",
+        "query:country": "string",
+        "query:amount": "string",
+        "query:currency": "string",
+        "query:shippable": "string|enum(NO,YES)",
+        "query:expiration_date": "string",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string",
+        "query:page": "number",
+        "query:page_size": "number",
+        "query:order_by": "string",
+        "query:order": "string|enum(ASC,DESC)"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "total_record_count": "number",
+            "current_page_size": "number",
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "filter": "object",
+            "filter.from_time_created": "string",
+            "filter.to_time_created": "string",
+            "paging": "object",
+            "paging.page_size": "number",
+            "paging.page": "number",
+            "paging.order": "string|enum(ASC,DESC)",
+            "paging.order_by": "string",
+            "links": "array",
+            "links[]": "object",
+            "links[].id": "string",
+            "links[].url": "string",
+            "links[].status": "string|enum(ACTIVE,CLOSED,EXPIRED,INACTIVE,PAID)",
+            "links[].type": "string|enum(EXCHANGE_APP_CREDENTIALS,HOSTED_PAYMENT_PAGE,PAYMENT,THIRD_PARTY_PAGE)",
+            "links[].usage_mode": "string|enum(MULTIPLE,SINGLE)",
+            "links[].usage_limit": "string",
+            "links[].reference": "string",
+            "links[].name": "string",
+            "links[].description": "string",
+            "links[].shippable": "string|enum(NO,YES)",
+            "links[].shipping_amount": "string",
+            "links[].usage_count": "string",
+            "links[].viewed_count": "number",
+            "links[].expiration_date": "string",
+            "links[].images": "array",
+            "links[].images[]": "string",
+            "links[].notifications": "object",
+            "links[].notifications.return_url": "string",
+            "links[].notifications.status_url": "string",
+            "links[].notifications.cancel_url": "string",
+            "links[].transactions": "array",
+            "links[].transactions[]": "object",
+            "links[].transactions[].amount": "string",
+            "links[].transactions[].channel": "string|enum(CNP,CP)",
+            "links[].transactions[].country": "string",
+            "links[].transactions[].currency": "string",
+            "links[].transactions[].allowed_payment_methods": "array",
+            "links[].transactions[].allowed_payment_methods[]": "string|enum(BANK_PAYMENT,BLIK,CARD)",
+            "links[].transactions[].transaction_list": "array",
+            "links[].transactions[].transaction_list[]": "object",
+            "links[].transactions[].transaction_list[].id": "string",
+            "links[].transactions[].transaction_list[].time_created": "string",
+            "links[].transactions[].transaction_list[].status": "string|enum(CAPTURED,DECLINED,FUNDED,INITIATED,PREAUTHORIZED,REJECTED,REVERSED)",
+            "links[].transactions[].transaction_list[].type": "string|enum(REFUND,SALE)",
+            "links[].transactions[].transaction_list[].channel": "string|enum(CNP,CP)",
+            "links[].transactions[].transaction_list[].amount": "string",
+            "links[].transactions[].transaction_list[].currency": "string",
+            "links[].transactions[].transaction_list[].reference": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(LINK_CREATE,LINK_EDIT,LINK_LIST,LINK_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Unauthorized",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not Implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "40ced37c8b28"
+    },
+    "links#post-links": {
+      "key": "links#post-links",
+      "slug": "links",
+      "operationId": "post-links",
+      "method": "POST",
+      "path": "/links",
+      "summary": "Create a new link",
+      "deprecated": false,
+      "parameters": {
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Content-type": "string!"
+      },
+      "requestBody": {
+        "required": false,
+        "fields": {
+          "merchant_id": "string",
+          "account_name": "string",
+          "account_id": "string",
+          "type": "string!|enum(EXCHANGE_APP_CREDENTIALS,HOSTED_PAYMENT_PAGE,PAYMENT,THIRD_PARTY_PAGE)",
+          "function": "string|enum(ACTIVATE_PREPAID_CARD,ADVANCED_TRANSACTION_SEARCH,CHARGEBACK_REPORT,CONFIRM_VALIDATION_DEPOSITS,CONSOLIDATED_FEES,CREDIT_FMA,DEPOSIT_REPORT,DOCUMENT_UPLOAD,FMA_TRANSFER,FUND_PAYOUT_CARD,FUND_PRIMARY_PAYOUT,GB_FEES_REPORT,LIMITS_RATES_FEES,LOST_PREPAID_CARD,PREPAID_CARD_INDEX,REISSUE_PREPAID_CARD,REQUEST_PREPAID_CARD,SCHEDULED_FUND,SEND_VALIDATION_DEPOSITS,TRANSACTION_REPORT,UPDATE_ADDRESS_PHONE,UPDATE_BUSINESS_INFORMATION,UPDATE_EMAIL,UPDATE_PAYMENT_METHOD,UPDATE_PAYOUT_CARD,UPDATE_PREPAID_CARD_PIN,UPDATE_PRIMARY_ACCOUNT)",
+          "app_email": "string",
+          "app_ids": "string",
+          "referrer_url": "string",
+          "ip_address": "string",
+          "ip_subnet_mask": "string",
+          "display_configuration": "object",
+          "display_configuration.iframe_dimensions_domain": "string",
+          "display_configuration.iframe_response_domain": "string",
+          "display_configuration.cardholder_name": "string|enum(NO,YES)",
+          "display_configuration.cvv": "string|enum(NO,YES)",
+          "transactions": "object",
+          "transactions.allowed_payment_methods": "array!",
+          "transactions.allowed_payment_methods[]": "string|enum(BANK_PAYMENT,BLIK,CARD)",
+          "transactions.amount": "string!",
+          "transactions.channel": "string!|enum(CNP,CP)",
+          "transactions.currency": "string!",
+          "transactions.country": "string!",
+          "transactions.narrative": "string",
+          "transactions.risk_assessment": "object",
+          "transactions.risk_assessment.mode": "string",
+          "usage_mode": "string!|enum(MULTIPLE,SINGLE)",
+          "usage_limit": "string",
+          "reference": "string",
+          "name": "string!",
+          "description": "string!",
+          "shippable": "string|enum(NO,YES)",
+          "shipping_amount": "string",
+          "expiration_date": "string",
+          "message_type": "string|enum(EMAIL,EMAIL_AND_SMS,SMS)",
+          "images ": "object",
+          "images .b64_content": "string",
+          "payer": "object",
+          "payer.status": "string|enum(ACTIVE,NEW)",
+          "payer.id": "string",
+          "payer.name": "string",
+          "payer.first_name": "string",
+          "payer.last_name": "string",
+          "payer.language": "string",
+          "payer.email": "string",
+          "payer.email_subject": "string",
+          "payer.email_content": "string",
+          "payer.mobile_phone": "object",
+          "payer.mobile_phone.country_code": "string",
+          "payer.mobile_phone.subscriber_number": "string",
+          "payer.mobile_phone.subscriber_content": "string",
+          "payer.billing_address": "object",
+          "payer.billing_address.line_1": "string",
+          "payer.billing_address.line_2": "string",
+          "payer.billing_address.line_3": "string",
+          "payer.billing_address.city": "string",
+          "payer.billing_address.postal_code": "string",
+          "payer.billing_address.country": "string",
+          "payer.address_match_indicator": "string|enum(NO,YES)",
+          "order": "object",
+          "order.amount": "string",
+          "order.currency": "string",
+          "order.reference": "string",
+          "order.transaction_configuration": "object",
+          "order.transaction_configuration.channel": "string|enum(CNP,CP)",
+          "order.transaction_configuration.country": "string",
+          "order.transaction_configuration.capture_mode": "string|enum(AUTO,LATER,MULTIPLE)",
+          "order.transaction_configuration.currency_conversion_mode": "string|enum(NO,YES)",
+          "order.transaction_configuration.allowed_payment_methods": "array",
+          "order.transaction_configuration.allowed_payment_methods[]": "string|enum(BANK_PAYMENT,BLIK,CARD)",
+          "order.transaction_configuration.surcharge": "array",
+          "order.transaction_configuration.surcharge[]": "object",
+          "order.transaction_configuration.surcharge[].card_type": "string|enum(COMMERCIAL,CREDIT,DEBIT)",
+          "order.transaction_configuration.surcharge[].amount": "string",
+          "order.payment_method_configuration": "object",
+          "order.payment_method_configuration.authentication": "object",
+          "order.payment_method_configuration.authentication.preference": "string|enum(CHALLENGE_MANDATED,CHALLENGE_PREFERRED,CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST,NO_CHALLENGE_REQUESTED,NO_CHALLENGE_REQUESTED_DATA_SHARE_ONLY,NO_CHALLENGE_REQUESTED_SCA_ALREADY_PERFORMED,NO_CHALLENGE_REQUESTED_TRANSACTION_RISK_ANALYSIS_PERFORMED,NO_CHALLENGE_REQUESTED_WHITELIST,NO_PREFERENCE)",
+          "order.payment_method_configuration.authentication.exempt_status": "string|enum(LOW_VALUE)",
+          "order.payment_method_configuration.authentication.billing_address_required": "string|enum(NO,YES)",
+          "order.payment_method_configuration.apm": "object",
+          "order.payment_method_configuration.apm.shipping_address_enabled": "string|enum(NO,YES)",
+          "order.payment_method_configuration.apm.address_override": "string|enum(NO,YES)",
+          "order.payment_method_configuration.storage_mode": "string|enum(ALWAYS,ON_SUCCESS,PROMPT)",
+          "order.payment_method_configuration.entry_mode": "string|enum(ECOM,MOTO)",
+          "order.payment_method_configuration.digital_wallets": "object",
+          "order.payment_method_configuration.digital_wallets.provider": "array",
+          "order.payment_method_configuration.digital_wallets.provider[]": "string|enum(APPLE_PAY,CLICK_TO_PAY,GOOGLE_PAY)",
+          "order.payment_method_configuration.stored_credential": "object",
+          "order.payment_method_configuration.stored_credential.model": "string|enum(INSTALLMENT,RECURRING,UNSCHEDULED)",
+          "order.payment_method_configuration.stored_credential.initiator": "string|enum(MERCHANT,PAYER)",
+          "order.payment_method_configuration.stored_credential.sequence": "string|enum(FIRST,SUBSEQUENT)",
+          "order.shipping_address": "object",
+          "order.shipping_address.line_1": "string",
+          "order.shipping_address.line_2": "string",
+          "order.shipping_address.line_3": "string",
+          "order.shipping_address.city": "string",
+          "order.shipping_address.postal_code": "string",
+          "order.shipping_address.state": "string",
+          "order.shipping_address.country": "string",
+          "order.shipping_phone": "object",
+          "order.shipping_phone.country_code": "string",
+          "order.shipping_phone.subscriber_number": "string",
+          "notifications": "object",
+          "notifications.return_url": "string",
+          "notifications.status_url": "string",
+          "notifications.cancel_url": "string",
+          "installment": "object",
+          "installment.funding_mode": "string|enum(ANY,BILATERAL,CONSUMER_FUNDED,HYBRID_FUNDED,MERCHANT_FUNDED)",
+          "installment.terms": "object",
+          "installment.terms.max_time_unit_number": "number",
+          "installment.terms.max_amount": "string"
+        },
+        "examples": {
+          "Create a PayLink": "ca292459c0bb",
+          "Create A Third Party Page Link": "380061304686",
+          "Create a HPP Link": "f67bfeac0816",
+          "Exchange APP Credentials": "081016233e50",
+          "Create a HPP Link - PayU": "726b448d307e",
+          "Create a HPP Link - BLIK": "432431a9761c",
+          "Create a HPP link - VISA Installments": "c651b9d6bbe3"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "id": "string",
+            "account_name": "string",
+            "url": "string",
+            "status": "string|enum(ACTIVE,CLOSED,EXPIRED,INACTIVE,PAID)",
+            "type": "string|enum(EXCHANGE_APP_CREDENTIALS,HOSTED_PAYMENT_PAGE,PAYMENT,THIRD_PARTY_PAGE)",
+            "usage_mode": "string|enum(MULTIPLE,SINGLE)",
+            "usage_limit": "string",
+            "reference": "string",
+            "app_email": "string",
+            "app_ids": "string",
+            "description": "string",
+            "name": "string",
+            "shippable": "string|enum(NO,YES)",
+            "shipping_amount": "string",
+            "viewed_count": "number",
+            "expiration_date": "string",
+            "transactions": "object",
+            "transactions.channel": "string|enum(CNP,CP)",
+            "transactions.amount": "string",
+            "transactions.currency": "string",
+            "transactions.country": "string",
+            "transactions.allowed_payment_methods": "array",
+            "transactions.allowed_payment_methods[]": "string|enum(BANK_PAYMENT,BLIK,CARD)",
+            "order": "object",
+            "order.amount": "string",
+            "order.currency": "string",
+            "order.reference": "string",
+            "order.transaction_configuration": "object",
+            "order.transaction_configuration.country": "string",
+            "order.transaction_configuration.channel": "string|enum(CNP,CP)",
+            "images": "array",
+            "images[]": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(LINK_CREATE,LINK_EDIT,LINK_LIST,LINK_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {
+            "PayLink": "ae4200e76c8e",
+            "Third Party Page": "f66dcc6734cd",
+            "Exchange APP Credentials": "27b1636a14ce",
+            "Create a HPP Link - PayU": "a5c8b08f91be",
+            "Create a HPP Link - BLIK": "2240fec14dae",
+            "Create a HPP link - VISA Installments": "f482f0ea851f"
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Unauthorized",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not Implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "5030d6783fd9"
+    },
+    "links#get-links-id": {
+      "key": "links#get-links-id",
+      "slug": "links",
+      "operationId": "get-links-id",
+      "method": "GET",
+      "path": "/links/{id}",
+      "summary": "Get a single view of a link using the Global Payments link id.",
+      "deprecated": false,
+      "parameters": {
+        "path:id": "string!",
+        "header:Authorization": "string!",
+        "header:X-GP-Version": "string!",
+        "header:Accept": "string"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "fields": {
+            "merchant_id": "string",
+            "merchant_name": "string",
+            "account_id": "string",
+            "account_name": "string",
+            "id": "string",
+            "url": "string",
+            "status": "string|enum(ACTIVE,CLOSED,EXPIRED,INACTIVE,PAID)",
+            "type": "string|enum(EXCHANGE_APP_CREDENTIALS,HOSTED_PAYMENT_PAGE,PAYMENT,THIRD_PARTY_PAGE)",
+            "usage_mode": "string|enum(MULTIPLE,SINGLE)",
+            "usage_limit": "string",
+            "reference": "string",
+            "name": "string",
+            "description": "string",
+            "shippable": "string|enum(NO,YES)",
+            "shipping_amount": "string",
+            "usage_count": "string",
+            "viewed_count": "number",
+            "expiration_date": "string",
+            "images": "array",
+            "images[]": "string",
+            "transactions": "array",
+            "transactions[]": "object",
+            "transactions[].amount": "string",
+            "transactions[].channel": "string|enum(CNP,CP)",
+            "transactions[].country": "string",
+            "transactions[].currency": "string",
+            "transactions[].allowed_payment_methods": "array",
+            "transactions[].allowed_payment_methods[]": "string|enum(BANK_PAYMENT,BLIK,CARD)",
+            "transactions[].transaction_list": "array",
+            "transactions[].transaction_list[]": "object",
+            "transactions[].transaction_list[].id": "string",
+            "transactions[].transaction_list[].time_created": "string",
+            "transactions[].transaction_list[].status": "string|enum(CAPTURED,DECLINED,FUNDED,INITIATED,PREAUTHORIZED,REJECTED,REVERSED)",
+            "transactions[].transaction_list[].type": "string|enum(REFUND,SALE)",
+            "transactions[].transaction_list[].channel": "string|enum(CNP,CP)",
+            "transactions[].transaction_list[].amount": "string",
+            "transactions[].transaction_list[].currency": "string",
+            "transactions[].transaction_list[].reference": "string",
+            "action": "object",
+            "action.id": "string",
+            "action.type": "string|enum(LINK_CREATE,LINK_EDIT,LINK_LIST,LINK_SINGLE)",
+            "action.time_created": "string",
+            "action.result_code": "string|enum(SUCCESS)",
+            "action.app_id": "string",
+            "action.app_name": "string"
+          },
+          "errorCodes": [],
+          "examples": {}
+        },
+        "400": {
+          "description": "Bad Request",
+          "fields": {
+            "error_code": "string|enum(DUPLICATE_TRANSACTION,INVALID_BATCH_ACTION,INVALID_REQUEST_DATA,INVALID_TRANSACTION_ACTION,MANDATORY_DATA_MISSING,TRANSACTION_NOT_FOUND)",
+            "detailed_error_code": "string|enum(40016)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "DUPLICATE_TRANSACTION",
+            "INVALID_BATCH_ACTION",
+            "INVALID_REQUEST_DATA",
+            "INVALID_TRANSACTION_ACTION",
+            "MANDATORY_DATA_MISSING",
+            "TRANSACTION_NOT_FOUND"
+          ],
+          "examples": {}
+        },
+        "401": {
+          "description": "Unauthorized",
+          "fields": {
+            "error_code": "string|enum(NOT_AUTHENTICATED)",
+            "detailed_error_code": "string|enum(40001,40002)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "NOT_AUTHENTICATED"
+          ],
+          "examples": {}
+        },
+        "403": {
+          "description": "Forbidden",
+          "fields": {
+            "error_code": "string|enum(ACTION_NOT_AUTHORIZED)",
+            "detailed_error_code": "string|enum(40003,40004)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "ACTION_NOT_AUTHORIZED"
+          ],
+          "examples": {}
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "fields": {
+            "error_code": "string|enum(SYSTEM_ERROR_DOWNSTREAM)",
+            "detailed_error_code": "string|enum(50011)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "SYSTEM_ERROR_DOWNSTREAM"
+          ],
+          "examples": {}
+        },
+        "501": {
+          "description": "Not Implemented",
+          "fields": {
+            "error_code": "string|enum(UNKNOWN_RESPONSE)",
+            "detailed_error_code": "string|enum(50012)",
+            "detailed_error_description": "string"
+          },
+          "errorCodes": [
+            "UNKNOWN_RESPONSE"
+          ],
+          "examples": {}
+        }
+      },
+      "descriptionsHash": "7c77a1322a88"
+    }
+  }
+}

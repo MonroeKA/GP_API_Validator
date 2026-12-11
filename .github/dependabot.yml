@@ -1,0 +1,23 @@
+version: 2
+# New SDK releases are also flagged nightly by the drift monitor (sdk-release findings);
+# these PRs bump the pinned versions so CI verifies the new release against the docs.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: globalpayments-api
+    labels: [dependencies, sdk]
+
+  - package-ecosystem: composer
+    directory: /sdk-verifiers/php
+    schedule:
+      interval: weekly
+    labels: [dependencies, sdk]
+
+  - package-ecosystem: maven
+    directory: /sdk-verifiers/java
+    schedule:
+      interval: weekly
+    labels: [dependencies, sdk]

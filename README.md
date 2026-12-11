@@ -105,7 +105,7 @@ with no browser UI involved and reports results in machine-readable form.
 node cli.js
 
 # Validate a single URL
-node cli.js --url "https://developer.globalpayments.com/api/accounts#/..."
+node cli.js --url "https://developer.globalpayments.com/api/accounts#getMerchantAccounts"
 
 # Validate a custom list of URLs
 node cli.js --urls-file path/to/endpoints.json
@@ -130,7 +130,7 @@ Run `node cli.js --help` for the full flag reference (timeouts, `--report-only`,
 URLs to validate, so adding a new page to watch is a normal, reviewable PR:
 ```json
 [
-  { "name": "Retrieve a List of Accounts", "url": "https://developer.globalpayments.com/api/accounts#/...", "liveTest": true }
+  { "name": "Get Merchant's Account info", "url": "https://developer.globalpayments.com/api/accounts#getMerchantAccounts", "liveTest": true }
 ]
 ```
 A plain array of URL strings also works; `liveTest` defaults to `true` and can be set to `false`
@@ -163,24 +163,72 @@ docker run --rm \
 
 [.github/workflows/gp-api-validation.yml](.github/workflows/gp-api-validation.yml) builds and runs
 the Docker image above:
-- **Nightly (`schedule`)**: full validation (extraction + live sandbox test + SDK verification) of
-  every URL in `endpoints.json`, so developer-portal drift is caught even when nothing in this
-  repo changed. Opens a GitHub issue automatically if it fails.
 - **`push` to `endpoints.json`**: validates newly-tracked URLs immediately.
-- **`pull_request`** touching the extraction/testing engine (`lib/pipeline.js`, `cli.js`,
-  `server.js`, `Dockerfile`): a fast `--extract-only` smoke test that needs no sandbox credentials,
-  so it also runs on PRs from forks.
+- **`pull_request`** touching the engine (`lib/`, `cli.js`, `monitor.js`, `scripts/`, `test/`,
+  `sdk-verifiers/`, `package*.json`, `Dockerfile`): unit tests (`npm test`) plus a fast
+  `--extract-only` smoke test that needs no sandbox credentials, so it also runs on PRs from forks.
 - **`workflow_dispatch`**: on-demand run, optionally against a single URL.
+
+Nightly monitoring is handled by [gp-drift-monitor.yml](.github/workflows/gp-drift-monitor.yml) -
+see [Drift monitoring](#drift-monitoring-docs--api--sdks) below.
 
 Set the following as [repository secrets](../../settings/secrets/actions) for the scheduled/push/
 dispatch runs to be able to reach the sandbox API:
 - `GP_API_APP_ID`
 - `GP_API_APP_KEY`
 
+## Drift monitoring (docs ↔ API ↔ SDKs)
+
+[monitor.js](monitor.js) keeps the developer-portal documentation, the live sandbox API and the
+Node.js/PHP/Java SDKs in sync. It needs no list of URLs: every run auto-discovers every operation in
+the portal's API-reference navigation and downloads each page's published **OpenAPI.json** (the
+"OpenAPI.json" export button on every `/api/<page>`), which is used as the documentation source of truth.
+
+| Check (finding category) | What it compares |
+|---|---|
+| `docs-change` | Today's OpenAPI docs vs the committed snapshot in [baseline/](baseline/) - endpoints, parameters, request fields, response statuses/fields, documented `error_code` values, examples, descriptions |
+| `nav-vs-spec` | Portal left-nav (method badge + link) vs the OpenAPI spec the same page publishes |
+| `docs-vs-api` | Live sandbox responses vs the docs - status codes, documented `error_code` values, undocumented response fields |
+| `docs-vs-sdk` | Static scan of each pinned SDK for documented endpoint paths/request fields. Existing gaps are baselined; only **new** gaps are reported |
+| `sdk-release` | npm / Packagist / Maven Central releases newer than the SDK versions this repo pins |
+| `sdk-verification` | Each SDK can still authenticate against the sandbox |
+| `monitor-error` | The monitor could not complete a check (e.g. the portal structure changed) |
+
+```bash
+npm run monitor                          # full run, compare to baseline/
+npm run monitor:baseline                 # accept the current docs + SDK state as the new baseline
+node monitor.js --only links,accounts --skip-live   # quick partial run
+node monitor.js --help
+```
+
+Reports go to `results/drift-report.json`, `results/drift-report.junit.xml` and `results/drift-summary.md`;
+the downloaded specs go to `results/specs/`. Exit codes: `0` no drift, `1` drift found, `2` the monitor could not run.
+
+**Live tests** only call operations that are safe to run unattended: every `GET` without path parameters,
+plus anything listed in `liveTest.include` in [monitor.config.json](monitor.config.json) (minus
+`liveTest.exclude`). Scenarios the sandbox app is not permitted to run (GP error `40212`) are reported
+as "not verified" instead of as drift. **Known/accepted findings** can be silenced with an `ignore` entry
+(`{ "key": "accounts#getMerchantAccounts", "category": "docs-vs-api", "reason": "..." }` or `{ "id": "<finding id>" }`).
+
+**Nightly process** ([gp-drift-monitor.yml](.github/workflows/gp-drift-monitor.yml), 06:00 UTC + on demand):
+1. Runs the monitor in the Docker image and publishes the summary, JUnit report and the report artifact.
+2. [scripts/sync-drift-issues.mjs](scripts/sync-drift-issues.mjs) keeps **one `api-drift` issue per drifted
+   key** (operation like `links#post-links`, page `api:links`, SDK `sdk:node`, or `portal`): new drift opens an
+   issue, changed drift updates it with a comment, and resolved drift closes it automatically.
+3. If the documentation changed, it opens/refreshes a **`drift/baseline-update` PR** that contains the new
+   `baseline/` snapshot. Review the diff: merge it to accept an intentional docs change (the related issues
+   close on the next run), or leave it open and get the docs/API/SDK fixed.
+4. The job only fails when the monitor itself could not run; drift is tracked through the issues.
+
+[Dependabot](.github/dependabot.yml) opens PRs for new SDK releases (npm, Composer, Maven), which re-runs
+the SDK checks against the new version. Repository setting required for step 3: *Settings → Actions →
+General → "Allow GitHub Actions to create and approve pull requests"*.
+
 ## Example URLs
 
-- `https://developer.globalpayments.com/api/accounts#/Retrieve%20a%20List%20of%20Accounts/retrieveAListOfAccounts`
-- `https://developer.globalpayments.com/api/links#/Create%20a%20link/post-links`
+The portal deep-links operations as `/api/<page>#<operationId>` (the old `#/<Tag>/<operationId>` form is still accepted):
+- `https://developer.globalpayments.com/api/accounts#getMerchantAccounts`
+- `https://developer.globalpayments.com/api/links#post-links`
 
 
 ## Architecture
@@ -209,6 +257,12 @@ dispatch runs to be able to reach the sandbox API:
 - Historical results browser
 
 ### Extraction Process
+API reference pages (`/api/<page>#<operationId>`):
+1. Download the page's published OpenAPI.json via the portal's export button ([lib/portal.js](lib/portal.js))
+2. Convert the operation into request examples, documented status codes, per-status `error_code` values and response fields ([lib/spec.js](lib/spec.js))
+3. Test each request example against every documented status code, then run SDK verification
+
+Guide pages (any other URL) still use the rendered-page scraper:
 1. Navigate to documentation page
 2. Detect API Explorer controls or rendered guide code blocks
 3. For API Explorer pages, process each language:
