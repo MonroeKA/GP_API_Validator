@@ -7,7 +7,21 @@
 #
 # IMPORTANT: if you bump the "playwright" version in package.json, bump the tag
 # below to match (mcr.microsoft.com/playwright:v<version>-jammy).
-FROM mcr.microsoft.com/playwright:v1.54.1-jammy
+FROM mcr.microsoft.com/playwright:v1.54.1-jammy AS base
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+# Mount /app/results for reports and supply credentials at runtime, never at build time.
+ENTRYPOINT ["node", "cli.js"]
+
+FROM base AS extract-only
+COPY . .
+CMD ["--extract-only"]
+
+FROM base AS full
 
 # Java + Maven (for sdk-verifiers/java) and PHP + Composer (for sdk-verifiers/php).
 # The Node.js verifier needs nothing extra - it reuses this image's Node + the
@@ -27,20 +41,11 @@ RUN apt-get update \
     && update-ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
-
-# Install Node dependencies first so this layer is cached unless package*.json changes.
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-
-# Bring in the rest of the tool, then build the standalone SDK verifiers.
-COPY . .
+# Keep SDK downloads cached when only validator code or its docs baseline change.
+COPY sdk-verifiers ./sdk-verifiers
 RUN cd sdk-verifiers/php && composer install --no-interaction --no-progress \
     && cd ../java && mvn --batch-mode package -DskipTests \
     && mvn --batch-mode dependency:build-classpath -Dmdep.outputFile=classpath.txt
 
-# Reports are written to /app/results and should be mounted or copied out as a
-# pipeline artifact; credentials are supplied at runtime via env vars/secrets,
-# never baked into the image.
-ENTRYPOINT ["node", "cli.js"]
+COPY . .
 CMD ["--urls-file", "endpoints.json"]

@@ -53,10 +53,11 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          target: full
           tags: gp-api-validator:ci
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=gp-api-validator-full
+          cache-to: type=gha,mode=max,scope=gp-api-validator-full
 
       - name: Run drift monitor
         id: monitor

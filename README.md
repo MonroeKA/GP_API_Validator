@@ -159,14 +159,18 @@ docker run --rm \
   gp-api-validator:ci --out /app/results/report.json --junit /app/results/report.junit.xml
 ```
 
+For extraction only, build with `--target extract-only` to skip installing and building the
+Java and PHP SDK verifiers. That image defaults to `--extract-only`.
+
 ### GitHub Actions
 
 [.github/workflows/gp-api-validation.yml](.github/workflows/gp-api-validation.yml) builds and runs
 the Docker image above:
 - **`push` to `endpoints.json`**: validates newly-tracked URLs immediately.
 - **`pull_request`** touching the engine (`lib/`, `cli.js`, `monitor.js`, `scripts/`, `test/`,
-  `sdk-verifiers/`, `package*.json`, `Dockerfile`): unit tests (`npm test`) plus a fast
-  `--extract-only` smoke test that needs no sandbox credentials, so it also runs on PRs from forks.
+  `sdk-verifiers/`, `package*.json`, `Dockerfile`): unit tests (`npm test`) plus a secret-free
+  smoke test using the `extract-only` Docker target. PRs that change `sdk-verifiers/` still
+  build the full image to catch SDK build failures.
 - **`workflow_dispatch`**: on-demand run, optionally against a single URL.
 
 Nightly monitoring is handled by [gp-drift-monitor.yml](.github/workflows/gp-drift-monitor.yml) -
