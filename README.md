@@ -133,6 +133,8 @@ History is saved in `~/.gp-api-validator-history`.
 
 `/validate`, `/monitor`, and `/baseline` run `cli.js` and `monitor.js` as child processes, so flags, reports, and exit codes match CI. When one fails, the shell explains the exit code: `1` means documentation, API, or SDK drift was found (try `/report latest`), and `2` means the tool could not run (try `/doctor`).
 
+Live validation reports non-reproducible scenarios as skips in the console and each JSON result's `skippedScenarios` array. For example, account-detail GETs use an ID from the sandbox token, while account-edit PATCH requests are not sent against shared sandbox accounts. An operation with every live scenario skipped is reported as `skipped` (not `passed`); review skip reasons before treating it as live-verified.
+
 Commands also run without the interactive prompt:
 ```bash
 node shell.js doctor

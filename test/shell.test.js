@@ -147,3 +147,28 @@ test('renderReport summarizes validation failures', () => {
     assert.match(text, /Create a link/);
     assert.match(text, /expected 400, got 200/);
 });
+
+test('renderReport distinguishes skipped operations and shows their reasons', () => {
+    const text = renderReport({
+        tool: 'gp-api-validator',
+        timestamp: 't',
+        summary: { total: 2, passed: 1, skipped: 1, failed: 0, errored: 0 },
+        results: [
+            { name: 'List accounts', status: 'passed', durationMs: 1200, failures: [] },
+            {
+                name: 'Edit account',
+                status: 'skipped',
+                durationMs: 100,
+                failures: [],
+                skippedScenarios: [{
+                    example: 'default',
+                    statuses: ['200', '400'],
+                    reason: 'Requires a disposable sandbox account.'
+                }]
+            }
+        ]
+    }, 'results/report.json');
+    assert.match(text, /1 passed\s+1 skipped\s+0 failed\s+0 errored/);
+    assert.match(text, /Edit account.*skipped/);
+    assert.match(text, /200, 400.*Requires a disposable sandbox account/);
+});

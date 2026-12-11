@@ -21,7 +21,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { extractFromUrl, testAllSnippets } from './lib/pipeline.js';
+import { allLiveScenariosSkipped, collectSkippedScenarios, extractFromUrl, testAllSnippets } from './lib/pipeline.js';
 import { downloadOpenApiSpec, parsePortalApiUrl, portalOperationUrl, withPortalBrowser } from './lib/portal.js';
 import { listOperations } from './lib/spec.js';
 
@@ -236,9 +236,10 @@ async function validateOneUrl(entry, args) {
         name: entry.name,
         url: entry.url,
         liveTest: entry.liveTest,
-        status: 'passed', // passed | failed | errored
+        status: 'passed', // passed | skipped | failed | errored
         durationMs: 0,
         failures: [],
+        skippedScenarios: [],
         error: null
     };
 
@@ -251,7 +252,10 @@ async function validateOneUrl(entry, args) {
         }
 
         result.failures = collectFailures(extractedData, testResults);
-        result.status = result.failures.length > 0 ? 'failed' : 'passed';
+        result.skippedScenarios = collectSkippedScenarios(testResults);
+        result.status = result.failures.length > 0
+            ? 'failed'
+            : entry.liveTest && allLiveScenariosSkipped(testResults) ? 'skipped' : 'passed';
     } catch (error) {
         result.status = 'errored';
         result.error = error.message;
@@ -280,6 +284,10 @@ function buildJUnitReport(results) {
         const nameAttr = xmlEscape(r.name);
         if (r.status === 'passed') {
             return `    <testcase classname="gp-api-validator" name="${nameAttr}" time="${timeSeconds}" />`;
+        }
+        if (r.status === 'skipped') {
+            const reason = r.skippedScenarios.map(item => item.reason).join('; ');
+            return `    <testcase classname="gp-api-validator" name="${nameAttr}" time="${timeSeconds}">\n      <skipped message="${xmlEscape(reason)}" />\n    </testcase>`;
         }
         if (r.status === 'errored') {
             return `    <testcase classname="gp-api-validator" name="${nameAttr}" time="${timeSeconds}">
@@ -362,11 +370,14 @@ async function main() {
             console.error(`\n▶ ${entry.name}`);
             const result = await validateOneUrl(entry, args);
             results.push(result);
-            const icon = result.status === 'passed' ? '✅' : result.status === 'failed' ? '❌' : '💥';
+            const icon = result.status === 'passed' ? '✅' : result.status === 'skipped' ? '⏭️' : result.status === 'failed' ? '❌' : '💥';
             console.error(`${icon} ${entry.name} — ${result.status} (${result.durationMs}ms)`);
             if (result.status !== 'passed') {
                 const detail = result.status === 'errored' ? result.error : result.failures.join('; ');
                 console.error(`   ${detail}`);
+            }
+            for (const skipped of result.skippedScenarios) {
+                console.error(`   ⏭️  ${skipped.example} [${skipped.statuses.join(', ')}] skipped: ${skipped.reason}`);
             }
         }
     })();
@@ -386,6 +397,7 @@ async function main() {
     const summary = {
         total: results.length,
         passed: results.filter(r => r.status === 'passed').length,
+        skipped: results.filter(r => r.status === 'skipped').length,
         failed: results.filter(r => r.status === 'failed').length,
         errored: results.filter(r => r.status === 'errored').length
     };
@@ -407,7 +419,7 @@ async function main() {
         console.error(`💾 JUnit report written to ${junitPath}`);
     }
 
-    console.error(`\n📊 Summary: ${summary.passed}/${summary.total} passed, ${summary.failed} failed, ${summary.errored} errored`);
+    console.error(`\n📊 Summary: ${summary.passed}/${summary.total} passed, ${summary.skipped} skipped, ${summary.failed} failed, ${summary.errored} errored`);
 
     if (summary.failed === 0 && summary.errored === 0) {
         return EXIT_OK;
