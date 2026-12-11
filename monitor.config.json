@@ -5,5 +5,10 @@
     "include": ["links#post-links"],
     "exclude": []
   },
+  "paymentLifecycle": {
+    "$comment": "Nightly sandbox-only one-unit sale, lookup, and compensating refund. Disable only when the sandbox transaction account is unavailable.",
+    "enabled": true,
+    "amount": "100"
+  },
   "ignore": []
 }

@@ -170,7 +170,8 @@ the Docker image above:
 - **`pull_request`** touching the engine (`lib/`, `cli.js`, `monitor.js`, `scripts/`, `test/`,
   `sdk-verifiers/`, `package*.json`, `Dockerfile`): unit tests (`npm test`) plus a secret-free
   smoke test using the `extract-only` Docker target. PRs that change `sdk-verifiers/` still
-  build the full image to catch SDK build failures.
+  build the full image to catch SDK build failures. [endpoints.json](endpoints.json) also includes
+  `GET /transactions/{id}` as an extraction-only path-parameter smoke test.
 - **`workflow_dispatch`**: on-demand run, optionally against a single URL.
 
 Nightly monitoring is handled by [gp-drift-monitor.yml](.github/workflows/gp-drift-monitor.yml) -
@@ -213,6 +214,14 @@ plus anything listed in `liveTest.include` in [monitor.config.json](monitor.conf
 `liveTest.exclude`). Scenarios the sandbox app is not permitted to run (GP error `40212`) are reported
 as "not verified" instead of as drift. **Known/accepted findings** can be silenced with an `ignore` entry
 (`{ "key": "accounts#getMerchantAccounts", "category": "docs-vs-api", "reason": "..." }` or `{ "id": "<finding id>" }`).
+
+The nightly monitor also performs a sandbox-only payment lifecycle when `paymentLifecycle.enabled` is
+true: it submits a one-major-unit test sale (100 minor units) from the published CNP MOTO example,
+retrieves the resulting transaction, then attempts a refund. The sale uses an idempotency key and
+unique reference; if the sale response is lost, the monitor looks it up by that reference before
+proceeding. The refund is attempted even if retrieval fails. If the sandbox app lacks transaction
+permission, the flow is reported as not verified without creating a sale. A refund failure is
+reported as drift and may leave the sandbox test transaction for manual cleanup.
 
 **Nightly process** ([gp-drift-monitor.yml](.github/workflows/gp-drift-monitor.yml), 06:00 UTC + on demand):
 1. Runs the monitor in the Docker image and publishes the summary, JUnit report and the report artifact.

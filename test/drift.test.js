@@ -6,6 +6,7 @@ import { parsePortalApiUrl } from '../lib/portal.js';
 import { parseCurlSnippet } from '../lib/pipeline.js';
 import { selectLiveTestOperations } from '../monitor.js';
 import { planIssueSync, issueBody } from '../scripts/sync-drift-issues.mjs';
+import { lifecycleToLiveResult, runSandboxTransactionLifecycle } from '../lib/transaction-lifecycle.js';
 
 function sampleSpec() {
     return {
@@ -170,4 +171,153 @@ test('planIssueSync does not close an issue when its category was not checked', 
     };
 
     assert.deepEqual(planIssueSync(report, [existing]), []);
+});
+
+test('sandbox transaction lifecycle creates, retrieves, and refunds the generated sale', async () => {
+    const calls = [];
+    const responses = [
+        { status: 200, body: { id: 'TRN_sale', type: 'SALE', status: 'CAPTURED' } },
+        { status: 200, body: { id: 'TRN_sale', type: 'SALE', status: 'CAPTURED' } },
+        { status: 200, body: { id: 'TRN_refund', type: 'REFUND', status: 'CAPTURED' } }
+    ];
+    const lifecycle = await runSandboxTransactionLifecycle({
+        saleExample: {
+            method: 'POST',
+            url: 'https://apis.sandbox.globalpay.com/ucp/transactions',
+            headers: { 'X-GP-Version': '2021-03-22', 'Content-type': 'application/json' },
+            body: {
+                account_name: 'Transaction_Processing',
+                type: 'SALE',
+                channel: 'CNP',
+                capture_mode: 'LATER',
+                amount: '1999',
+                currency: 'CHF',
+                reference: 'fixed-doc-reference',
+                country: 'BG',
+                payment_method: {
+                    entry_mode: 'MOTO',
+                    authentication: { id: 'AUT_doc-example' },
+                    card: { number: '4111111111111111', expiry_month: '05', expiry_year: '30', cvv: '123' }
+                }
+            }
+        },
+        tokenData: { token: 'sandbox-token', app_id: 'sandbox-app', scope: { accounts: [{ name: 'Sandbox_Account' }] } },
+        fetchImpl: async (url, options) => {
+            calls.push({ url: String(url), ...options, headers: { ...options.headers } });
+            const result = responses.shift();
+            return { status: result.status, ok: result.status >= 200 && result.status < 300, text: async () => JSON.stringify(result.body) };
+        }
+    });
+
+    assert.deepEqual(calls.map(call => call.method), ['POST', 'GET', 'POST']);
+    assert.equal(JSON.parse(calls[0].body).amount, '100');
+    assert.equal(JSON.parse(calls[0].body).capture_mode, 'AUTO');
+    assert.equal(JSON.parse(calls[0].body).account_name, 'Sandbox_Account');
+    assert.notEqual(JSON.parse(calls[0].body).reference, 'fixed-doc-reference');
+    assert.equal('authentication' in JSON.parse(calls[0].body).payment_method, false);
+    assert.equal(calls[0].url, 'https://apis.sandbox.globalpay.com/ucp/transactions');
+    assert.equal(calls[1].url, 'https://apis.sandbox.globalpay.com/ucp/transactions/TRN_sale');
+    assert.equal(calls[2].url, 'https://apis.sandbox.globalpay.com/ucp/transactions/TRN_sale/refund');
+    assert.equal(JSON.parse(calls[2].body).amount, '100');
+    assert.notEqual(calls[0].headers['X-GP-Idempotency'], calls[2].headers['X-GP-Idempotency']);
+    assert.equal(Object.keys(calls[0].headers).filter(name => name.toLowerCase() === 'content-type').length, 1);
+    assert.deepEqual(lifecycle.steps.map(step => step.matched), [true, true, true]);
+    assert.equal(JSON.stringify(lifecycle).includes('4111111111111111'), false);
+    assert.equal(lifecycleToLiveResult(lifecycle).key, 'transactions#createSaleOrRefundTransaction');
+});
+
+test('sandbox transaction lifecycle still attempts the refund if retrieval fails', async () => {
+    const methods = [];
+    const responses = [
+        { status: 200, body: { id: 'TRN_sale', type: 'SALE', status: 'CAPTURED' } },
+        { status: 503, body: { error_code: 'SYSTEM_ERROR_DOWNSTREAM' } },
+        { status: 200, body: { id: 'TRN_refund', type: 'REFUND' } }
+    ];
+    const lifecycle = await runSandboxTransactionLifecycle({
+        saleExample: {
+            method: 'POST',
+            url: 'https://apis.sandbox.globalpay.com/ucp/transactions',
+            body: { amount: '1999', currency: 'USD', account_name: 'Test', payment_method: { card: { number: '4111111111111111' } } }
+        },
+        tokenData: { token: 'sandbox-token', app_id: 'sandbox-app' },
+        fetchImpl: async (_url, options) => {
+            methods.push(options.method);
+            const response = responses.shift();
+            return { ...response, ok: response.status >= 200 && response.status < 300, text: async () => JSON.stringify(response.body) };
+        }
+    });
+
+    assert.deepEqual(methods, ['POST', 'GET', 'POST']);
+    assert.equal(lifecycle.steps[1].matched, false);
+    assert.equal(lifecycle.steps[2].matched, true);
+});
+
+test('sandbox transaction lifecycle looks up an uncertain sale by reference before refunding it', async () => {
+    const calls = [];
+    const lifecycle = await runSandboxTransactionLifecycle({
+        saleExample: {
+            method: 'POST',
+            url: 'https://apis.sandbox.globalpay.com/ucp/transactions',
+            body: { amount: '1999', currency: 'USD', account_name: 'Test', payment_method: { card: { number: '4111111111111111' } } }
+        },
+        tokenData: { token: 'sandbox-token', app_id: 'sandbox-app' },
+        fetchImpl: async (url, options) => {
+            calls.push({ url: String(url), method: options.method, body: options.body });
+            if (calls.length === 1) throw new Error('connection closed after request submission');
+            if (calls.length === 2) {
+                const reference = new URL(String(url)).searchParams.get('reference');
+                const body = { transactions: [{ id: 'TRN_recovered', type: 'SALE', reference }] };
+                return { status: 200, ok: true, text: async () => JSON.stringify(body) };
+            }
+            if (calls.length === 3) {
+                const body = { id: 'TRN_recovered', type: 'SALE', status: 'CAPTURED' };
+                return { status: 200, ok: true, text: async () => JSON.stringify(body) };
+            }
+            const body = { id: 'TRN_refund', type: 'REFUND' };
+            return { status: 200, ok: true, text: async () => JSON.stringify(body) };
+        }
+    });
+
+    assert.deepEqual(calls.map(call => call.method), ['POST', 'GET', 'GET', 'POST']);
+    assert.match(calls[1].url, /\/transactions\?reference=gpv-monitor-/);
+    assert.equal(calls[2].url, 'https://apis.sandbox.globalpay.com/ucp/transactions/TRN_recovered');
+    assert.equal(calls[3].url, 'https://apis.sandbox.globalpay.com/ucp/transactions/TRN_recovered/refund');
+    assert.deepEqual(lifecycle.steps.map(step => step.name), ['sale', 'lookup', 'retrieve', 'refund']);
+    assert.equal(lifecycle.steps[1].matched, true);
+    assert.equal(lifecycle.steps[3].matched, true);
+});
+
+test('sandbox transaction lifecycle stops when the sale is blocked by sandbox permissions', async () => {
+    let requestCount = 0;
+    const lifecycle = await runSandboxTransactionLifecycle({
+        saleExample: {
+            method: 'POST',
+            url: 'https://apis.sandbox.globalpay.com/ucp/transactions',
+            body: { amount: '1999', currency: 'USD', account_name: 'Test', payment_method: { card: { number: '4111111111111111' } } }
+        },
+        tokenData: { token: 'sandbox-token', app_id: 'sandbox-app' },
+        fetchImpl: async () => {
+            requestCount++;
+            const body = { error_code: 'ACTION_NOT_AUTHORIZED', detailed_error_code: 40212 };
+            return { status: 403, ok: false, text: async () => JSON.stringify(body) };
+        }
+    });
+
+    assert.equal(requestCount, 1);
+    assert.equal(lifecycle.blockedByPermissions, true);
+    assert.equal(lifecycle.steps[0].skipped, true);
+    assert.equal(lifecycle.steps[1].skipped, true);
+    assert.equal(lifecycle.steps[2].skipped, true);
+});
+
+test('sandbox transaction lifecycle rejects non-sandbox transaction URLs', async () => {
+    await assert.rejects(runSandboxTransactionLifecycle({
+        saleExample: {
+            method: 'POST',
+            url: 'https://apis.globalpay.com/ucp/transactions',
+            body: { payment_method: { card: { number: '4111111111111111' } } }
+        },
+        tokenData: { token: 'sandbox-token', app_id: 'sandbox-app' },
+        fetchImpl: async () => assert.fail('Non-sandbox requests must never be sent')
+    }), /restricted to the documented sandbox transactions endpoint/);
 });

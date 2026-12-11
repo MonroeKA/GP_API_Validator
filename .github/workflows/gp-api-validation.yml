@@ -16,8 +16,10 @@ on:
       - 'endpoints.json'
   pull_request:
     paths:
+      - 'endpoints.json'
       - 'lib/**'
       - 'cli.js'
+      - 'monitor.config.json'
       - 'monitor.js'
       - 'server.js'
       - 'scripts/**'
