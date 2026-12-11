@@ -12,7 +12,7 @@
     "validate": "node cli.js",
     "monitor": "node monitor.js",
     "monitor:baseline": "node monitor.js --update-baseline --skip-live",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "keywords": [
     "api",

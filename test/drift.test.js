@@ -133,10 +133,41 @@ test('planIssueSync creates, updates, keeps and closes issues per key', () => {
     const issue = (number, key, findings) => ({ number, body: issueBody(key, findings) });
     const report = {
         coveredKeys: ['a', 'b', 'c', 'd'],
+        categoryCoverage: {
+            a: ['docs-change'],
+            b: ['docs-change'],
+            c: ['docs-change'],
+            d: ['docs-change']
+        },
         findings: [f('1', 'a'), f('2', 'b'), f('3', 'c')]
     };
     const open = [issue(10, 'b', [f('old', 'b')]), issue(11, 'c', [f('3', 'c')]), issue(12, 'd', [f('4', 'd')]), issue(13, 'e', [f('5', 'e')])];
     const actions = Object.fromEntries(planIssueSync(report, open).map(a => [a.key, a.type]));
     // `e` was not checked by this run, so its issue is left alone.
     assert.deepEqual(actions, { a: 'create', b: 'update', c: 'unchanged', d: 'close' });
+});
+
+test('planIssueSync preserves issue categories that a partial run did not check', () => {
+    const apiFinding = { id: 'api', key: 'links#post-links', category: 'docs-vs-api', severity: 'breaking', title: 'API mismatch', details: [] };
+    const docsFinding = { id: 'docs', key: 'links#post-links', category: 'docs-change', severity: 'change', title: 'Docs changed', details: [] };
+    const existing = { number: 12, body: issueBody('links#post-links', [apiFinding]) };
+    const report = {
+        coveredKeys: ['links#post-links'],
+        categoryCoverage: { 'links#post-links': ['docs-change'] },
+        findings: [docsFinding]
+    };
+
+    assert.deepEqual(planIssueSync(report, [existing]).map(action => action.type), ['unchanged']);
+});
+
+test('planIssueSync does not close an issue when its category was not checked', () => {
+    const finding = { id: 'api', key: 'links#post-links', category: 'docs-vs-api', severity: 'breaking', title: 'API mismatch', details: [] };
+    const existing = { number: 12, body: issueBody('links#post-links', [finding]) };
+    const report = {
+        coveredKeys: ['links#post-links'],
+        categoryCoverage: { 'links#post-links': ['docs-change'] },
+        findings: []
+    };
+
+    assert.deepEqual(planIssueSync(report, [existing]), []);
 });

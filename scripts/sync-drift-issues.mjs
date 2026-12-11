@@ -16,6 +16,7 @@ import { createHash } from 'crypto';
 const LABEL = 'api-drift';
 const KEY_MARKER = /<!-- drift-key: (.+?) -->/;
 const HASH_MARKER = /<!-- drift-hash: ([a-f0-9]+) -->/;
+const CATEGORIES_MARKER = /<!-- drift-categories: (.*?) -->/;
 const MAX_BODY = 60000;
 
 export function findingsHash(findings) {
@@ -29,9 +30,11 @@ export function issueTitle(key, findings) {
 
 export function issueBody(key, findings, { runUrl, timestamp } = {}) {
     const docsUrl = findings.find(item => item.docsUrl)?.docsUrl;
+    const categories = [...new Set(findings.map(item => item.category))].sort();
     const lines = [
         `<!-- drift-key: ${key} -->`,
         `<!-- drift-hash: ${findingsHash(findings)} -->`,
+        `<!-- drift-categories: ${categories.join(',')} -->`,
         `The drift monitor found **${findings.length}** finding(s) for \`${key}\`.`,
         ''
     ];
@@ -47,6 +50,12 @@ export function issueBody(key, findings, { runUrl, timestamp } = {}) {
         '(docs, API or SDK fixed, or the docs change accepted into `baseline/`). To silence a finding, add it to `ignore` in `monitor.config.json`.');
     const body = lines.join('\n');
     return body.length > MAX_BODY ? `${body.slice(0, MAX_BODY)}\n\n…truncated — see the run's drift report artifact.` : body;
+}
+
+function issueCategories(issue) {
+    const marker = issue.body?.match(CATEGORIES_MARKER)?.[1];
+    if (marker) return marker.split(',').filter(Boolean);
+    return [...new Set([...issue.body.matchAll(/^### \[([^/\]]+) \//gm)].map(match => match[1]))];
 }
 
 // Pure planning step so it can be unit-tested without GitHub.
@@ -68,6 +77,8 @@ export function planIssueSync(report, openIssues) {
         const issue = issuesByKey.get(key);
         if (!issue) {
             actions.push({ type: 'create', key, findings });
+        } else if (issueCategories(issue).some(category => !(report.categoryCoverage?.[key] || []).includes(category))) {
+            actions.push({ type: 'unchanged', key, issue });
         } else if (issue.body.match(HASH_MARKER)?.[1] !== findingsHash(findings)) {
             actions.push({ type: 'update', key, findings, issue });
         } else {
@@ -75,7 +86,12 @@ export function planIssueSync(report, openIssues) {
         }
     }
     for (const [key, issue] of issuesByKey) {
-        if (!groups.has(key) && covered.has(key)) actions.push({ type: 'close', key, issue });
+        const categories = issueCategories(issue);
+        const checkedCategories = report.categoryCoverage?.[key] || [];
+        if (!groups.has(key) && covered.has(key) && categories.length > 0
+            && categories.every(category => checkedCategories.includes(category))) {
+            actions.push({ type: 'close', key, issue });
+        }
     }
     return actions;
 }

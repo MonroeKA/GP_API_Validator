@@ -89,7 +89,7 @@ jobs:
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           if [ -f results/drift-summary.md ]; then cat results/drift-summary.md >> "$GITHUB_STEP_SUMMARY"; fi
           if [ -f results/drift-report.json ]; then
-            docs_changed=$(jq '[.findings[] | select(.category == "docs-change" or .category == "docs-vs-sdk")] | length' results/drift-report.json)
+            docs_changed=$(jq 'if .fullRun then ([.findings[] | select(.category == "docs-change" or .category == "docs-vs-sdk")] | length) else 0 end' results/drift-report.json)
             echo "docs_changed=$docs_changed" >> "$GITHUB_OUTPUT"
           fi
 
@@ -120,7 +120,7 @@ jobs:
         if: steps.monitor.outputs.docs_changed != '' && steps.monitor.outputs.docs_changed != '0'
         shell: bash
         run: |
-          if [ -z "${{ github.event.inputs.only }}" ]; then rm -rf baseline/docs; fi
+          rm -rf baseline/docs
           mkdir -p baseline
           cp -r results/proposed-baseline/. baseline/
 

@@ -291,12 +291,16 @@ async function main() {
     const coveredKeys = new Set(['portal']);
     const specs = {};
     let navOperations = [];
+    let liveChecksPerformed = false;
+    let sdkVerificationPerformed = false;
+    let portalDiscoveryPerformed = false;
 
     const originalConsoleLog = console.log;
     if (!args.verbose) console.log = () => {};
 
     try {
         log('🔎 Discovering API reference pages from the developer portal...');
+        portalDiscoveryPerformed = true;
         try {
             await withPortalBrowser(async browser => {
                 navOperations = await discoverApiOperations(browser);
@@ -359,8 +363,10 @@ async function main() {
             } else {
                 liveResults = await runLiveTests(specs, config.liveTest, args);
                 findings.push(...liveTestFindings(liveResults));
+                liveChecksPerformed = true;
                 log('🔐 Verifying SDK authentication...');
                 findings.push(...sdkVerificationFindings(await verifyAllGlobalPaymentsSdks()));
+                sdkVerificationPerformed = true;
             }
         }
 
@@ -368,6 +374,37 @@ async function main() {
         // Only report findings for things this run actually checked.
         const reportFindings = kept.filter(item => coveredKeys.has(item.key));
         const groups = groupFindingsByKey(reportFindings);
+        const categoryCoverage = {};
+        const cover = (key, category) => {
+            if (!categoryCoverage[key]) categoryCoverage[key] = new Set();
+            categoryCoverage[key].add(category);
+        };
+        if (portalDiscoveryPerformed) cover('portal', 'monitor-error');
+        for (const [slug, snapshot] of Object.entries(currentDocs)) {
+            if (baseline.exists) cover(`api:${slug}`, 'docs-change');
+            for (const key of Object.keys(snapshot.operations)) {
+                if (baseline.exists) cover(key, 'docs-change');
+                cover(key, 'nav-vs-spec');
+                if (sdkState) cover(key, 'docs-vs-sdk');
+            }
+        }
+        if (baseline.exists) {
+            for (const [slug, snapshot] of Object.entries(baseline.docs)) {
+                if (currentDocs[slug]) {
+                    cover(`api:${slug}`, 'docs-change');
+                    for (const key of Object.keys(snapshot.operations)) cover(key, 'docs-change');
+                }
+            }
+        }
+        for (const slug of Object.keys(specs)) cover(`api:${slug}`, 'monitor-error');
+        for (const id of Object.keys(sdkState || {})) {
+            cover(`sdk:${id}`, 'sdk-release');
+            cover(`sdk:${id}`, 'monitor-error');
+            if (sdkVerificationPerformed) cover(`sdk:${id}`, 'sdk-verification');
+        }
+        if (liveChecksPerformed) {
+            for (const live of liveResults) cover(live.key, 'docs-vs-api');
+        }
 
         const byCategory = {};
         reportFindings.forEach(item => { byCategory[item.category] = (byCategory[item.category] || 0) + 1; });
@@ -385,6 +422,8 @@ async function main() {
                 liveTested: liveResults.length
             },
             coveredKeys: [...coveredKeys].sort(),
+            categoryCoverage: Object.fromEntries(Object.entries(categoryCoverage)
+                .map(([key, categories]) => [key, [...categories].sort()])),
             findings: reportFindings.map(({ operation, ...rest }) => ({
                 ...rest,
                 ...(operation ? { docsUrl: portalOperationUrl(operation.slug, operation.operationId), method: operation.method, path: operation.path } : {})
