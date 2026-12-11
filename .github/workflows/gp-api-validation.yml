@@ -21,7 +21,7 @@ on:
       - 'cli.js'
       - 'monitor.config.json'
       - 'monitor.js'
-      - 'server.js'
+      - 'shell.js'
       - 'scripts/**'
       - 'test/**'
       - 'sdk-verifiers/**'

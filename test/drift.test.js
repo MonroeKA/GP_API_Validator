@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildDocsSnapshot, listOperations, operationToExtractedData } from '../lib/spec.js';
 import { diffDocs, diffNavVsSpec, diffSdks, applyIgnores } from '../lib/drift.js';
 import { parsePortalApiUrl } from '../lib/portal.js';
-import { parseCurlSnippet } from '../lib/pipeline.js';
+import { allLiveScenariosSkipped, collectSkippedScenarios, parseCurlSnippet, resolveSandboxAccountPath } from '../lib/pipeline.js';
 import { selectLiveTestOperations } from '../monitor.js';
 import { planIssueSync, issueBody } from '../scripts/sync-drift-issues.mjs';
 import { lifecycleToLiveResult, runSandboxTransactionLifecycle } from '../lib/transaction-lifecycle.js';
@@ -72,6 +72,56 @@ test('operationToExtractedData builds requests, status codes and error codes fro
     assert.equal(data.requestExamples.basic.url, 'https://apis.sandbox.globalpay.com/ucp/links');
     assert.deepEqual(data.documentedStatusCodes.map(String).sort(), ['200', '400']);
     assert.deepEqual(data.documentedErrorCodesByStatus['400'], ['MANDATORY_DATA_MISSING']);
+});
+
+test('operationToExtractedData records query and path parameter metadata', () => {
+    const op = listOperations(sampleSpec(), 'links').find(o => o.operationId === 'get-link');
+    const data = operationToExtractedData(sampleSpec(), op, 'https://developer.globalpayments.com/api/links#get-link');
+    assert.deepEqual(data.pathParameters, { id: null });
+    assert.deepEqual(data.queryParameters, []);
+});
+
+test('sandbox account detail fixtures replace portal sample IDs and report unavailable FMA fixtures', () => {
+    const account = resolveSandboxAccountPath({
+        path: '/accounts/{id}',
+        url: 'https://apis.sandbox.globalpay.com/ucp/accounts/portal-example-id'
+    }, { accounts: [{ id: 'TRA_sandbox-account' }] });
+    assert.equal(account.url, 'https://apis.sandbox.globalpay.com/ucp/accounts/TRA_sandbox-account');
+
+    const fma = resolveSandboxAccountPath({
+        path: '/merchants/{MER_id}/accounts/{FMA_id}',
+        url: 'https://apis.sandbox.globalpay.com/ucp/merchants/MER_example/accounts/FMA_example'
+    }, { merchant_id: 'MER_sandbox-merchant', accounts: [{ id: 'TRA_sandbox-account' }] });
+    assert.match(fma.skipReason, /no FMA account ID/);
+});
+
+test('collectSkippedScenarios groups skipped status probes with their reasons', () => {
+    const skipped = collectSkippedScenarios({
+        exampleTests: {
+            default: {
+                statusCodeTests: {
+                    400: { skipped: true, skipReason: 'No safe invalid query probe.' },
+                    401: { skipped: true, skipReason: 'No safe invalid query probe.' },
+                    200: { matched: true }
+                }
+            }
+        }
+    });
+    assert.deepEqual(skipped, [{
+        example: 'default',
+        reason: 'No safe invalid query probe.',
+        statuses: ['400', '401']
+    }]);
+});
+
+test('allLiveScenariosSkipped distinguishes skipped operations from tested ones', () => {
+    assert.equal(allLiveScenariosSkipped({ exampleTests: { default: { statusCodeTests: {
+        200: { skipped: true }
+    } } } }), true);
+    assert.equal(allLiveScenariosSkipped({ exampleTests: { default: { statusCodeTests: {
+        200: { matched: true },
+        400: { skipped: true }
+    } } } }), false);
 });
 
 test('diffDocs reports changed request fields and removed statuses, ignores unchanged ops', () => {
