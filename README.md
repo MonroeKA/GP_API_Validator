@@ -9,8 +9,19 @@ Keeps the Global Payments developer portal documentation, sandbox API, and SDKs 
  | |_| |  __/   / ___ \|  __/| |    \ V / (_| | | | (_| | (_| | || (_) | |
   \____|_|     /_/   \_\_|  |___|    \_/ \__,_|_|_|\__,_|\__,_|\__\___/|_|
 
-  Global Payments API Validator   SANDBOX   docs · sandbox API · SDK drift
-   SANDBOX  gp-validator › /validate --extract-only
+  GP API Validator  keep portal docs, sandbox API and SDKs in sync
+   SANDBOX   app credentials configured
+
+  /validate   check portal examples against the sandbox
+  /monitor    check docs, API and SDKs for drift
+  /doctor     check your setup
+  /help       every command
+
+  Type / for commands · Tab completes · ↑ history · Ctrl+C clears · /exit leaves
+
+ SANDBOX  ❯ /mo
+❯ /monitor  Check portal docs, sandbox API, and SDKs for drift against the baseline
+  ↑↓ select · tab complete · ↵ run · esc close
 ```
 
 ## Features
@@ -34,7 +45,8 @@ Keeps the Global Payments developer portal documentation, sandbox API, and SDKs 
   - Records test results with timestamps
 
 - **Terminal shell**: An ASCII interface modeled on the [Global Payments CLI](https://github.com/globalpayments/globalpayments-cli)
-  - Slash commands with Tab completion, unique-prefix matching, and persistent history
+  - Live command palette as you type `/`, with descriptions, flag hints, and portal page URLs
+  - Grey inline suggestions, unique-prefix matching, and persistent history
   - Environment badge in the prompt; non-sandbox environments are shown as blocked
   - Run validation and drift checks, inspect endpoints and baseline pages, and summarize saved reports
   - Explains non-zero exit codes and suggests the next command
@@ -92,7 +104,20 @@ npm start            # or: node shell.js
 
 Run `npm link` once to make it available everywhere as `gp-validator`.
 
-Type `/` and press Tab to list commands. Keep typing to filter. Unique prefixes work, so `/doc` runs `/doctor`. Tab also completes flags, `--only` page slugs, and report paths. Up and down arrows browse history saved in `~/.gp-api-validator-history`. Ctrl+C clears the current line or stops a running command; press it twice on an empty line to leave.
+Type `/` and a command palette opens under the prompt. It filters as you type and shows a description for each command, flag, and value. After `/validate`, it lists the tracked endpoints and every API reference page on the portal. After a flag that takes a value, such as `--timeout-ms`, it shows what to enter. Grey text after the cursor previews the selected suggestion or a matching history entry.
+
+| Key | Action |
+|---|---|
+| ↑ / ↓ | Move through the palette, or through history when the palette is closed (filtered by what you've typed) |
+| Tab | Accept the selected suggestion, or open suggestions when the palette is closed |
+| → / End | Accept the grey inline suggestion |
+| Enter | Run the line. A partly typed command runs the palette pick, so `/doc` runs `/doctor`. |
+| Esc | Close the palette until you type again |
+| Ctrl+C | Clear the line, or stop a running command. Press twice on an empty line to leave. |
+| Ctrl+D | Leave (on an empty line) |
+| Ctrl+A / Ctrl+E / Ctrl+U / Ctrl+K / Ctrl+W / Ctrl+L | Start / end of line, delete to start / end, delete word, clear screen |
+
+History is saved in `~/.gp-api-validator-history`.
 
 | Command | What it does |
 |---|---|
@@ -281,10 +306,11 @@ The portal deep-links operations as `/api/<page>#<operationId>` (the old `#/<Tag
 - `cli.js` validates listed endpoints; see [CI/CD Pipeline Usage](#cicd-pipeline-usage)
 - `monitor.js` runs drift monitoring; see [Drift monitoring](#drift-monitoring-docs--api--sdks)
 
-### Terminal shell (`shell.js`, `lib/shell.js`)
-- Interactive, one-shot, and piped modes with no extra dependencies (Node.js `readline`)
+### Terminal shell (`shell.js`, `lib/shell.js`, `lib/line-editor.js`)
+- Interactive, one-shot, and piped modes with no extra dependencies
 - Runs the CI entrypoints as child processes, so shell and pipeline results always match
-- `lib/shell.js` contains the command catalog, completion, and report rendering
+- `lib/shell.js` contains the command catalog, suggestions, welcome screen, and report rendering
+- `lib/line-editor.js` is a raw-keypress line editor that redraws the prompt and palette on each key
 
 ### Extraction Process
 API reference pages (`/api/<page>#<operationId>`):

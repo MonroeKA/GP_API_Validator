@@ -1,6 +1,104 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { complete, credentialStatus, normalizeValidateArgs, renderReport, resolveCommand, tokenize } from '../lib/shell.js';
+import { EventEmitter } from 'node:events';
+import { LineEditor } from '../lib/line-editor.js';
+import { complete, credentialStatus, normalizeValidateArgs, renderReport, renderWelcome, resolveCommand, suggest, tokenize } from '../lib/shell.js';
+
+test('suggest returns described commands, shortest prefix match first', () => {
+    const result = suggest('/re');
+    assert.deepEqual(result.items.map(item => item.value), ['/report', '/reports']);
+    assert.equal(result.start, 0);
+    assert.match(result.items[0].description, /report/i);
+    const flags = suggest('/monitor --sk');
+    assert.deepEqual(flags.items.map(item => item.value).sort(), ['--skip-live', '--skip-sdk']);
+    assert.ok(flags.items.every(item => item.description));
+    assert.match(suggest('/validate --timeout-ms ').title, /<ms>/);
+});
+
+test('suggest offers portal API page URLs for /validate', () => {
+    const items = suggest('/validate ').items;
+    assert.ok(items.some(item => item.value === 'https://developer.globalpayments.com/api/accounts'));
+    assert.ok(items.some(item => item.kind === 'flag'));
+    const byName = suggest('/validate accounts').items.map(item => item.value);
+    assert.ok(byName.includes('https://developer.globalpayments.com/api/accounts'));
+});
+
+test('welcome screen shows status and starters without the app ID', () => {
+    const text = renderWelcome({ appId: true, appKey: true, environment: 'sandbox', sandbox: true }, { columns: 40, rows: 40 });
+    assert.match(text, /SANDBOX/);
+    assert.match(text, /app credentials configured/);
+    assert.match(text, /\/validate/);
+    assert.doesNotMatch(text, /____/, 'wordmark is hidden on narrow terminals');
+    assert.match(renderWelcome({}, { columns: 120, rows: 40 }), /____/);
+});
+
+function fakeEditor(history = []) {
+    const input = new EventEmitter();
+    Object.assign(input, { isTTY: false, resume() {}, pause() {} });
+    const output = new EventEmitter();
+    output.columns = 100;
+    output.text = '';
+    output.write = chunk => { output.text += chunk; };
+    const plain = text => String(text);
+    const editor = new LineEditor({
+        input, output, suggest, synchronous: true, prompt: () => '> ', history: () => history,
+        style: { color: true, dim: plain, accent: plain, selected: plain }
+    });
+    const press = (str, key = {}) => input.emit('keypress', str, { name: str, ...key });
+    const type = text => [...text].forEach(ch => press(ch));
+    return { editor, output, press, type };
+}
+
+test('line editor shows a live palette and runs the picked command on Enter', async () => {
+    const { editor, output, press, type } = fakeEditor();
+    const pending = editor.read();
+    type('/doc');
+    assert.match(output.text, /❯ \/doctor/);
+    assert.match(output.text, /↑↓ select · tab complete · ↵ run · esc close/);
+    press(undefined, { name: 'return' });
+    assert.deepEqual(await pending, { type: 'line', line: '/doctor' });
+});
+
+test('line editor arrows select, Tab accepts, Esc closes the palette', async () => {
+    const { editor, output, press, type } = fakeEditor();
+    const pending = editor.read();
+    type('/re');
+    press(undefined, { name: 'escape' });
+    assert.equal(editor.palette, null);
+    type('p');
+    press(undefined, { name: 'down' });
+    press(undefined, { name: 'tab' });
+    assert.equal(editor.line, '/reports ');
+    output.text = '';
+    press(undefined, { name: 'return' });
+    assert.deepEqual(await pending, { type: 'line', line: '/reports' });
+});
+
+test('line editor splits Esc glued to the next key', async () => {
+    const { editor, press, type } = fakeEditor();
+    const pending = editor.read();
+    type('/monitor --sk');
+    press(undefined, { name: undefined, meta: true, sequence: '\x1b\x15' });
+    assert.equal(editor.line, '');
+    press(undefined, { name: 'return' });
+    assert.deepEqual(await pending, { type: 'line', line: '' });
+});
+
+test('line editor walks prefix-filtered history and exits on Ctrl+D', async () => {
+    const { editor, press, type } = fakeEditor(['/monitor --skip-live', 'echo', '/monitor --only links']);
+    let pending = editor.read();
+    type('/mon');
+    press(undefined, { name: 'escape' });
+    press(undefined, { name: 'up' });
+    assert.equal(editor.line, '/monitor --only links');
+    press(undefined, { name: 'up' });
+    assert.equal(editor.line, '/monitor --skip-live');
+    press(undefined, { name: 'return' });
+    assert.equal((await pending).line, '/monitor --skip-live');
+    pending = editor.read();
+    press(undefined, { name: 'd', ctrl: true });
+    assert.deepEqual(await pending, { type: 'exit' });
+});
 
 test('tokenize keeps quoted arguments together', () => {
     assert.deepEqual(tokenize(`/validate --url "https://x.test/a b" --out 'r 1.json'`),

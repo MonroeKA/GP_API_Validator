@@ -13,9 +13,10 @@ import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
 import readline from 'readline';
+import { LineEditor } from './lib/line-editor.js';
 import {
-    BANNER, ROOT, c, complete, credentialStatus, environmentBadge, exitNote, fileExists,
-    listReports, normalizeValidateArgs, renderHelp, renderReport, resolveCommand, table, tokenize
+    ROOT, c, colorEnabled, credentialStatus, environmentBadge, exitNote, fileExists,
+    listReports, normalizeValidateArgs, renderHelp, renderReport, renderWelcome, resolveCommand, suggest, table, tokenize
 } from './lib/shell.js';
 
 const HISTORY_FILE = path.join(os.homedir(), '.gp-api-validator-history');
@@ -217,71 +218,56 @@ async function execute(tokens, { interactive }) {
 
 async function loadHistory() {
     try {
-        return (await fs.readFile(HISTORY_FILE, 'utf8')).split('\n').filter(Boolean).reverse().slice(0, HISTORY_SIZE);
+        const lines = (await fs.readFile(HISTORY_FILE, 'utf8')).split('\n').map(line => line.trim()).filter(Boolean);
+        // Oldest first, keeping only the latest use of each command.
+        return lines.filter((line, index) => lines.lastIndexOf(line) === index).slice(-HISTORY_SIZE);
     } catch {
         return [];
     }
 }
 
+const welcome = status => renderWelcome(status, { columns: process.stdout.columns, rows: process.stdout.rows });
+
 async function interactiveShell() {
     let env = credentialStatus(await loadEnv());
-    out(c.cyan(BANNER));
-    out(`  ${c.bold('Global Payments API Validator')}  ${environmentBadge(env)}  ${c.dim('docs · sandbox API · SDK drift')}`);
-    out(c.dim('  Type /help for commands. Tab completes. Ctrl+C twice to leave.\n'));
+    out(welcome(env));
 
-    const rl = readline.createInterface({
+    const history = await loadHistory();
+    const editor = new LineEditor({
         input: process.stdin,
         output: process.stdout,
-        completer: line => complete(line),
-        history: await loadHistory(),
-        historySize: HISTORY_SIZE,
-        removeHistoryDuplicates: true
-    });
-    const prompt = () => {
-        rl.setPrompt(`${environmentBadge(env)} ${c.bold('gp-validator')} ${c.cyan('›')} `);
-        rl.prompt();
-    };
-
-    let lastInterrupt = 0;
-    rl.on('SIGINT', () => {
-        if (rl.line) {
-            rl.write(null, { ctrl: true, name: 'u' });
-            lastInterrupt = 0;
-            return;
+        prompt: () => `${environmentBadge(env)} ${c.cyan('❯')} `,
+        suggest,
+        history: () => history,
+        style: {
+            color: colorEnabled(),
+            dim: c.dim,
+            accent: c.cyan,
+            selected: text => c.bold(c.cyan(text))
         }
-        if (Date.now() - lastInterrupt < 2000) {
-            rl.close();
-            return;
-        }
-        lastInterrupt = Date.now();
-        out(c.dim('\n(Press Ctrl+C again to leave)'));
-        prompt();
     });
 
-    let busy = false;
-    rl.on('line', async line => {
-        if (busy) return;
-        if (!line.trim()) return prompt();
-        busy = true;
-        lastInterrupt = 0;
-        await fs.appendFile(HISTORY_FILE, `${line.trim()}\n`).catch(() => {});
-        rl.pause();
-        const ignoreInterrupt = () => out(c.dim('\n(Interrupted)'));
+    for (;;) {
+        const input = await editor.read();
+        if (input.type === 'exit') break;
+        const line = input.line.trim();
+        if (!line) continue;
+        const existing = history.indexOf(line);
+        if (existing !== -1) history.splice(existing, 1);
+        history.push(line);
+        await fs.appendFile(HISTORY_FILE, `${line}\n`).catch(() => {});
+
+        // Ctrl+C while a command runs belongs to the command, not the shell.
+        const ignoreInterrupt = () => {};
         process.on('SIGINT', ignoreInterrupt);
-        if (process.stdin.isTTY) process.stdin.setRawMode(false);
         const result = await execute(parseLine(line), { interactive: true });
-        if (process.stdin.isTTY) process.stdin.setRawMode(true);
         process.off('SIGINT', ignoreInterrupt);
-        busy = false;
-        if (result === 'exit') return rl.close();
+        if (result === 'exit') break;
         env = credentialStatus(await loadEnv());
-        out();
-        rl.resume();
-        prompt();
-    });
-
-    await new Promise(resolve => rl.on('close', resolve));
-    out(c.dim('\nBye.'));
+        if (resolveCommand(parseLine(line) || []).command?.name === 'clear') out(welcome(env));
+        else out();
+    }
+    out(c.dim('Bye.'));
     return 0;
 }
 
