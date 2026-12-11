@@ -290,6 +290,7 @@ async function main() {
     const findings = [];
     const coveredKeys = new Set(['portal']);
     const specs = {};
+    const attemptedSlugs = new Set();
     let navOperations = [];
     let liveChecksPerformed = false;
     let sdkVerificationPerformed = false;
@@ -307,6 +308,7 @@ async function main() {
                 const slugs = [...new Set(navOperations.map(op => op.slug))].filter(slug => !args.only || args.only.includes(slug));
                 log(`   ${navOperations.length} operations across ${slugs.length} page(s)`);
                 for (const slug of slugs) {
+                    attemptedSlugs.add(slug);
                     coveredKeys.add(`api:${slug}`);
                     try {
                         specs[slug] = await downloadOpenApiSpec(browser, slug);
@@ -393,10 +395,13 @@ async function main() {
                 if (currentDocs[slug]) {
                     cover(`api:${slug}`, 'docs-change');
                     for (const key of Object.keys(snapshot.operations)) cover(key, 'docs-change');
+                } else if (fullRun) {
+                    coveredKeys.add(`api:${slug}`);
+                    cover(`api:${slug}`, 'docs-change');
                 }
             }
         }
-        for (const slug of Object.keys(specs)) cover(`api:${slug}`, 'monitor-error');
+        for (const slug of attemptedSlugs) cover(`api:${slug}`, 'monitor-error');
         for (const id of Object.keys(sdkState || {})) {
             cover(`sdk:${id}`, 'sdk-release');
             cover(`sdk:${id}`, 'monitor-error');
