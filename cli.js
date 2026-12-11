@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // Headless batch entrypoint for CI/CD pipelines.
 //
-// Unlike server.js (which serves the interactive dashboard for a human to drive
-// one URL at a time), this script validates a list of developer-portal URLs
-// end-to-end with no browser/UI involved, and reports results in machine-readable
-// formats (JSON + JUnit XML) with process exit codes a pipeline can act on:
+// This script validates a list of developer-portal URLs end-to-end and reports
+// results in machine-readable formats (JSON + JUnit XML) with process exit codes
+// a pipeline can act on. The terminal shell's /validate command runs it unchanged:
 //
 //   0 - every tracked endpoint passed
 //   1 - the tool ran successfully but found one or more documentation/API mismatches

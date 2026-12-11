@@ -2,17 +2,17 @@
   "name": "gp-api-documentation-validator",
   "version": "1.0.0",
   "type": "module",
-  "main": "server.js",
+  "main": "lib/pipeline.js",
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
+    "start": "node shell.js",
     "validate": "node cli.js",
     "monitor": "node monitor.js",
     "monitor:baseline": "node monitor.js --update-baseline --skip-live",
-    "test": "node --test"
+    "test": "node --test",
+    "shell": "node shell.js"
   },
   "keywords": [
     "api",
@@ -26,11 +26,10 @@
   ],
   "author": "",
   "license": "MIT",
-  "description": "Automated tool to extract and validate API endpoint functionality from the Global Payments developer portal",
+  "description": "Monitors the Global Payments developer portal, sandbox API, and SDKs for drift, with a terminal shell and CI entrypoints",
   "dependencies": {
     "axios": "^1.7.7",
     "cheerio": "^1.0.0",
-    "express": "^4.21.1",
     "fs-extra": "^11.2.0",
     "globalpayments-api": "^3.18.0",
     "jsdom": "^26.1.0",
@@ -40,6 +39,8 @@
   "devDependencies": {
     "@playwright/test": "1.54.1",
     "@types/node": "^24.1.0"
+  },
+  "bin": {
+    "gp-validator": "shell.js"
   }
 }
-

@@ -1,8 +1,17 @@
 # Global Payments API Validator
 
-Automated tool to extract and test API endpoints from Global Payments developer documentation.
+Keeps the Global Payments developer portal documentation, sandbox API, and SDKs in sync. Use the terminal shell interactively, or run the same commands in scripts and CI.
 
-<img width="1232" height="848" alt="image" src="https://github.com/user-attachments/assets/e1785776-3535-41d6-a095-08149e6c04fd" />
+```text
+   ____ ____       _    ____ ___  __     __    _ _     _       _
+  / ___|  _ \     / \  |  _ \_ _| \ \   / /_ _| (_) __| | __ _| |_ ___  _ __
+ | |  _| |_) |   / _ \ | |_) | |   \ \ / / _' | | |/ _' |/ _' | __/ _ \| '__|
+ | |_| |  __/   / ___ \|  __/| |    \ V / (_| | | | (_| | (_| | || (_) | |
+  \____|_|     /_/   \_\_|  |___|    \_/ \__,_|_|_|\__,_|\__,_|\__\___/|_|
+
+  Global Payments API Validator   SANDBOX   docs · sandbox API · SDK drift
+   SANDBOX  gp-validator › /validate --extract-only
+```
 
 ## Features
 
@@ -24,11 +33,11 @@ Automated tool to extract and test API endpoints from Global Payments developer 
   - Treats synthetic 403 probes and sandbox-specific 404 error-code responses as skipped when the HTTP status cannot be reproduced or the sandbox returns a different documented-enum value
   - Records test results with timestamps
 
-- **Web Dashboard**: Interactive UI to view results
-  - View extracted API data
-  - Display code snippets with syntax highlighting
-  - Compare documented vs actual responses
-  - Load historical test results
+- **Terminal shell**: An ASCII interface modeled on the [Global Payments CLI](https://github.com/globalpayments/globalpayments-cli)
+  - Slash commands with Tab completion, unique-prefix matching, and persistent history
+  - Environment badge in the prompt; non-sandbox environments are shown as blocked
+  - Run validation and drift checks, inspect endpoints and baseline pages, and summarize saved reports
+  - Explains non-zero exit codes and suggests the next command
 
 ## Setup
 
@@ -76,29 +85,41 @@ Get your credentials from the [Global Payments Developer Portal](https://develop
 
 ## Usage
 
-1. Start the server:
+Start the interactive shell:
 ```bash
-node server.js
+npm start            # or: node shell.js
 ```
 
-2. Open the dashboard:
-```
-http://localhost:3000
-```
+Run `npm link` once to make it available everywhere as `gp-validator`.
 
-3. Enter a Global Payments API documentation URL and choose your options:
-   
-    &#10003; Run live API test after extraction
+Type `/` and press Tab to list commands. Keep typing to filter. Unique prefixes work, so `/doc` runs `/doctor`. Tab also completes flags, `--only` page slugs, and report paths. Up and down arrows browse history saved in `~/.gp-api-validator-history`. Ctrl+C clears the current line or stops a running command; press it twice on an empty line to leave.
 
-    &#10003; Save extraction results to file
-   
-   - **Extract** - Run with the above options
+| Command | What it does |
+|---|---|
+| `/validate [flags]` | Validate `endpoints.json` or `--url <docs-url>`. Accepts the same flags as `node cli.js`. |
+| `/monitor [flags]` | Check portal docs, sandbox behavior, and SDKs for drift. Accepts the same flags as `node monitor.js`. |
+| `/baseline [flags]` | Accept the current portal and SDK state (`monitor.js --update-baseline --skip-live`). |
+| `/endpoints` | List the endpoints used by `/validate` |
+| `/pages` | List API reference pages and operation counts in the baseline |
+| `/reports` | List saved reports in `results/` |
+| `/report [latest\|<path>]` | Summarize a validation or drift report in the terminal |
+| `/doctor` | Check credentials (never printed), Playwright Firefox, config files, baseline, and SDK toolchains |
+| `/help [command]`, `/clear`, `/exit` | Shell utilities |
+
+`/validate`, `/monitor`, and `/baseline` run `cli.js` and `monitor.js` as child processes, so flags, reports, and exit codes match CI. When one fails, the shell explains the exit code: `1` means documentation, API, or SDK drift was found (try `/report latest`), and `2` means the tool could not run (try `/doctor`).
+
+Commands also run without the interactive prompt:
+```bash
+node shell.js doctor
+node shell.js validate --url "https://developer.globalpayments.com/api/links#post-links"
+printf '/validate --extract-only\n/report latest\n' | node shell.js
+```
+One-shot commands return the command’s exit code. Piped input returns the last non-zero code, or `0` if every command passed.
 
 ## CI/CD Pipeline Usage
 
-The dashboard above is for interactive, one-URL-at-a-time use. For automated pipelines,
-use `cli.js`, a headless batch entrypoint that validates a list of documentation URLs
-with no browser UI involved and reports results in machine-readable form.
+For automated pipelines, use `cli.js`, a headless batch entrypoint that validates a list of documentation URLs
+and reports results in machine-readable form. `/validate` in the shell runs this same script.
 
 ```bash
 # Validate every URL listed in endpoints.json (extraction + live sandbox test + SDK verification)
@@ -248,26 +269,18 @@ The portal deep-links operations as `/api/<page>#<operationId>` (the old `#/<Tag
 
 ### Shared engine (`lib/pipeline.js`)
 - Extraction (`extractFromUrl`), live API testing (`testAllSnippets`), and SDK verification
-  (`verifyAllGlobalPaymentsSdks`) live here, independent of any HTTP server or CLI framing
-- Imported by both `server.js` (interactive dashboard) and `cli.js` (headless pipeline entrypoint)
-  so the two never drift apart
-
-### Backend (`server.js`)
-- Express server on port 3000
-- Playwright-based web scraper (Firefox headless)
+  (`verifyAllGlobalPaymentsSdks`) live here, independent of any CLI framing
+- Uses Playwright Firefox headless, OAuth 2.0 token generation with SHA512 secrets, and raw HTTP scenario testing
 - Delegates to standalone `sdk-verifiers/node`, `sdk-verifiers/php`, and `sdk-verifiers/java` scripts for official SDK authentication verification
-- OAuth 2.0 token generation with SHA512 secrets
-- Raw HTTP endpoint testing with scenario coverage
 
-### CI/CD entrypoint (`cli.js`)
-- Headless batch runner for pipelines - see [CI/CD Pipeline Usage](#cicd-pipeline-usage) above
+### CI/CD entrypoints (`cli.js`, `monitor.js`)
+- `cli.js` validates listed endpoints; see [CI/CD Pipeline Usage](#cicd-pipeline-usage)
+- `monitor.js` runs drift monitoring; see [Drift monitoring](#drift-monitoring-docs--api--sdks)
 
-
-### Frontend (`frontend.html`)
-- Interactive dashboard with tabbed interface
-- Syntax highlighting for code snippets
-- Real-time extraction status
-- Historical results browser
+### Terminal shell (`shell.js`, `lib/shell.js`)
+- Interactive, one-shot, and piped modes with no extra dependencies (Node.js `readline`)
+- Runs the CI entrypoints as child processes, so shell and pipeline results always match
+- `lib/shell.js` contains the command catalog, completion, and report rendering
 
 ### Extraction Process
 API reference pages (`/api/<page>#<operationId>`):
@@ -287,25 +300,11 @@ Guide pages (any other URL) still use the rendered-page scraper:
 6. Extract the documented response codes, then step through each one in the response-code selector to read the endpoint-specific `error_code` values Global Payments documents for it (the "possible values" list next to the `error_code` field)
 7. Test each parsed request independently against every documented status code, then run SDK verification as an additional stage
 
-## API Endpoints
-
-- `POST /api/extract` - Extract and optionally test an API endpoint
-  ```json
-  {
-    "url": "https://developer.globalpayments.com/api/...",
-    "runLiveTest": true
-  }
-  ```
-
-- `GET /api/health` - Health check
-- `GET /api/sdk-verification` - Verify configured credentials through the Node.js, PHP, and Java SDKs
-- `GET /api/list-results` - List saved extraction results  
-- `GET /api/load-result/:filename` - Load a specific result file
-
 ## Output Files
 
-- `extraction-results-{timestamp}.json` - Complete extraction and test data
-- `gp-access-token.json` - Generated OAuth 2.0 access token (auto-refreshed)
+- `results/report-{timestamp}.json` and `.junit.xml` - Endpoint validation reports (`/validate`, `cli.js`)
+- `results/drift-report.json`, `.junit.xml`, and `drift-summary.md` - Drift reports (`/monitor`, `monitor.js`)
+- `gp-access-token.json` - Generated OAuth 2.0 access token (auto-refreshed, gitignored)
 
 ## Security
 
@@ -327,7 +326,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
   
 ## Dependencies
 
-- `express` - Web server framework
 - `globalpayments-api` - Official Global Payments Node.js SDK
 - `playwright` - Browser automation for scraping
 - Node.js 18+ (native fetch support)
@@ -352,7 +350,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ### Validation Layers
 - SDK verification authenticates with the official Node.js, PHP, and Java SDKs using the configured sandbox credentials
-- Each language runs as an isolated subprocess script (`sdk-verifiers/node/verify.js`, `sdk-verifiers/php/verify.php`, `sdk-verifiers/java/src/main/java/SdkVerifier.java`) that prints a single JSON result line, so the three SDKs stay independent of the Node.js server's own dependency versions
+- Each language runs as an isolated subprocess script (`sdk-verifiers/node/verify.js`, `sdk-verifiers/php/verify.php`, `sdk-verifiers/java/src/main/java/SdkVerifier.java`) that prints a single JSON result line, so the three SDKs stay independent of the validator's own dependency versions
 - HTTP validation replays extracted requests because the SDK does not expose every documented endpoint as a generic operation
 - A status code scenario is only reported as "matched" when **both** the HTTP status and the response content line up with the documentation:
   - For error scenarios (400/401/403/404/...), the response's `error_code` must be one of the values scraped for that endpoint + status (falling back to a generic reference table from Global Payments' [response definitions](https://developer.globalpayments.com/api/definitions/responses) if nothing endpoint-specific was found)
@@ -366,6 +364,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 **"No code content found"**
 - Increase wait times in language switching (line ~448)
 - Check if page structure has changed
+
+**Something is missing or misconfigured**
+- Run `node shell.js doctor` to check credentials, browsers, config files, and SDK toolchains
 
 **Token generation fails**
 - Verify `.env` credentials are correct
