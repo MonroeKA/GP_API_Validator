@@ -2,19 +2,15 @@
   "node": {
     "language": "Node.js",
     "packageName": "globalpayments-api",
-    "pinnedVersion": "3.11.01",
+    "pinnedVersion": "3.18.00",
     "coverage": {
       "access-token#getAccessToken": {
         "endpointReferenced": true,
-        "missingFields": [
-          "restricted_token"
-        ]
+        "missingFields": []
       },
       "accounts#editAccountSingle": {
         "endpointReferenced": true,
-        "missingFields": [
-          "card_replacement_reason"
-        ]
+        "missingFields": []
       },
       "accounts#get-accounts-FMA_id": {
         "endpointReferenced": true,
@@ -100,7 +96,6 @@
           "interval",
           "interval_count",
           "max_count",
-          "merchant_category_code",
           "po_box_number",
           "shipping_cost",
           "shipping_type",
@@ -114,7 +109,7 @@
         "missingFields": []
       },
       "currency-conversion#Download-DCC-BIN-Ranges-List": {
-        "endpointReferenced": false,
+        "endpointReferenced": true,
         "missingFields": []
       },
       "currency-conversion#requestDCC": {
@@ -216,7 +211,6 @@
           "max_time_unit_number",
           "payment_method_configuration",
           "referrer_url",
-          "shippable",
           "shipping_address_enabled",
           "subscriber_content",
           "surcharge",
@@ -241,7 +235,6 @@
           "building_number",
           "cin",
           "citizenship_country",
-          "configurations",
           "contact_phone",
           "equity_percentage",
           "fingerprint_id",
@@ -250,12 +243,10 @@
           "job_title",
           "legal_entity",
           "legal_name",
-          "merchant_category_code",
           "middle_name",
           "months_at_address",
           "national_id_reference",
           "notification_email",
-          "payment_processing_statistics",
           "persons",
           "post_town",
           "pricing_profile",
@@ -280,14 +271,11 @@
           "international_code",
           "job_title",
           "legal_name",
-          "merchant_category_code",
           "middle_name",
           "national_id_reference",
           "notification_email",
-          "payment_processing_statistics",
           "persons",
           "pricing_profile",
-          "status_change_reason",
           "tax_id_reference",
           "total_monthly_sales_amount",
           "webstite"
@@ -455,13 +443,11 @@
           "authorization_modes",
           "brand_payer_status",
           "business_phone",
-          "capabilities",
           "card_update",
           "check_for_duplicate",
           "clinic_amount",
           "consent",
           "contract_reference",
-          "countries",
           "data_type_indicator",
           "decoupled_challenge_return_url",
           "decrypt",
@@ -487,7 +473,6 @@
           "location",
           "max_pin_count",
           "merchant_benefits_reference",
-          "merchant_category_code",
           "merchant_email",
           "network_token",
           "network_token_expiry_month",
@@ -514,7 +499,6 @@
           "redirect_http_method",
           "room_tax_amount",
           "sequence_number",
-          "serial_number",
           "service_address",
           "site_reference",
           "sub_merchant_business_phone",
@@ -577,8 +561,7 @@
         "endpointReferenced": true,
         "missingFields": [
           "reversal_reason",
-          "sequence_number",
-          "serial_number"
+          "sequence_number"
         ]
       },
       "transactions#splitTransaction": {
@@ -589,9 +572,7 @@
       },
       "transactions#synchronizeDevice": {
         "endpointReferenced": true,
-        "missingFields": [
-          "serial_number"
-        ]
+        "missingFields": []
       },
       "transfers#getTransfer": {
         "endpointReferenced": true,
@@ -620,7 +601,6 @@
           "attendance_modes",
           "authorization_modes",
           "business_phone",
-          "capabilities",
           "card_capture",
           "card_update",
           "decryption_required",
@@ -641,7 +621,7 @@
   "php": {
     "language": "PHP",
     "packageName": "globalpayments/php-sdk",
-    "pinnedVersion": "14.4.2",
+    "pinnedVersion": "14.9.0",
     "coverage": {
       "access-token#getAccessToken": {
         "endpointReferenced": true,
@@ -649,9 +629,7 @@
       },
       "accounts#editAccountSingle": {
         "endpointReferenced": true,
-        "missingFields": [
-          "card_replacement_reason"
-        ]
+        "missingFields": []
       },
       "accounts#get-accounts-FMA_id": {
         "endpointReferenced": true,
@@ -677,7 +655,6 @@
         "endpointReferenced": true,
         "missingFields": [
           "crv",
-          "decoupled_challenge_return_url",
           "kty",
           "x",
           "y"
@@ -693,7 +670,9 @@
       },
       "authentications#get3DSResult": {
         "endpointReferenced": true,
-        "missingFields": []
+        "missingFields": [
+          "challenge_result_value"
+        ]
       },
       "authentications#initiate3DS": {
         "endpointReferenced": true,
@@ -733,7 +712,6 @@
           "building_name",
           "day_of_month",
           "day_of_week",
-          "digital_wallet",
           "end_date",
           "fees",
           "interval",
@@ -753,7 +731,7 @@
         "missingFields": []
       },
       "currency-conversion#Download-DCC-BIN-Ranges-List": {
-        "endpointReferenced": false,
+        "endpointReferenced": true,
         "missingFields": []
       },
       "currency-conversion#requestDCC": {
@@ -848,7 +826,6 @@
           "building_number",
           "cin",
           "citizenship_country",
-          "configurations",
           "fingerprint_id",
           "legal_entity",
           "months_at_address",
@@ -1027,22 +1004,16 @@
           "bnpl",
           "brand_payer_status",
           "business_phone",
-          "capabilities",
           "card_update",
           "check_for_duplicate",
           "chip_condition",
           "clinic_amount",
           "consent",
           "cvv_indicator",
-          "data_type_indicator",
-          "decoupled_challenge_return_url",
-          "decrypt",
           "decryption_required",
           "deferred_time_created",
-          "digital_wallet",
           "discounts",
           "display_line_count",
-          "dpa_reference",
           "enabled_response",
           "encryption",
           "entry_modes",
@@ -1069,8 +1040,6 @@
           "payer_relationship_mode",
           "payer_verifications",
           "payment_account_reference_mode",
-          "payment_code",
-          "payment_code_initiator",
           "payment_facilitator",
           "percentage",
           "pin_block",
@@ -1189,7 +1158,6 @@
           "authentication",
           "authorization_modes",
           "business_phone",
-          "capabilities",
           "card_capture",
           "card_update",
           "cvv_indicator",
@@ -1214,19 +1182,15 @@
   "java": {
     "language": "Java",
     "packageName": "com.globalpayments:globalpayments-sdk",
-    "pinnedVersion": "15.1.14",
+    "pinnedVersion": "15.5.3",
     "coverage": {
       "access-token#getAccessToken": {
         "endpointReferenced": true,
-        "missingFields": [
-          "restricted_token"
-        ]
+        "missingFields": []
       },
       "accounts#editAccountSingle": {
         "endpointReferenced": true,
-        "missingFields": [
-          "card_replacement_reason"
-        ]
+        "missingFields": []
       },
       "accounts#get-accounts-FMA_id": {
         "endpointReferenced": true,
@@ -1252,7 +1216,6 @@
         "endpointReferenced": true,
         "missingFields": [
           "crv",
-          "decoupled_challenge_return_url",
           "kty"
         ]
       },
@@ -1307,7 +1270,6 @@
           "day_of_month",
           "day_of_week",
           "end_date",
-          "interval",
           "interval_count",
           "max_count",
           "po_box_number",
@@ -1395,13 +1357,8 @@
       "links#post-links": {
         "endpointReferenced": true,
         "missingFields": [
-          "card_type",
-          "digital_wallets",
-          "display_configuration",
           "email_content",
           "email_subject",
-          "iframe_dimensions_domain",
-          "iframe_response_domain",
           "images ",
           "ip_subnet_mask",
           "referrer_url",
@@ -1599,19 +1556,15 @@
           "authorization_modes",
           "brand_payer_status",
           "business_phone",
-          "capabilities",
           "card_update",
           "check_for_duplicate",
           "clinic_amount",
           "consent",
           "data_type_indicator",
-          "decoupled_challenge_return_url",
-          "decrypt",
           "decryption_required",
           "deferred_time_created",
           "discounts",
           "display_line_count",
-          "dpa_reference",
           "enabled_response",
           "entry_modes",
           "establishment_name",
@@ -1634,8 +1587,6 @@
           "payer_relationship_mode",
           "payer_verifications",
           "payment_account_reference_mode",
-          "payment_code",
-          "payment_code_initiator",
           "payment_facilitator",
           "payment_method_program_codes",
           "pin_key_serial_number",
@@ -1652,7 +1603,6 @@
           "sequence_number",
           "serial_number",
           "service_address",
-          "site_reference",
           "sub_merchant_business_phone",
           "sub_merchant_city",
           "sub_merchant_country",
@@ -1746,7 +1696,6 @@
           "attendance_modes",
           "authorization_modes",
           "business_phone",
-          "capabilities",
           "card_capture",
           "card_update",
           "decryption_required",
