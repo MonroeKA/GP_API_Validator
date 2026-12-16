@@ -283,7 +283,17 @@ reported as drift and may leave the sandbox test transaction for manual cleanup.
 3. If the documentation changed, it opens/refreshes a **`drift/baseline-update` PR** that contains the new
    `baseline/` snapshot. Review the diff: merge it to accept an intentional docs change (the related issues
    close on the next run), or leave it open and get the docs/API/SDK fixed.
-4. The job only fails when the monitor itself could not run; drift is tracked through the issues.
+4. Drift is tracked through the issues; monitor or workflow-step errors fail the job.
+
+Each run also includes `drift-handoffs.md` in the `gp-drift-report` artifact. It contains an issue handoff
+draft and a fix-PR outline for each finding; neither is posted automatically and no fix is generated.
+Set the owner and destination repository placeholders in [.github/drift-routing.json](.github/drift-routing.json).
+Populated SDK-specific `docs-vs-sdk:<sdk>` fields take precedence over the category entry. Unconfigured
+fields remain `TBD`; the destination is advisory, not an integration. Review the report for sensitive information,
+reproduce the finding, check for duplicates and confirm the owning team before manually sharing a draft.
+Create a fix PR only after inspecting the owning project and deciding a fix is appropriate. Keep the
+validator issue linked to the owning team's issue and PR, and do not accept unresolved gaps into the
+baseline just to clear a finding.
 
 [Dependabot](.github/dependabot.yml) opens PRs for new SDK releases (npm, Composer, Maven), which re-runs
 the SDK checks against the new version. Repository setting required for step 3: *Settings → Actions →
