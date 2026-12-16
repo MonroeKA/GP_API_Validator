@@ -129,6 +129,7 @@ jobs:
         if: steps.monitor.outputs.docs_changed != '' && steps.monitor.outputs.docs_changed != '0'
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.GH_PAT_DRIFT_MONITOR }}
           branch: drift/baseline-update
           delete-branch: true
           add-paths: baseline/**
