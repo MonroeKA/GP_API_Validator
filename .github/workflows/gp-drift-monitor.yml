@@ -103,6 +103,10 @@ jobs:
           reporter: java-junit
           fail-on-error: false
 
+      - name: Prepare drift handoff drafts
+        if: always() && hashFiles('results/drift-report.json') != ''
+        run: node scripts/draft-drift-handoffs.mjs results/drift-report.json results/drift-handoffs.md
+
       - name: Upload drift report
         if: always()
         uses: actions/upload-artifact@v4

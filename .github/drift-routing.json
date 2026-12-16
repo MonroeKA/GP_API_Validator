@@ -1,0 +1,12 @@
+{
+  "docs-change": { "owner": null, "repository": null },
+  "nav-vs-spec": { "owner": null, "repository": null },
+  "docs-vs-api": { "owner": null, "repository": null },
+  "docs-vs-sdk": { "owner": null, "repository": null },
+  "docs-vs-sdk:node": { "owner": null, "repository": null },
+  "docs-vs-sdk:php": { "owner": null, "repository": null },
+  "docs-vs-sdk:java": { "owner": null, "repository": null },
+  "sdk-release": { "owner": null, "repository": null },
+  "sdk-verification": { "owner": null, "repository": null },
+  "monitor-error": { "owner": null, "repository": null }
+}

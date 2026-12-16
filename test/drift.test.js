@@ -1,11 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promises as fs } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
 import { buildDocsSnapshot, listOperations, operationToExtractedData } from '../lib/spec.js';
 import { diffDocs, diffNavVsSpec, diffSdks, applyIgnores } from '../lib/drift.js';
 import { parsePortalApiUrl } from '../lib/portal.js';
 import { allLiveScenariosSkipped, collectSkippedScenarios, parseCurlSnippet, resolveSandboxAccountPath } from '../lib/pipeline.js';
 import { selectLiveTestOperations } from '../monitor.js';
 import { planIssueSync, issueBody } from '../scripts/sync-drift-issues.mjs';
+import { draftHandoffs } from '../scripts/draft-drift-handoffs.mjs';
 import { lifecycleToLiveResult, runSandboxTransactionLifecycle } from '../lib/transaction-lifecycle.js';
 
 function sampleSpec() {
@@ -221,6 +227,58 @@ test('planIssueSync does not close an issue when its category was not checked', 
     };
 
     assert.deepEqual(planIssueSync(report, [existing]), []);
+});
+
+test('draft handoffs preserve evidence and select SDK-specific routing without posting', () => {
+    const report = {
+        timestamp: '2026-01-01T00:00:00Z',
+        fullRun: false,
+        findings: [{
+            id: 'abc', key: 'links#post-links', category: 'docs-vs-sdk', sdk: 'node',
+            title: 'SDK gap', details: ['Missing field: amount'], docsUrl: 'https://example.com/docs'
+        }]
+    };
+    const routes = {
+        'docs-vs-sdk': { owner: 'General', repository: 'org/general' },
+        'docs-vs-sdk:node': { owner: 'Node team', repository: 'org/node-sdk' }
+    };
+    const draft = draftHandoffs(report, routes, { repository: 'owner/validator', runUrl: 'https://example.com/run' });
+    assert.match(draft, /Proposed owner: Node team/);
+    assert.match(draft, /Proposed repository: org\/node-sdk/);
+    assert.match(draft, /Missing field: amount/);
+    assert.match(draft, /Run scope: partial/);
+    assert.match(draft, /validator\/issues\?q=/);
+    assert.match(draft, /no patch or PR has been created/);
+    const fallback = draftHandoffs(report, { ...routes, 'docs-vs-sdk:node': { owner: null, repository: null } });
+    assert.match(fallback, /Proposed owner: General/);
+    assert.match(fallback, /Proposed repository: org\/general/);
+});
+
+test('draft handoffs explicitly represent unresolved routes and empty reports', () => {
+    const finding = { id: 'id', key: 'portal', category: 'monitor-error', title: 'Monitor error', details: [] };
+    assert.match(draftHandoffs({ findings: [finding] }, {}), /Proposed owner: TBD/);
+    assert.match(draftHandoffs({ findings: [finding] }, {}), /Proposed repository: TBD/);
+    assert.match(draftHandoffs({ findings: [] }, {}), /No findings in this report/);
+    assert.throws(() => draftHandoffs({}, {}), /findings array/);
+});
+
+test('handoff CLI writes a draft from a monitor report', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drift-handoffs-'));
+    const report = path.join(dir, 'report.json');
+    const output = path.join(dir, 'handoffs.md');
+    try {
+        await fs.writeFile(report, JSON.stringify({
+            findings: [{ id: 'id', key: 'portal', category: 'monitor-error', title: 'Portal unavailable', details: ['Request failed'] }]
+        }));
+        await promisify(execFile)(process.execPath, ['scripts/draft-drift-handoffs.mjs', report, output]);
+        const draft = await fs.readFile(output, 'utf8');
+        assert.match(draft, /Portal unavailable/);
+        assert.match(draft, /Request failed/);
+    } finally {
+        await fs.rm(report, { force: true });
+        await fs.rm(output, { force: true });
+        await fs.rmdir(dir);
+    }
 });
 
 test('sandbox transaction lifecycle creates, retrieves, and refunds the generated sale', async () => {
