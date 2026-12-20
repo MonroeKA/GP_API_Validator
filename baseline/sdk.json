@@ -293,28 +293,6 @@
         "endpointReferenced": true,
         "missingFields": []
       },
-      "orders#completeOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#createOrder": {
-        "endpointReferenced": false,
-        "missingFields": [
-          "account_name_format",
-          "batch_close_time",
-          "contact_phone",
-          "manufacturer_model",
-          "pricing_profile"
-        ]
-      },
-      "orders#getOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#getOrders": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
       "payers#delete-payers-id": {
         "endpointReferenced": false,
         "missingFields": []
@@ -571,26 +549,6 @@
         ]
       },
       "transactions#synchronizeDevice": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#getTransfer": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#listTransfers": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#post-transfers-pushfund": {
-        "endpointReferenced": true,
-        "missingFields": [
-          "recipient_account_id",
-          "recipient_account_name",
-          "usable_balance_mode"
-        ]
-      },
-      "transfers#reverseExistingSplit": {
         "endpointReferenced": true,
         "missingFields": []
       },
@@ -856,26 +814,6 @@
         "endpointReferenced": true,
         "missingFields": []
       },
-      "orders#completeOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#createOrder": {
-        "endpointReferenced": false,
-        "missingFields": [
-          "account_name_format",
-          "batch_close_time",
-          "manufacturer_model"
-        ]
-      },
-      "orders#getOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#getOrders": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
       "payers#delete-payers-id": {
         "endpointReferenced": true,
         "missingFields": []
@@ -1131,24 +1069,6 @@
           "serial_number",
           "time"
         ]
-      },
-      "transfers#getTransfer": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#listTransfers": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#post-transfers-pushfund": {
-        "endpointReferenced": true,
-        "missingFields": [
-          "recipient_account_name"
-        ]
-      },
-      "transfers#reverseExistingSplit": {
-        "endpointReferenced": true,
-        "missingFields": []
       },
       "verifications#createVerification": {
         "endpointReferenced": true,
@@ -1409,26 +1329,6 @@
         "endpointReferenced": true,
         "missingFields": []
       },
-      "orders#completeOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#createOrder": {
-        "endpointReferenced": false,
-        "missingFields": [
-          "account_name_format",
-          "batch_close_time",
-          "manufacturer_model"
-        ]
-      },
-      "orders#getOrder": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
-      "orders#getOrders": {
-        "endpointReferenced": false,
-        "missingFields": []
-      },
       "payers#delete-payers-id": {
         "endpointReferenced": true,
         "missingFields": []
@@ -1670,24 +1570,6 @@
         "missingFields": [
           "serial_number"
         ]
-      },
-      "transfers#getTransfer": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#listTransfers": {
-        "endpointReferenced": true,
-        "missingFields": []
-      },
-      "transfers#post-transfers-pushfund": {
-        "endpointReferenced": true,
-        "missingFields": [
-          "recipient_account_name"
-        ]
-      },
-      "transfers#reverseExistingSplit": {
-        "endpointReferenced": true,
-        "missingFields": []
       },
       "verifications#createVerification": {
         "endpointReferenced": true,
